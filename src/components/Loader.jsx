@@ -1001,9 +1001,32 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
             }
             doneO++; if(doneO%20===0) setLoadProgress({done:doneO,total:guids.length,current:`Resolving owner type ${doneO}/${guids.length}...`});
           };
-          // 5-way pool: owner probes are independent reads, well under the 30 req/s budget.
-          const workerO=async()=>{ while(nextO<guids.length){ if(loadAbort.current) return; const g=guids[nextO++]; await probeOne(g); } };
-          await Promise.all(Array.from({length:Math.min(5,guids.length)},()=>workerO()));
+          // Grouped: 80 ids per read — one OR-filter on systemusers, then one on teams for the ids
+          // no user matched (was 1 to 2 reads PER id: 10,000 owners = up to 20,000 requests before
+          // the first write). A GUID filter is exact, so an id a read that ANSWERED didn't return is
+          // genuinely not of that type. A read that fails falls back to the per-id probe above for
+          // its 80 ids only, which keeps the "transient error ≠ not found" distinction.
+          const OCHUNK=80;
+          const chunksO=[];
+          for(let i=0;i<guids.length;i+=OCHUNK) chunksO.push(guids.slice(i,i+OCHUNK));
+          const idsOf=(data,key)=>new Set((data?.records||[]).map(r=>String(r[key]||"").toLowerCase()).filter(Boolean));
+          const probeChunk=async(slice)=>{
+            try{
+              const users=idsOf(await io.query("systemusers",{filter:slice.map(g=>`systemuserid eq ${g}`).join(" or "),select:"systemuserid",top:String(slice.length)}),"systemuserid");
+              slice.forEach(g=>{ if(users.has(g)) ownerSetCache[g]="systemusers"; });
+              const rest=slice.filter(g=>!users.has(g));
+              if(rest.length){
+                const teams=idsOf(await io.query("teams",{filter:rest.map(g=>`teamid eq ${g}`).join(" or "),select:"teamid",top:String(rest.length)}),"teamid");
+                rest.forEach(g=>{ if(teams.has(g)) ownerSetCache[g]="teams"; }); // neither: left unresolved, as before
+              }
+              doneO+=slice.length;
+              setLoadProgress({done:doneO,total:guids.length,current:`Resolving owner type ${doneO}/${guids.length}...`});
+            }catch{
+              for(const g of slice){ if(loadAbort.current) return; if(!ownerSetCache[g]) await probeOne(g); else doneO++; }
+            }
+          };
+          const workerO=async()=>{ while(nextO<chunksO.length){ if(loadAbort.current) return; await probeChunk(chunksO[nextO++]); } };
+          await Promise.all(Array.from({length:Math.min(5,chunksO.length)},()=>workerO()));
         }
       }
     }
@@ -1315,7 +1338,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
         const res=await io.batchCreate(entitySet,createRecords,p=>{
           setLoadProgress({done:p.done,total:sendTotal,current:loadAbort.current?`Cancelling — ${p.done}/${p.total}...`:`Sending records (CREATE) ${p.done}/${p.total}...`});
           pushBatchLog(p.newLog,createRowMap,rows);
-        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic});
+        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bulkLogical:target,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic});
         created=res.created||0;
         if(res.errors){ res.errors.forEach(e=>{const ci=createRowMap[(e.row||1)-1];errors.push({...e,row:ci!=null?ci+2:0,payload:""});}); } // remapped to CSV line numbers (audit finding)
         if(res.aborted){if(!loadAbort.current)timedOutStop=true;const remaining=createRecords.length-created;const why=loadAbort.current?"Cancelled by user":"Stopped early — a chunk hit the timeout (org too slow for this batch size)";logEntries.push({row:0,status:"CANCELLED",detail:`${why} — ${remaining} records not sent (all recorded as retryable)`,d365Id:""});}
@@ -1331,7 +1354,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
         const res=await io.batchUpsert(entitySet,uKey.d,upsertItems,isPK,p=>{
           setLoadProgress({done:createRecords.length+p.done,total:sendTotal,current:loadAbort.current?`Cancelling — ${p.done}/${p.total}...`:`Sending records (${updateOnly?"UPDATE":"UPSERT"}) ${p.done}/${p.total}...`});
           pushBatchLog(p.newLog,upsertRowMap,rows);
-        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic,updateOnly,keyIsNumeric:!isPK&&["Integer","BigInt","Decimal","Double","Money"].includes(targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.type||targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.t)});
+        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bulkLogical:target,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic,updateOnly,keyIsNumeric:!isPK&&["Integer","BigInt","Decimal","Double","Money"].includes(targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.type||targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.t)});
         updated=res.updated||0;
         created+=res.created||0; // upsert that created (201) → count toward Created, matching the log + rollback set
         if(res.errors){ res.errors.forEach(e=>{const ui=upsertRowMap[(e.row||1)-1];errors.push({...e,row:ui!=null?ui+2:0,payload:""});}); } // remapped to CSV line numbers (audit finding)

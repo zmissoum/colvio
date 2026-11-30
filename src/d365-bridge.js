@@ -219,7 +219,14 @@ async function callD365(action, params = {}) {
           }
           reject(new Error(response.error));
         } else {
-          resolve(response?.result);
+          // A bulk call whose session died after some rows had answered comes back aborted with
+          // the session marker on the remaining rows (content sessionDied) — same banner as a 401.
+          const r = response?.result;
+          if (r?.aborted && Array.isArray(r.errors) && r.errors.some(e => /SESSION_EXPIRED/.test(e?.msg || ""))) {
+            sessionExpired = true;
+            sessionListeners.forEach(cb => cb());
+          }
+          resolve(r);
         }
       }
     );
@@ -588,7 +595,7 @@ export const bridge = {
         const { start, slice } = chunks[idx];
         let chunkErrors, chunkLog;
         try {
-          const r = await callD365("batchCreate", { entitySet, records: slice, runId, ...bypass });
+          const r = await callD365("batchCreate", { entitySet, records: slice, runId, bulkLogical: opts.bulkLogical || undefined, ...bypass });
           if (r?.aborted) { stopped = true; agg.aborted = true; }
           agg.created += r?.created || 0;
           chunkErrors = (r?.errors || []).map(e => ({ ...e, row: (e.row || 0) + start }));
@@ -651,7 +658,7 @@ export const bridge = {
         const { start, slice } = chunks[idx];
         let chunkErrors, chunkLog;
         try {
-          const r = await callD365("batchUpsert", { entitySet, keyField, items: slice, isPrimaryKey, keyIsNumeric: opts.keyIsNumeric, runId, ...bypass });
+          const r = await callD365("batchUpsert", { entitySet, keyField, items: slice, isPrimaryKey, keyIsNumeric: opts.keyIsNumeric, runId, bulkLogical: opts.bulkLogical || undefined, ...bypass });
           if (r?.aborted) { stopped = true; agg.aborted = true; } // content-side abort flag is set — later chunks would bounce
           agg.created += r?.created || 0; // upsert-created (201) tracked separately from real updates (204)
           agg.updated += r?.updated || 0;
