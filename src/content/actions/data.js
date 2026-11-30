@@ -14,6 +14,38 @@ const sessionDied = (e, results, total) => {
   return true;
 };
 
+// Bulk messages (CreateMultiple / UpdateMultiple): one request carries a whole chunk and Dataverse
+// runs it as one set operation — far less server work per row than a $batch of single requests.
+// On a standard table the whole call is all-or-nothing and the Web API answer doesn't say which
+// row failed, so a chunk whose bulk call fails is sent again through the $batch path, which logs
+// each row. Not every table supports these messages: when the bulk call fails but the same rows
+// then all pass through $batch, the failure wasn't the data — bulk is switched off for that
+// table and message for the rest of the page's life.
+const bulkOff = new Set(); // "CreateMultiple:accounts"
+const bulkFails = new Map(); // same key → wholesale failures this page; 3 → off (a file full of bad rows pays the double send no more)
+const noteBulkFailure = (key, rowsThenAllPassed) => {
+  const n = (bulkFails.get(key) || 0) + 1;
+  bulkFails.set(key, n);
+  if (rowsThenAllPassed || n >= 3) bulkOff.add(key);
+};
+// POST {set}/Microsoft.Dynamics.CRM.<message> with the chunk as Targets. → { ok, data } when it
+// answered 2xx; { ok:false } when it failed as a whole; throws SESSION_EXPIRED on 401 and the
+// transport error when the request never answered.
+const sendBulk = async ({ baseUrl, entitySet, message, targets, headers, myRun, aborted }) => {
+  const resp = await fetchBatchWithRetry(`${baseUrl}/${entitySet}/Microsoft.Dynamics.CRM.${message}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json", ...(headers || {}) },
+    body: JSON.stringify({ Targets: targets }),
+    credentials: "same-origin",
+    signal: runSignal(myRun),
+  }, 4, aborted);
+  if (resp.status === 401) throw new Error(SESSION_EXPIRED_MSG);
+  if (!resp.ok) return { ok: false, status: resp.status };
+  let data = null;
+  if (resp.status !== 204) { try { data = await resp.json(); } catch { data = null; } }
+  return { ok: true, data };
+};
+
 const ACTIONS = {
   async fetchXml(params) {
     let result;
@@ -216,9 +248,34 @@ const ACTIONS = {
     };
 
     const BATCH_HEADERS = { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" };
+    // CreateMultiple when the panel names the table (params.bulkLogical) — see sendBulk.
+    const bulkKey = "CreateMultiple:" + entitySet;
+    const bulkType = params.bulkLogical ? "Microsoft.Dynamics.CRM." + validateName(params.bulkLogical, "bulkLogical") : null;
     for (let batch = 0; batch < records.length; batch += BATCH_SIZE) {
       if (aborted()) break; // user cancelled / chunk timed out — stop sending further chunks
       const chunk = records.slice(batch, batch + BATCH_SIZE);
+      let bulkFailed = false;
+      if (bulkType && !bulkOff.has(bulkKey)) {
+        let r = null;
+        try {
+          r = await sendBulk({ baseUrl, entitySet, message: "CreateMultiple", targets: chunk.map(rec => ({ ...buildClean(rec), "@odata.type": bulkType })), headers: bypassHeaderObj, myRun, aborted });
+        } catch (e) {
+          if (/SESSION_EXPIRED/.test(String(e?.message || e))) { if (sessionDied(e, results, records.length)) break; throw e; }
+          if (aborted()) break; // cancelled mid-request — padAbortedRows accounts for the rows
+          // No answer: the server may have created the rows anyway — re-sending them could
+          // duplicate. Each row is an error the panel keeps out of the automatic retry.
+          const msg = `${String(e?.message || e).substring(0, 200)} — the server may have created this row anyway: check before retrying it (may already exist)`;
+          for (let i = 0; i < chunk.length; i++) { results.errors.push({ row: batch + i + 1, msg, payload: "" }); results.log.push({ row: batch + i + 1, status: "ERROR", msg }); }
+          continue;
+        }
+        if (r.ok) {
+          const ids = Array.isArray(r.data?.Ids) ? r.data.Ids : [];
+          for (let i = 0; i < chunk.length; i++) { results.created++; results.log.push({ row: batch + i + 1, status: "CREATED", id: ids.length === chunk.length ? String(ids[i] || "") : "" }); }
+          continue;
+        }
+        bulkFailed = true; // all-or-nothing: nothing was written — the $batch path below logs each row
+      }
+      const errorsBefore = results.errors.length;
       // Rows [lo, hi) of the chunk as ONE $batch — one changeset per record → per-record
       // granularity. true = answered (every row logged); false = the batch failed as a whole and
       // sendSplitting sends it again in halves.
@@ -287,6 +344,7 @@ const ACTIONS = {
       };
       try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
       catch (e) { if (sessionDied(e, results, records.length)) break; throw e; }
+      if (bulkFailed && !aborted()) noteBulkFailure(bulkKey, results.errors.length === errorsBefore);
     }
     padAbortedRows(results, records.length, myRun);
     result = results;
@@ -330,6 +388,8 @@ const ACTIONS = {
       ...bypassPairs.map(([k, v]) => `${k}: ${v}`),
     ].filter(Boolean).map(l => l + "\r\n").join("");
     // Serial-fallback headers: boosters + If-Match must survive the transport switch.
+    const bulkType = params.bulkLogical ? "Microsoft.Dynamics.CRM." + validateName(params.bulkLogical, "bulkLogical") : null;
+    const bypassHeaderObjU = bypassPairs.length ? Object.fromEntries(bypassPairs) : null; // UpdateMultiple: boosters only (never creates, no If-Match needed)
     const fbHeaders = (bypassPairs.length || params.updateOnly)
       ? { ...Object.fromEntries(bypassPairs), ...(params.updateOnly ? { "If-Match": "*" } : {}) }
       : null;
@@ -390,6 +450,29 @@ const ACTIONS = {
         const kp = buildPath(chunk[i]);
         if (kp.error) { refused.add(batch + i + 1); refuse(batch + i + 1, kp.error, JSON.stringify(chunk[i].record).substring(0, 200)); }
       }
+      // UpdateMultiple when the panel names the table, the run is UPDATE-only and the key is the
+      // primary key: no row can create a record, and a missing id fails the call (then the $batch
+      // path logs each row, a missing one as its 404). Not with a key repeated in the chunk
+      // (UpdateMultiple silently keeps only the first) nor with a refused key.
+      let bulkFailed = false;
+      const bulkKey = "UpdateMultiple:" + entitySet;
+      if (bulkType && params.updateOnly && isPrimaryKey && !refused.size && !bulkOff.has(bulkKey)
+          && new Set(chunk.map(it => String(it.keyValue).trim().toLowerCase())).size === chunk.length) {
+        let r = null;
+        try {
+          r = await sendBulk({ baseUrl, entitySet, message: "UpdateMultiple", targets: chunk.map(it => ({ ...buildClean(it), [keyField]: (buildPath(it).path.match(/\(([^()]+)\)$/) || [])[1], "@odata.type": bulkType })), headers: bypassHeaderObjU, myRun, aborted });
+        } catch (e) {
+          if (/SESSION_EXPIRED/.test(String(e?.message || e))) { if (sessionDied(e, results, items.length)) break; throw e; }
+          if (aborted()) break;
+          r = { ok: false }; // no answer: an update is idempotent, the $batch path sends it again safely
+        }
+        if (r.ok) {
+          for (let i = 0; i < chunk.length; i++) { results.updated++; results.log.push({ row: batch + i + 1, status: "UPSERTED" }); }
+          continue;
+        }
+        bulkFailed = true;
+      }
+      const errorsBefore = results.errors.length;
       // Rows [lo, hi) as ONE $batch, one changeset per record → per-record atomicity, errors don't
       // cascade. false = the batch failed as a whole (sendSplitting sends it again in halves).
       const sendRange = async (lo, hi) => {
@@ -464,6 +547,7 @@ const ACTIONS = {
       };
       try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
       catch (e) { if (sessionDied(e, results, items.length)) break; throw e; }
+      if (bulkFailed && !aborted()) noteBulkFailure(bulkKey, results.errors.length === errorsBefore);
     }
     padAbortedRows(results, items.length, myRun);
     result = results;

@@ -336,6 +336,64 @@ describe("content script - writes", () => {
     await send("batchCreate", { entitySet: "accounts", records: Array.from({ length: 200 }, (_, i) => ({ name: `C${i}` })) });
     expect((await send("getApiStats", {})).result.total - before).toBe(1);
   });
+  it("CreateMultiple: one call for the chunk, its ids logged for the rollback", async () => {
+    script.push({ method: "POST", re: /accounts\/Microsoft\.Dynamics\.CRM\.CreateMultiple$/, answer: () => reply(200, { Ids: [G(11), G(12)] }) });
+    const n = requests.length;
+    const r = await send("batchCreate", { entitySet: "accounts", bulkLogical: "account", bypassPlugins: true, records: [{ name: "a", createdon: "x" }, { name: "b" }] });
+    const sent = since(n);
+    expect(sent).toHaveLength(1);
+    expect(JSON.parse(sent[0].body)).toEqual({ Targets: [{ name: "a", "@odata.type": "Microsoft.Dynamics.CRM.account" }, { name: "b", "@odata.type": "Microsoft.Dynamics.CRM.account" }] });
+    expect(sent[0].headers["MSCRM.BypassCustomPluginExecution"]).toBe("true");
+    expect(r.result).toMatchObject({ created: 2, errors: [] });
+    expect(r.result.log).toEqual([{ row: 1, status: "CREATED", id: G(11) }, { row: 2, status: "CREATED", id: G(12) }]);
+    expect((await send("batchCreate", { entitySet: "accounts", bulkLogical: "account'x", records: [{ name: "a" }] })).error).toMatch(/Invalid bulkLogical/);
+  });
+  it("CreateMultiple failing: the chunk goes through $batch row by row-logged; a table whose rows then all pass stops using it", async () => {
+    // a bad row: bulk fails, $batch logs the bad row — the data was at fault, bulk stays on
+    script.push({ method: "POST", re: /contacts\/Microsoft\.Dynamics\.CRM\.CreateMultiple$/, answer: () => reply(400, { error: { message: "bad value" } }) });
+    script.push({ method: "POST", re: /\$batch$/, answer: () => batchReply([[1, 204, null], [2, 400, { error: { message: "bad value" } }]]) });
+    let r = await send("batchCreate", { entitySet: "contacts", bulkLogical: "contact", records: [{ lastname: "a" }, { lastname: "b" }] });
+    expect(r.result.created).toBe(1);
+    expect(r.result.errors.map(e => e.row)).toEqual([2]);
+    // bulk refused, every row then passes: the table doesn't take CreateMultiple — off from now on
+    script.push({ method: "POST", re: /contacts\/Microsoft\.Dynamics\.CRM\.CreateMultiple$/, answer: () => reply(400, { error: { message: "not supported" } }) });
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });
+    r = await send("batchCreate", { entitySet: "contacts", bulkLogical: "contact", records: [{ lastname: "c" }] });
+    expect(r.result.created).toBe(1);
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });
+    const n = requests.length;
+    await send("batchCreate", { entitySet: "contacts", bulkLogical: "contact", records: [{ lastname: "d" }] });
+    expect(since(n).map(q => q.url.replace(/^.*\/v9\.2\//, ""))).toEqual(["$batch"]);
+  });
+  it("CreateMultiple with no answer: never re-sent (it may have been written), each row flagged 'may already exist'", async () => {
+    script.push({ method: "POST", re: /leads\/Microsoft\.Dynamics\.CRM\.CreateMultiple$/, answer: () => { throw new TypeError("Failed to fetch"); } });
+    const n = requests.length;
+    const r = await send("batchCreate", { entitySet: "leads", bulkLogical: "lead", records: [{ subject: "a" }, { subject: "b" }] });
+    expect(since(n)).toHaveLength(1);
+    expect(r.result.created).toBe(0);
+    expect(r.result.errors).toHaveLength(2);
+    expect(r.result.errors[0].msg).toMatch(/may already exist/);
+  });
+  it("UpdateMultiple: update-only by primary key, the id in each target; a repeated key goes through $batch", async () => {
+    script.push({ method: "POST", re: /accounts\/Microsoft\.Dynamics\.CRM\.UpdateMultiple$/, answer: () => reply(204, null) });
+    const n = requests.length;
+    const r = await send("batchUpsert", { entitySet: "accounts", keyField: "accountid", isPrimaryKey: true, updateOnly: true, bulkLogical: "account", items: [{ keyValue: `{${G(1)}}`, record: { name: "x", accountid: G(1) } }, { keyValue: G(2), record: { name: "y" } }] });
+    const sent = since(n);
+    expect(sent).toHaveLength(1);
+    expect(JSON.parse(sent[0].body).Targets).toEqual([{ name: "x", accountid: G(1), "@odata.type": "Microsoft.Dynamics.CRM.account" }, { name: "y", accountid: G(2), "@odata.type": "Microsoft.Dynamics.CRM.account" }]);
+    expect(sent[0].headers["If-Match"]).toBeUndefined();
+    expect(r.result).toMatchObject({ updated: 2, created: 0, errors: [] });
+    // the same id twice: UpdateMultiple would drop the second silently → $batch
+    script.push({ method: "POST", re: /\$batch$/, answer: (u, o) => batchReply([...String(o.body).matchAll(/Content-ID: (\d+)/g)].map(m => [Number(m[1]), 204, null])) });
+    const n2 = requests.length;
+    await send("batchUpsert", { entitySet: "accounts", keyField: "accountid", isPrimaryKey: true, updateOnly: true, bulkLogical: "account", items: [{ keyValue: G(1), record: { name: "x" } }, { keyValue: G(1), record: { name: "y" } }] });
+    expect(since(n2).map(q => q.url.replace(/^.*\/v9\.2\//, ""))).toEqual(["$batch"]);
+    // an upsert (not update-only) never uses it: it can create, and the Web API wouldn't say which rows did
+    const n3 = requests.length;
+    script.push({ method: "POST", re: /\$batch$/, answer: (u, o) => batchReply([...String(o.body).matchAll(/Content-ID: (\d+)/g)].map(m => [Number(m[1]), 204, null])) });
+    await send("batchUpsert", { entitySet: "accounts", keyField: "accountid", isPrimaryKey: true, bulkLogical: "account", items: [{ keyValue: G(1), record: { name: "x" } }] });
+    expect(since(n3).map(q => q.url.replace(/^.*\/v9\.2\//, ""))).toEqual(["$batch"]);
+  });
   it("run tokens: an aborted run sends nothing and reports every row as retryable", async () => {
     const rid = (await send("resetBatchAbort", {})).result.runId;
     expect(rid).toBeGreaterThan(0);

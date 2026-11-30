@@ -1338,7 +1338,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
         const res=await io.batchCreate(entitySet,createRecords,p=>{
           setLoadProgress({done:p.done,total:sendTotal,current:loadAbort.current?`Cancelling — ${p.done}/${p.total}...`:`Sending records (CREATE) ${p.done}/${p.total}...`});
           pushBatchLog(p.newLog,createRowMap,rows);
-        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic});
+        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bulkLogical:target,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic});
         created=res.created||0;
         if(res.errors){ res.errors.forEach(e=>{const ci=createRowMap[(e.row||1)-1];errors.push({...e,row:ci!=null?ci+2:0,payload:""});}); } // remapped to CSV line numbers (audit finding)
         if(res.aborted){if(!loadAbort.current)timedOutStop=true;const remaining=createRecords.length-created;const why=loadAbort.current?"Cancelled by user":"Stopped early — a chunk hit the timeout (org too slow for this batch size)";logEntries.push({row:0,status:"CANCELLED",detail:`${why} — ${remaining} records not sent (all recorded as retryable)`,d365Id:""});}
@@ -1354,7 +1354,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
         const res=await io.batchUpsert(entitySet,uKey.d,upsertItems,isPK,p=>{
           setLoadProgress({done:createRecords.length+p.done,total:sendTotal,current:loadAbort.current?`Cancelling — ${p.done}/${p.total}...`:`Sending records (${updateOnly?"UPDATE":"UPSERT"}) ${p.done}/${p.total}...`});
           pushBatchLog(p.newLog,upsertRowMap,rows);
-        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic,updateOnly,keyIsNumeric:!isPK&&["Integer","BigInt","Decimal","Double","Money"].includes(targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.type||targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.t)});
+        },()=>loadAbort.current,{chunk:effChunk,concurrency:effThreads,bulkLogical:target,bypassPlugins:canShowSpeedBoosters&&bypassPlugins,suppressDuplicates:canShowSpeedBoosters&&suppressDuplicates,bypassAsyncLogic:canShowSpeedBoosters&&bypassAsyncLogic,updateOnly,keyIsNumeric:!isPK&&["Integer","BigInt","Decimal","Double","Money"].includes(targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.type||targetFieldsMeta.find(f=>(f.logical||f.l)===uKey.d)?.t)});
         updated=res.updated||0;
         created+=res.created||0; // upsert that created (201) → count toward Created, matching the log + rollback set
         if(res.errors){ res.errors.forEach(e=>{const ui=upsertRowMap[(e.row||1)-1];errors.push({...e,row:ui!=null?ui+2:0,payload:""});}); } // remapped to CSV line numbers (audit finding)
