@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.226] - 2026-11-30
+### Fixed - Data Loader: retry and log file after a retry, nothing changes on screen
+- **Rows refused before sending can be retried.** A row stopped during preparation (lookup not found, no existing record in UPDATE-only, a value that isn't a number, a run cancelled before it was prepared…) counted as an error but was never part of "Retry all": only rows that had been sent were. They now are, and their preparation runs again, so a lookup or record created org-side in the meantime resolves. Those that read transient ("aborted before prepare", owner type unresolved while the org throttled) are in "Retry transient" too, since nothing was sent.
+- **Download Log lists every row.** Rows refused or skipped before sending only lived in the on-screen log: the file left them out and counted them as "UNACCOUNTED (run died early?)". They are now in the file (no request columns: nothing was sent), and the rows are in CSV-row order, so a retried row sits at its place instead of at the end. After a retry the file keeps the first run's results, as before; its summary now gives the first run's start time and the number of passes.
+- **A create that may already have been written is never retried blindly.** A CreateMultiple that never answered flags its rows "may already exist", but "Failed to fetch" still read as transient, so "Retry transient" and the automatic resume could send them again and duplicate them. Such rows are now only in "Retry all", after a check.
+- A delete retry dropped the rows refused before sending (a non-numeric key) from the error list; they stay.
+
 ## [1.11.225] - 2026-11-30
 ### Changed - Data Loader: big imports no longer slow themselves down, nothing changes on screen
 - **A `$batch` counts as one request for the API meter.** Colvio counted every row of a `$batch` against the 6,000-requests-per-5-minutes quota and paused at 5,400, so any load past ~5,000 rows crawled at about 18 rows a second (50,000 rows: ~45 minutes, while the screen promised thousands per second). Microsoft counts a `$batch` as one request for this limit (its operations weigh on the execution-time limit, which Dataverse enforces with 429 + Retry-After, already honored). Same for a raw `$batch` sent from the API Tester or the Script Console.

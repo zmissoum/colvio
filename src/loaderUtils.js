@@ -21,6 +21,9 @@ export function migrationOverridePair(logical, value) {
 export function isTransientError(msg) {
   const s = String(msg || "").toLowerCase();
   if (!s) return false;
+  // A create that may have been written already (no answer came back) is never a blind retry, even
+  // when its cause reads transient ("Failed to fetch", a timeout): re-sending it could duplicate.
+  if (/may already exist/.test(s)) return false;
   return (
     /timeout|timed out|\baborted?\b|operation was aborted/.test(s) ||
     /http 429|too many requests|service protection|0x8007232[123]|number of requests|request limit|throttl|re-run to retry/.test(s) ||

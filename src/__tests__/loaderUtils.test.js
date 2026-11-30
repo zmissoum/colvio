@@ -252,6 +252,11 @@ describe("migrationOverridePair (migration mode audit override)", () => {
 });
 
 describe("isTransientError (retry classification)", () => {
+  it("a create that may already have been written is never transient, whatever its cause", () => {
+    expect(isTransientError("Failed to fetch")).toBe(true);
+    expect(isTransientError("Failed to fetch — the server may have created this row anyway: check before retrying it (may already exist)")).toBe(false);
+    expect(isTransientError("Timeout after 600s — action: batchCreate — the server may have created this row anyway: check before retrying it (may already exist)")).toBe(false);
+  });
   it("flags timeouts and aborts as transient", () => {
     expect(isTransientError("Timeout after 300s — action: batchCreate")).toBe(true);
     expect(isTransientError("The operation was aborted")).toBe(true);

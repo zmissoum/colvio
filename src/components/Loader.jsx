@@ -937,10 +937,13 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
       }
       const elapsedD=((Date.now()-startTimeD)/1000).toFixed(1);
       const wasCancelledD=loadAbort.current;
-      // Preserve the first pass's prep entries (SKIPPED rows) across retry passes, like create/upsert.
-      if(!isRetry) prepLogRef.current=logEntries.slice();
+      // Prep entries (SKIPPED rows, keys refused before sending) of every pass so far, like
+      // create/upsert: the rows of a retry were stripped from prepLogRef by retryFailed, so this
+      // pass's entries replace theirs. Row 0 notes (CANCELLED…) describe one pass only.
+      const prepLogD=[...(isRetry?prepLogRef.current:[]),...logEntries];
+      prepLogRef.current=prepLogD.filter(e=>e.row>=2);
       const batchLogD=fullLog.current.map(e=>({row:e.csvRowNumber,status:e.status,detail:e.status==="ERROR"?(e.msg||"Batch error"):"OK",d365Id:""}));
-      const combinedLogD=[...(isRetry?prepLogRef.current:[]),...logEntries,...batchLogD];
+      const combinedLogD=[...prepLogD,...batchLogD];
       const resultLogD=combinedLogD.length>5000?combinedLogD.slice(0,5000):combinedLogD;
       // Retry candidates — same derivation as create/upsert: ERROR rows in the authoritative fullLog
       // (which carries the correct CSV row numbers via deleteRowMap, unlike the raw batch errors).
@@ -950,16 +953,24 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
         const idx=e.csvRowNumber-2; if(seenIdxD.has(idx)) continue; seenIdxD.add(idx);
         retryAllD.push(idx); if(isTransientError(e.msg)) retryTransientD.push(idx);
       }
+      // Rows refused before sending (a non-numeric key…) are retryable too ("Retry all"): their
+      // preparation runs again, after a fix org-side or in the mapping.
+      for(const e of prepLogRef.current){
+        if(e.status!=="ERROR") continue;
+        const idx=e.row-2; if(seenIdxD.has(idx)) continue; seenIdxD.add(idx);
+        retryAllD.push(idx); if(isTransientError(e.detail)) retryTransientD.push(idx);
+      }
       // Cumulative accounting on a retry pass — errors re-derived from fullLog (correct rows) plus
       // batch-level (row 0) catastrophic failures from THIS pass.
       const fDeleted=isRetry?(prevResult?.deleted||0)+deleted:deleted;
       const fSkippedD=isRetry?(prevResult?.skipped||0):skipped;
       const fErrorsD=isRetry
         ? [...fullLog.current.filter(e=>e.status==="ERROR"&&e.csvRowNumber>=2).map(e=>({row:e.csvRowNumber,msg:e.msg,payload:""})),
+           ...prepLogRef.current.filter(e=>e.status==="ERROR").map(e=>({row:e.row,msg:e.detail,payload:""})),
            ...errors.filter(e=>e.row===0)]
         : errors;
       const retryInfoD=isRetry?{attempted:retrySet.size,succeeded:deleted,stillFailing:Math.max(0,retrySet.size-deleted),transientOnly:!!opts.transientOnly}:null;
-      const builtResultD={created:0,updated:0,deleted:fDeleted,errors:fErrorsD,skipped:fSkippedD,elapsed:elapsedD,log:resultLogD,logTruncated:combinedLogD.length>5000,logTotal:combinedLogD.length,entity:target,totalRows:total,cancelled:wasCancelledD,startedAt:launchedAt,finishedAt:new Date(),mode:"delete",retryAll:retryAllD,retryTransient:retryTransientD,retryInfo:retryInfoD};
+      const builtResultD={passes:isRetry?(prevResult?.passes||1)+1:1,firstStartedAt:isRetry?(prevResult?.firstStartedAt||prevResult?.startedAt||launchedAt):launchedAt,created:0,updated:0,deleted:fDeleted,errors:fErrorsD,skipped:fSkippedD,elapsed:elapsedD,log:resultLogD,logTruncated:combinedLogD.length>5000,logTotal:combinedLogD.length,entity:target,totalRows:total,cancelled:wasCancelledD,startedAt:launchedAt,finishedAt:new Date(),mode:"delete",retryAll:retryAllD,retryTransient:retryTransientD,retryInfo:retryInfoD};
       setResult(builtResultD);
       setLoadProgress({done:total,total,current:wasCancelledD?"Cancelled":"Done"});
       setCancelling(false);
@@ -969,6 +980,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
       if(autoResume && timedOutStopD && !wasCancelledD && retryTransientD.length>0 && resumeDepthD<3){
         const rsD=new Set(retryTransientD);
         fullLog.current=fullLog.current.filter(e=>!(e.csvRowNumber>=2&&rsD.has(e.csvRowNumber-2)));
+        prepLogRef.current=prepLogRef.current.filter(e=>!(e.row>=2&&rsD.has(e.row-2)));
         setLoadProgress({done:0,total:rsD.size,current:`Chunk timeout — auto-resuming pass ${resumeDepthD+1}/3 (${rsD.size.toLocaleString()} rows, reduced settings)...`});
         runLoad(false,{retrySet:rsD,prevResult:builtResultD,transientOnly:true,autoResume:resumeDepthD+1});
       }
@@ -1368,11 +1380,13 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
     const wasCancelled=loadAbort.current;
     // Prep-loop entries (skipped lookups, prep errors, cancellations) live outside fullLog. Keep the
     // ORIGINAL run's prep entries so a later retry pass (which only re-runs batch rows) still shows them.
-    if(!isRetry) prepLogRef.current=logEntries.slice();
     // A retry pass has its OWN prep outcomes (re-check failures, delta-UNCHANGED because the
     // timed-out chunk actually applied server-side…) — merging them keeps the accounting summing
     // to the file size; the old code showed only the ORIGINAL run's prep entries (audit finding).
     const prepLog=isRetry?[...prepLogRef.current,...logEntries]:logEntries;
+    // Kept for the next retry pass and the Download Log — rows only: a row 0 note (CANCELLED…)
+    // describes this pass, not the next one. retryFailed strips the rows it re-runs.
+    prepLogRef.current=prepLog.filter(e=>e.row>=2);
     // Final log = prep entries + real per-row batch results (from fullLog ref). Capped for rendering.
     const batchLog=fullLog.current.map(e=>({row:e.csvRowNumber,status:e.status,detail:e.status==="ERROR"?(e.msg||"Batch error"):"OK",d365Id:""}));
     const combinedLog=[...prepLog,...batchLog];
@@ -1397,6 +1411,14 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
       const idx=e.csvRowNumber-2; if(seenIdx.has(idx)) continue; seenIdx.add(idx);
       retryAll.push(idx); if(isTransientError(e.msg)&&!timedOutCreate(e,idx)) retryTransient.push(idx);
     }
+    // Rows refused before sending (lookup not found, no existing record, a value that isn't a
+    // number…) are retryable too ("Retry all"): their preparation runs again, so a lookup created
+    // or a record added org-side in the meantime now resolves.
+    for(const e of prepLogRef.current){
+      if(e.status!=="ERROR") continue;
+      const idx=e.row-2; if(seenIdx.has(idx)) continue; seenIdx.add(idx);
+      retryAll.push(idx); if(isTransientError(e.detail)) retryTransient.push(idx); // nothing was sent: "aborted before prepare", "owner type unresolved (throttling)"
+    }
     // Cumulative counts/errors when this was a retry pass (the retried rows were previously errors, so
     // adding this pass's successes can't double-count). Errors are re-derived from the authoritative
     // fullLog + preserved prep entries + this pass's batch-level (row 0) failures.
@@ -1409,7 +1431,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
          ...errors.filter(e=>!(e.row>=2))]
       : errors;
     const retryInfo=isRetry?{attempted:retrySet.size,succeeded:created+updated,stillFailing:Math.max(0,retrySet.size-(created+updated)),transientOnly:!!opts.transientOnly}:null;
-    const builtResult={created:fCreated,updated:fUpdated,errors:fErrors,skipped:fSkipped,elapsed,log:resultLog,logTruncated:combinedLog.length>5000,logTotal:combinedLog.length,entity:target,totalRows:total,cancelled:wasCancelled,startedAt:launchedAt,finishedAt:new Date(),optionWarnings,retryAll,retryTransient,retryInfo};
+    const builtResult={passes:isRetry?(prevResult?.passes||1)+1:1,firstStartedAt:isRetry?(prevResult?.firstStartedAt||prevResult?.startedAt||launchedAt):launchedAt,created:fCreated,updated:fUpdated,errors:fErrors,skipped:fSkipped,elapsed,log:resultLog,logTruncated:combinedLog.length>5000,logTotal:combinedLog.length,entity:target,totalRows:total,cancelled:wasCancelled,startedAt:launchedAt,finishedAt:new Date(),optionWarnings,retryAll,retryTransient,retryInfo};
     setResult(builtResult);
     setLoadProgress({done:sendTotal,total:sendTotal,current:wasCancelled?"Cancelled":(notSent>0?`Done — ${sendTotal.toLocaleString()} sent, ${notSent.toLocaleString()} not eligible (no matching record / empty key / unchanged — see the log)`:"Done")});
     setCancelling(false);
@@ -1421,6 +1443,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
     if(autoResume && timedOutStop && !wasCancelled && retryTransient.length>0 && resumeDepth<3){
       const rs=new Set(retryTransient);
       fullLog.current=fullLog.current.filter(e=>!(e.csvRowNumber>=2&&rs.has(e.csvRowNumber-2)));
+      prepLogRef.current=prepLogRef.current.filter(e=>!(e.row>=2&&rs.has(e.row-2)));
       setLoadProgress({done:0,total:rs.size,current:`Chunk timeout — auto-resuming pass ${resumeDepth+1}/3 (${rs.size.toLocaleString()} rows, reduced settings)...`});
       runLoad(false,{retrySet:rs,prevResult:builtResult,transientOnly:true,autoResume:resumeDepth+1});
       return;
@@ -1447,8 +1470,9 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
     const idxs=transientOnly?(result.retryTransient||[]):(result.retryAll||[]);
     if(!idxs.length) return;
     const retrySet=new Set(idxs);
-    // Drop the old error entries for these rows so the fresh pass replaces them.
+    // Drop the old entries for these rows (sent or refused before sending) so the fresh pass replaces them.
     fullLog.current=fullLog.current.filter(e=>!(e.csvRowNumber>=2&&retrySet.has(e.csvRowNumber-2)));
+    prepLogRef.current=prepLogRef.current.filter(e=>!(e.row>=2&&retrySet.has(e.row-2)));
     runLoad(false,{retrySet,prevResult:result,transientOnly});
   };
   const steps=[{l:"Source",i:"📄"},{l:"Mapping",i:"🔗"},{l:"Lookups",i:"🔍"},{l:"Preview",i:"👁"},{l:"Run",i:"🚀"}];
@@ -2342,11 +2366,17 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
                   const esc=(v)=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return s.includes(",")||s.includes('"')||s.includes("\n")?`"${s.replace(/"/g,'""')}"`:s;};
                   // Export the COMPLETE log from fullLog ref (every processed row + columns), not the
                   // capped result.log. Reconstruct original columns from csvData.r via csvRowNumber.
-                  const full=fullLog.current||[];
+                  // Plus the rows refused or skipped BEFORE sending (lookup not found, no existing record,
+                  // empty key, delta-unchanged…): they only lived in the on-screen log, so the file
+                  // listed them as "UNACCOUNTED". No request columns for them — nothing was sent.
+                  // In CSV-row order, so a retried row sits at its place, not at the end.
+                  const sentRows=new Set((fullLog.current||[]).map(e=>e.csvRowNumber));
+                  const prepRows=(prepLogRef.current||[]).filter(e=>e.row>=2&&!sentRows.has(e.row)).map(e=>({csvRowNumber:e.row,status:e.status,msg:e.detail,notSent:true}));
+                  const full=[...(fullLog.current||[]),...prepRows].sort((a,b)=>a.csvRowNumber-b.csvRowNumber);
                   let lines, header;
                   if(full.length){
                     header=["CSV row","Status","Method","Request URL","Payload",...csvData.h,"Detail"].map(esc).join(",");
-                    lines=full.map(e=>{const orig=e.csvRowNumber>=2?csvData.r[e.csvRowNumber-2]:null;const req=buildRequestForRow(orig);return [fileRow(e.csvRowNumber),e.status,req?req.method:"",req?esc(`/api/data/v9.2/${req.path}`):"",req&&req.body?esc(JSON.stringify(req.body)):"",...csvData.h.map(h=>esc(orig?.[h]??"")),esc(e.status==="ERROR"?(e.msg||""):"OK")].join(",");});
+                    lines=full.map(e=>{const orig=e.csvRowNumber>=2?csvData.r[e.csvRowNumber-2]:null;const req=e.notSent?null:buildRequestForRow(orig);return [fileRow(e.csvRowNumber),e.status,req?req.method:"",req?esc(`/api/data/v9.2/${req.path}`):"",req&&req.body?esc(JSON.stringify(req.body)):"",...csvData.h.map(h=>esc(orig?.[h]??"")),esc(e.status==="ERROR"||e.notSent?(e.msg||""):"OK")].join(",");});
                   }else{
                     header="Row,Status,Detail";
                     lines=(result.log||[]).map(e=>[fileRow(e.row),e.status,esc(e.detail)].join(","));
@@ -2357,13 +2387,14 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
                   // rows); a summary must describe the lines below it, not a broken screen. The
                   // "unaccounted" line surfaces file rows that never reached the log at all.
                   const logCounts={};for(const e of full)logCounts[e.status]=(logCounts[e.status]||0)+1;
-                  const accounted=full.length+(result.skipped||0);
+                  const accounted=full.length?new Set(full.map(e=>e.csvRowNumber)).size:(result.skipped||0); // skipped rows are in the log now
                   const unaccounted=Math.max(0,(result.totalRows||0)-accounted);
                   const summary=[
                     "",
                     `# Summary${full.length?" (recomputed from the per-row log above)":""}`,
                     `# Entity: ${result.entity||target}`,
-                    `# Started: ${result.startedAt?result.startedAt.toLocaleString():"—"}`,
+                    `# Started: ${(result.firstStartedAt||result.startedAt)?(result.firstStartedAt||result.startedAt).toLocaleString():"—"}`,
+                    ...(result.passes>1?[`# Passes: ${result.passes} (the first run + ${result.passes-1} retr${result.passes>2?"ies":"y"})`]:[]),
                     `# Finished: ${result.finishedAt?result.finishedAt.toLocaleString():"—"}`,
                     `# Total rows in file: ${result.totalRows||0}`,
                     ...(full.length
@@ -2380,7 +2411,7 @@ export default function Loader({bp,orgInfo,theme,permissions,onBusyChange}){
                         ]),
                     `# Skipped (prep): ${result.skipped}`,
                     ...(unaccounted>0?[`# UNACCOUNTED (file rows never logged — run died early?): ${unaccounted}`]:[]),
-                    `# Duration: ${result.elapsed}s`,
+                    `# Duration: ${result.elapsed}s${result.passes>1?" (last pass)":""}`,
                     `# Timestamp: ${new Date().toISOString()}`,
                   ];
                   dl("\uFEFF"+[header,...lines,...summary].join("\n"),"text/csv;charset=utf-8",expName(`colvio_load_${result.entity||target}`,"csv",true));
