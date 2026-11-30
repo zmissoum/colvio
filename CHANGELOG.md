@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.225] - 2026-11-30
+### Changed - Data Loader: big imports no longer slow themselves down, nothing changes on screen
+- **A `$batch` counts as one request for the API meter.** Colvio counted every row of a `$batch` against the 6,000-requests-per-5-minutes quota and paused at 5,400, so any load past ~5,000 rows crawled at about 18 rows a second (50,000 rows: ~45 minutes, while the screen promised thousands per second). Microsoft counts a `$batch` as one request for this limit (its operations weigh on the execution-time limit, which Dataverse enforces with 429 + Retry-After, already honored). Same for a raw `$batch` sent from the API Tester or the Script Console.
+- **A failed `$batch` is split in halves, not sent row by row.** A `$batch` answered as a whole with an error (5xx, network, a 429 still there after the retries) used to send its 200 to 500 rows one by one; it is now sent again in two halves, recursively, and only a group of 10 rows or fewer goes row by row. Create, upsert, delete and associate.
+- **Owner type (user or team) read 80 ids at a time.** A file mapping owners by GUID read 1 to 2 requests per distinct owner before the first write; it now reads one OR-filter on users then one on teams per 80 ids, with the per-id probe kept as the fallback of a failed read.
+
+### Fixed
+- A session expiring mid-chunk on create or upsert fell back to sending each row on a dead session; it now stops the run with the Reconnect banner, and the rows already written in that chunk stay counted (a re-sent create would duplicate them).
+
 ## [1.11.224] - 2026-11-30
 ### Changed - Faster panel start, nothing changes on screen
 - **Modules load on demand.** The panel's main file goes from ~1,716 KB to ~990 KB: Data Explorer, Data Loader and Script Console stay in it (they are mounted from the start and kept alive), and the 21 other modules and the Help tab each become their own chunk. Right after connection the chunks are fetched in the background, so opening a module shows it at once, as before.

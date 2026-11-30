@@ -287,6 +287,55 @@ describe("content script - writes", () => {
     expect(r.result).toMatchObject({ done: 1, already: 1 });
     expect(r.result.errors[0].msg).toMatch(/Does Not Exist/);
   });
+  // a $batch answering every Content-ID it carries with 204 (created)
+  const okBatch = (url, opts) => batchReply([...String(opts.body).matchAll(/Content-ID: (\d+)/g)].map(m => [Number(m[1]), 204, null]));
+  const batchRows = (q) => [...String(q.body).matchAll(/Content-ID: (\d+)/g)].map(m => Number(m[1]));
+  it("a failed $batch is split in halves and sent again, never row by row (down to 10 rows)", async () => {
+    const recs = Array.from({ length: 25 }, (_, i) => ({ name: `A${i + 1}` }));
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(500, { error: { message: "boom" } }) }); // 1..25
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });                                       // 1..13
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(503, "busy") });                     // 14..25
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });                                       // 14..19
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });                                       // 20..25
+    const n = requests.length;
+    const r = await send("batchCreate", { entitySet: "accounts", records: recs });
+    const sent = since(n);
+    expect(sent.every(q => /\$batch$/.test(q.url))).toBe(true); // no per-row POST
+    expect(sent.map(batchRows).map(a => `${a[0]}-${a[a.length - 1]}`)).toEqual(["1-25", "1-13", "14-25", "14-19", "20-25"]);
+    expect(r.result.created).toBe(25);
+    expect(r.result.errors).toHaveLength(0);
+    expect(r.result.log.map(e => e.row).sort((a, b) => a - b)).toEqual(recs.map((_, i) => i + 1));
+  });
+  it("a failed $batch of 10 rows or fewer goes row by row; refused keys are never sent", async () => {
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(500, "boom") });
+    const n = requests.length;
+    const items = [{ keyValue: G(1), record: { name: "x" } }, { keyValue: "not-a-guid", record: { name: "y" } }, { keyValue: G(3), record: { name: "z" } }];
+    const r = await send("batchUpsert", { entitySet: "accounts", keyField: "accountid", isPrimaryKey: true, items });
+    const sent = since(n);
+    expect(sent.map(q => q.method + " " + q.url.replace(/^.*\/v9\.2\//, ""))).toEqual(["POST $batch", `PATCH accounts(${G(1)})`, `PATCH accounts(${G(3)})`]);
+    expect(r.result.updated).toBe(2);
+    expect(r.result.errors.map(e => e.row)).toEqual([2]);
+  });
+  it("a session dying mid-split keeps the rows already written and stops the run", async () => {
+    const recs = Array.from({ length: 30 }, (_, i) => ({ name: `B${i + 1}` }));
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(500, "boom") });
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(401, "expired") });
+    const r = await send("batchCreate", { entitySet: "accounts", records: recs });
+    expect(r.result.aborted).toBe(true);
+    expect(r.result.created).toBe(15);
+    expect(r.result.errors).toHaveLength(15);
+    expect(r.result.errors.every(e => /SESSION_EXPIRED/.test(e.msg))).toBe(true);
+    // a 401 before anything answered: the call fails as a whole (the panel shows Reconnect)
+    script.push({ method: "POST", re: /\$batch$/, answer: () => reply(401, "expired") });
+    expect((await send("batchCreate", { entitySet: "accounts", records: recs })).error).toMatch(/SESSION_EXPIRED/);
+  });
+  it("a $batch counts as ONE request for the API meter, whatever it carries", async () => {
+    const before = (await send("getApiStats", {})).result.total;
+    script.push({ method: "POST", re: /\$batch$/, answer: okBatch });
+    await send("batchCreate", { entitySet: "accounts", records: Array.from({ length: 200 }, (_, i) => ({ name: `C${i}` })) });
+    expect((await send("getApiStats", {})).result.total - before).toBe(1);
+  });
   it("run tokens: an aborted run sends nothing and reports every row as retryable", async () => {
     const rid = (await send("resetBatchAbort", {})).result.runId;
     expect(rid).toBeGreaterThan(0);

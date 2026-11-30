@@ -116,22 +116,54 @@ export const isRunAborted = (runId) => abortedRuns.has(runId);
 // the untouched rows must NOT vanish from the results — the run would look "done" while most of
 // the file was never sent. Give every row with no log entry an explicit, RETRYABLE error, and
 // tell the panel this call ended aborted so it stops dispatching further chunks.
-export const padAbortedRows = (results, total, runId) => {
-  results.aborted = isRunAborted(runId);
-  if (!results.aborted) return;
+export const padUnlogged = (results, total, msg) => {
   const seen = new Set(results.log.map(e => e.row));
-  const msg = "Aborted before send — the run stopped early (chunk timeout or cancel); retry to send this row";
   for (let i = 1; i <= total; i++) {
     if (seen.has(i)) continue;
     results.log.push({ row: i, status: "ERROR", msg });
     results.errors.push({ row: i, msg, payload: "" });
   }
 };
+export const padAbortedRows = (results, total, runId) => {
+  results.aborted = !!results.aborted || isRunAborted(runId); // already true when the session died mid-call (sessionDied)
+  if (!results.aborted) return;
+  padUnlogged(results, total, "Aborted before send — the run stopped early (chunk timeout or cancel); retry to send this row");
+};
+
+// A whole $batch that fails (5xx, a transport error, a 429 still there after the retries) used to
+// send its rows ONE BY ONE — up to 500 sequential requests for a single bad answer, minutes of a
+// run. Now it is split in two and each half goes again as a $batch, down to `min` rows, and only
+// those last few go row by row. send(lo, hi) sends rows [lo, hi) of the chunk and logs every one:
+// true = answered, false = the batch as a whole failed; it may throw (transport). serial(lo, hi)
+// is the per-row fallback. A SESSION_EXPIRED error is never split: it is rethrown at once.
+export const SPLIT_MIN = 10;
+export async function sendSplitting(n, send, serial, aborted, min = SPLIT_MIN) {
+  const go = async (lo, hi) => {
+    if (lo >= hi || aborted()) return;
+    let ok = false;
+    try { ok = await send(lo, hi); }
+    catch (e) {
+      if (/SESSION_EXPIRED/.test(String(e?.message || e))) throw e;
+      if (aborted()) return; // cancelled mid-request — padAbortedRows accounts for the rows
+    }
+    if (ok) return;
+    if (hi - lo <= min) { await serial(lo, hi); return; }
+    const mid = lo + Math.ceil((hi - lo) / 2);
+    await go(lo, mid);
+    await go(mid, hi);
+  };
+  await go(0, n);
+}
+export const SESSION_EXPIRED_MSG = "SESSION_EXPIRED: Session expired mid-run — refresh D365 (F5), reconnect, then retry the remaining rows";
 
 // ── API meter and pacing ───────────────────────────────────
-// Dataverse service protection: ~6,000 requests per user per 5-minute sliding window (each
-// operation inside a $batch counts). Every request Colvio sends is logged here; above 90 % of the
-// quota the next request WAITS for the window to slide instead of hitting a 429 and its back-off.
+// Dataverse service protection: ~6,000 requests per user per 5-minute sliding window, per web
+// server. A $batch is ONE request for this limit (Microsoft: "a batch ... avoids the number of
+// requests limit"; its operations count toward the execution-time limit, which Dataverse enforces
+// with 429 + Retry-After). Counting every operation of a $batch used to cap the Data Loader at
+// 5,400 rows per 5 minutes (~18 rows/s) on any big file. Every request Colvio sends is logged
+// here; above 90 % of the quota the next request WAITS for the window to slide instead of hitting
+// a 429 and its back-off.
 // The panel reads the meter (getApiStats) for its sidebar.
 export const API_WINDOW_MS = 300000, API_LIMIT = 6000, API_PACE_AT = 5400;
 export const apiLog = [];
@@ -149,7 +181,6 @@ export async function apiPace(n = 1) {
   for (let i = 0; i < n; i++) apiLog.push(now);
   apiTotal += n;
 }
-export const batchOps = (body) => Math.max(1, (String(body || "").match(/Content-Type:\s*application\/http/gi) || []).length);
 
 // Annotations: formatted values and lookup table names are what the UI shows; the paging cookie
 // and record-count annotations drive FetchXML paging. associatednavigationproperty — one more
@@ -310,14 +341,14 @@ export async function countByFilter(entitySet, idField, filter) {
   return n;
 }
 
-// Fetch a $batch with automatic 429 (Service Protection) backoff. Dataverse counts every
-// operation inside a $batch against the request budget, so big loads can hit 429 — this honors
+// Fetch a $batch with automatic 429 (Service Protection) backoff. A $batch is one request for the
+// request-count limit, but its operations add up toward the execution-time limit, so big loads
+// can hit 429 — this honors
 // Retry-After (capped) and retries the same batch instead of surfacing a throttle as a row error.
 export async function fetchBatchWithRetry(url, options, maxRetries = 4, isAborted = () => batchAborted) {
   let attempt = 0;
-  const ops = batchOps(options && options.body);
   while (true) {
-    await apiPace(ops);
+    await apiPace();
     const resp = await fetch(url, options);
     if (resp.status !== 429 || attempt >= maxRetries || isAborted()) return resp;
     const ra = parseInt(resp.headers.get("Retry-After") || "", 10);
@@ -393,8 +424,8 @@ export async function rawRequest(params, timeoutMs, { apiOnly = false } = {}) {
   if (hasBody && !finalHeaders["Content-Type"] && !finalHeaders["content-type"]) {
     finalHeaders["Content-Type"] = "application/json";
   }
-  // before the timer, like dvRequest; a $batch counts every operation it carries
-  await apiPace(hasBody && typeof params.body === "string" ? batchOps(params.body) : 1);
+  // before the timer, like dvRequest; a $batch is one request for the quota (see apiPace)
+  await apiPace();
   const t0 = Date.now();
   const ctrl = new AbortController();
   const tmo = setTimeout(() => ctrl.abort(), timeoutMs);

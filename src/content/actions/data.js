@@ -1,7 +1,18 @@
 // Content script › data. Data — queries (OData, FetchXML, raw), the $batch pipelines (create / upsert / delete / associate), single updates, raw requests for the API Tester and the Script Console, the recycle bin and audit reads.
 // One async function per action; `params` is what the panel sent. Every request goes through
 // core.js (dvRequest: host lock, pacing, timeouts, 429 back-off).
-import { API_LIMIT, API_PACE_AT, SAFE_NAME, apiLog, apiPacedMs, apiTotal, apiTrim, batchRunId, buildKeyPath, d365Context, dvRequest, extractContext, fetchBatchWithRetry, fxEntitySets, getCurrentRecord, isRunAborted, padAbortedRows, rawRequest, runSignal, validateEntitySet, validateGuid, validateName } from "../core.js";
+import { API_LIMIT, API_PACE_AT, SAFE_NAME, SESSION_EXPIRED_MSG, padUnlogged, sendSplitting, apiLog, apiPacedMs, apiTotal, apiTrim, batchRunId, buildKeyPath, d365Context, dvRequest, extractContext, fetchBatchWithRetry, fxEntitySets, getCurrentRecord, isRunAborted, padAbortedRows, rawRequest, runSignal, validateEntitySet, validateGuid, validateName } from "../core.js";
+
+// SESSION_EXPIRED mid-call. Nothing logged yet → rethrow: the panel shows Reconnect and records
+// every row of the call as retryable. Some rows already answered (a split run) → those results
+// must survive (a re-sent create would duplicate), so the rest are padded with the session
+// error and the call ends aborted, which stops the panel's pool.
+const sessionDied = (e, results, total) => {
+  if (!/SESSION_EXPIRED/.test(String(e?.message || e)) || !results.log.length) return false;
+  padUnlogged(results, total, SESSION_EXPIRED_MSG);
+  results.aborted = true;
+  return true;
+};
 
 const ACTIONS = {
   async fetchXml(params) {
@@ -204,82 +215,63 @@ const ACTIONS = {
       return log;
     };
 
+    const BATCH_HEADERS = { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" };
     for (let batch = 0; batch < records.length; batch += BATCH_SIZE) {
       if (aborted()) break; // user cancelled / chunk timed out — stop sending further chunks
       const chunk = records.slice(batch, batch + BATCH_SIZE);
-      const boundary = "batch_d365_" + Date.now() + "_" + batch;
-
-      // One changeset per record → per-record granularity
-      let body = "";
-      for (let i = 0; i < chunk.length; i++) {
-        const csName = "cs_" + Date.now() + "_" + (batch + i);
-        const clean = buildClean(chunk[i]);
-        body += "--" + boundary + "\r\n";
-        body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
-        body += "--" + csName + "\r\n";
-        body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
-        body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
-        body += "POST " + baseUrl + "/" + entitySet + " HTTP/1.1\r\n";
-        body += "Content-Type: application/json\r\n";
-        body += bypassHeaderLines;
-        body += "\r\n";
-        body += JSON.stringify(clean) + "\r\n";
-        body += "--" + csName + "--\r\n";
-      }
-      body += "--" + boundary + "--\r\n";
-
-      try {
+      // Rows [lo, hi) of the chunk as ONE $batch — one changeset per record → per-record
+      // granularity. true = answered (every row logged); false = the batch failed as a whole and
+      // sendSplitting sends it again in halves.
+      const sendRange = async (lo, hi) => {
+        const boundary = "batch_d365_" + Date.now() + "_" + (batch + lo);
+        let body = "";
+        for (let i = lo; i < hi; i++) {
+          const csName = "cs_" + Date.now() + "_" + (batch + i);
+          const clean = buildClean(chunk[i]);
+          body += "--" + boundary + "\r\n";
+          body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
+          body += "--" + csName + "\r\n";
+          body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
+          body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
+          body += "POST " + baseUrl + "/" + entitySet + " HTTP/1.1\r\n";
+          body += "Content-Type: application/json\r\n";
+          body += bypassHeaderLines;
+          body += "\r\n";
+          body += JSON.stringify(clean) + "\r\n";
+          body += "--" + csName + "--\r\n";
+        }
+        body += "--" + boundary + "--\r\n";
         const resp = await fetchBatchWithRetry(baseUrl + "/$batch", {
           method: "POST",
-          headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" },
+          headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, ...BATCH_HEADERS },
           body,
           credentials: "same-origin",
           signal: runSignal(myRun),
         }, 4, aborted);
-        if (resp.ok) {
-          const respText = await resp.text();
-          const chunkLog = parseBatchResponse(respText, batch, chunk.length);
-          for (const entry of chunkLog) {
-            if (entry.status === "ERROR") {
-              results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
-            } else {
-              results.created++;
-            }
-            results.log.push(entry);
-          }
-          {
-            // Pad any item with no parsed response. The parser maps by Content-ID, so a gap is
-            // a SPECIFIC row — pad by row number (seen-set), not by tail position.
-            const seen = new Set(chunkLog.map(e => e.row));
-            for (let i = 0; i < chunk.length; i++) {
-              const rowIdx = batch + i + 1;
-              if (seen.has(rowIdx)) continue;
-              results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
-              results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
-            }
-          }
-        } else {
-          // A 401 on the $batch endpoint means the SESSION died mid-run — serial-falling-back
-          // would grind through thousands of doomed per-row requests with no reconnect banner
-          // (audit finding). Throw the session marker so the bridge stops the pool and the UI
-          // shows Reconnect; rows of this and later chunks become explicit retryable errors.
-          if (resp.status === 401) throw new Error("SESSION_EXPIRED: Session expired mid-run — refresh D365 (F5), reconnect, then retry the remaining rows");
-          for (let i = 0; i < chunk.length; i++) {
-            const rowIdx = batch + i + 1;
-            if (aborted()) break; // cancelled — stop the serial fallback
-            try {
-              await dvRequest("POST", entitySet, buildClean(chunk[i]), bypassHeaderObj);
-              results.created++;
-              results.log.push({ row: rowIdx, status: "CREATED" });
-            } catch (e) {
-              const msg = e.message?.substring(0, 500) || "Error";
-              results.errors.push({ row: rowIdx, msg, payload: JSON.stringify(chunk[i]).substring(0, 200) });
-              results.log.push({ row: rowIdx, status: "ERROR", msg });
-            }
-          }
+        // A 401 on the $batch endpoint means the SESSION died mid-run — falling back row by row
+        // would grind through doomed requests with no reconnect banner (audit finding). Throw the
+        // session marker so the bridge stops the pool and the UI shows Reconnect.
+        if (resp.status === 401) throw new Error(SESSION_EXPIRED_MSG);
+        if (!resp.ok) return false;
+        const chunkLog = parseBatchResponse(await resp.text(), batch + lo, hi - lo);
+        for (const entry of chunkLog) {
+          if (entry.status === "ERROR") results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
+          else results.created++;
+          results.log.push(entry);
         }
-      } catch (batchErr) {
-        for (let i = 0; i < chunk.length; i++) {
+        // Pad any item with no parsed response. The parser maps by Content-ID, so a gap is
+        // a SPECIFIC row — pad by row number (seen-set), not by tail position.
+        const seen = new Set(chunkLog.map(e => e.row));
+        for (let i = lo; i < hi; i++) {
+          const rowIdx = batch + i + 1;
+          if (seen.has(rowIdx)) continue;
+          results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
+          results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
+        }
+        return true;
+      };
+      const serialRange = async (lo, hi) => {
+        for (let i = lo; i < hi; i++) {
           const rowIdx = batch + i + 1;
           if (aborted()) break; // cancelled — stop the serial fallback
           try {
@@ -292,7 +284,9 @@ const ACTIONS = {
             results.log.push({ row: rowIdx, status: "ERROR", msg });
           }
         }
-      }
+      };
+      try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
+      catch (e) { if (sessionDied(e, results, records.length)) break; throw e; }
     }
     padAbortedRows(results, records.length, myRun);
     result = results;
@@ -386,95 +380,74 @@ const ACTIONS = {
       return log;
     };
 
+    const BATCH_HEADERS = { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" };
     for (let batch = 0; batch < items.length; batch += BATCH_SIZE) {
       if (aborted()) break; // user cancelled / chunk timed out — stop sending further chunks
       const chunk = items.slice(batch, batch + BATCH_SIZE);
-      const boundary = "batch_d365_" + Date.now() + "_" + batch;
-
-      // One changeset per record → per-record atomicity, errors don't cascade.
-      // Still a single HTTP roundtrip for the whole chunk.
-      let body = "", parts = 0;
-      const refused = new Set(); // rows whose key was refused — logged, never sent, not padded
+      // Rows whose key can't address a record — logged once, never sent, never padded.
+      const refused = new Set();
       for (let i = 0; i < chunk.length; i++) {
-        const csName = "cs_" + Date.now() + "_" + (batch + i);
-        const clean = buildClean(chunk[i]);
         const kp = buildPath(chunk[i]);
-        if (kp.error) { refused.add(batch + i + 1); refuse(batch + i + 1, kp.error, JSON.stringify(chunk[i].record).substring(0, 200)); continue; }
-        const path = kp.path;
-        parts++;
-        body += "--" + boundary + "\r\n";
-        body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
-        body += "--" + csName + "\r\n";
-        body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
-        body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
-        body += "PATCH " + baseUrl + "/" + path + " HTTP/1.1\r\n";
-        body += "Content-Type: application/json\r\n";
-        body += bypassHeaderLines;
-        body += "\r\n";
-        body += JSON.stringify(clean) + "\r\n";
-        body += "--" + csName + "--\r\n";
+        if (kp.error) { refused.add(batch + i + 1); refuse(batch + i + 1, kp.error, JSON.stringify(chunk[i].record).substring(0, 200)); }
       }
-      body += "--" + boundary + "--\r\n";
-      if (!parts) continue; // every key of the chunk refused — nothing to send
-
-      try {
+      // Rows [lo, hi) as ONE $batch, one changeset per record → per-record atomicity, errors don't
+      // cascade. false = the batch failed as a whole (sendSplitting sends it again in halves).
+      const sendRange = async (lo, hi) => {
+        const boundary = "batch_d365_" + Date.now() + "_" + (batch + lo);
+        let body = "", parts = 0;
+        for (let i = lo; i < hi; i++) {
+          if (refused.has(batch + i + 1)) continue;
+          const csName = "cs_" + Date.now() + "_" + (batch + i);
+          const clean = buildClean(chunk[i]);
+          parts++;
+          body += "--" + boundary + "\r\n";
+          body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
+          body += "--" + csName + "\r\n";
+          body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
+          body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
+          body += "PATCH " + baseUrl + "/" + buildPath(chunk[i]).path + " HTTP/1.1\r\n";
+          body += "Content-Type: application/json\r\n";
+          body += bypassHeaderLines;
+          body += "\r\n";
+          body += JSON.stringify(clean) + "\r\n";
+          body += "--" + csName + "--\r\n";
+        }
+        body += "--" + boundary + "--\r\n";
+        if (!parts) return true; // every key of the range refused — nothing to send
         const resp = await fetchBatchWithRetry(baseUrl + "/$batch", {
           method: "POST",
-          headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" },
+          headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, ...BATCH_HEADERS },
           body,
           credentials: "same-origin",
           signal: runSignal(myRun),
         }, 4, aborted);
-        if (resp.ok) {
-          const respText = await resp.text();
-          const chunkLog = parseBatchResponse(respText, batch, chunk.length);
-          for (const entry of chunkLog) {
-            if (entry.status === "ERROR") {
-              results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
-            } else if (entry.status === "CREATED") {
-              // Upsert that CREATED a record (201) — counted separately from real updates so the
-              // result card's Created/Updated split matches the log + the rollback set.
-              results.created++;
-            } else {
-              results.updated++;
-            }
-            results.log.push(entry);
+        if (resp.status === 401) throw new Error(SESSION_EXPIRED_MSG); // session died: see batchCreate
+        if (!resp.ok) return false;
+        const chunkLog = parseBatchResponse(await resp.text(), batch + lo, hi - lo);
+        for (const entry of chunkLog) {
+          if (entry.status === "ERROR") {
+            results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
+          } else if (entry.status === "CREATED") {
+            // Upsert that CREATED a record (201) — counted separately from real updates so the
+            // result card's Created/Updated split matches the log + the rollback set.
+            results.created++;
+          } else {
+            results.updated++;
           }
-          // Pad missing entries (parser couldn't extract — mark as unknown)
-          {
-            // Pad any item with no parsed response. The parser maps by Content-ID, so a gap is
-            // a SPECIFIC row — pad by row number (seen-set), not by tail position.
-            const seen = new Set(chunkLog.map(e => e.row));
-            for (let i = 0; i < chunk.length; i++) {
-              const rowIdx = batch + i + 1;
-              if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
-              results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
-              results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
-            }
-          }
-        } else {
-          // Batch endpoint failed entirely — fall back to serial PATCH for this chunk.
-          // 401 = session died mid-run: throw the marker instead of grinding doomed
-          // per-row requests with no reconnect banner (audit finding).
-          if (resp.status === 401) throw new Error("SESSION_EXPIRED: Session expired mid-run — refresh D365 (F5), reconnect, then retry the remaining rows");
-          for (let i = 0; i < chunk.length; i++) {
-            const rowIdx = batch + i + 1;
-            if (aborted()) break; // cancelled — stop the serial fallback
-            if (refused.has(rowIdx)) continue;
-            try {
-              await dvRequest("PATCH", buildPath(chunk[i]).path, buildClean(chunk[i]), fbHeaders);
-              results.updated++;
-              results.log.push({ row: rowIdx, status: "UPSERTED" });
-            } catch (e) {
-              const msg = e.message?.substring(0, 500) || "Error";
-              results.errors.push({ row: rowIdx, msg, payload: JSON.stringify(chunk[i].record).substring(0, 200) });
-              results.log.push({ row: rowIdx, status: "ERROR", msg });
-            }
-          }
+          results.log.push(entry);
         }
-      } catch (batchErr) {
-        // Network/transport failure — same fallback
-        for (let i = 0; i < chunk.length; i++) {
+        // Pad any item with no parsed response, by row number (the parser maps by Content-ID).
+        const seen = new Set(chunkLog.map(e => e.row));
+        for (let i = lo; i < hi; i++) {
+          const rowIdx = batch + i + 1;
+          if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
+          results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
+          results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
+        }
+        return true;
+      };
+      const serialRange = async (lo, hi) => {
+        for (let i = lo; i < hi; i++) {
           const rowIdx = batch + i + 1;
           if (aborted()) break; // cancelled — stop the serial fallback
           if (refused.has(rowIdx)) continue;
@@ -488,7 +461,9 @@ const ACTIONS = {
             results.log.push({ row: rowIdx, status: "ERROR", msg });
           }
         }
-      }
+      };
+      try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
+      catch (e) { if (sessionDied(e, results, items.length)) break; throw e; }
     }
     padAbortedRows(results, items.length, myRun);
     result = results;
@@ -563,41 +538,37 @@ const ACTIONS = {
     for (let batch = 0; batch < items.length; batch += BATCH_SIZE) {
       if (aborted()) break;
       const chunk = items.slice(batch, batch + BATCH_SIZE);
-      const boundary = "batch_d365_" + Date.now() + "_" + batch;
-      let body = "", parts = 0;
       const refused = new Set();
       for (let i = 0; i < chunk.length; i++) {
-        const rowIdx = batch + i + 1;
         const it = chunk[i] || {};
         try { validateGuid(it.id1); validateGuid(it.id2); }
-        catch { refused.add(rowIdx); refuse(rowIdx, "Both ends must be GUIDs"); continue; }
-        parts++;
-        const csName = "cs_" + Date.now() + "_" + (batch + i);
-        body += "--" + boundary + "\r\n";
-        body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
-        body += "--" + csName + "\r\n";
-        body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
-        body += "Content-ID: " + rowIdx + "\r\n\r\n";
-        if (removing) {
-          body += "DELETE " + baseUrl + "/" + pathOf(it) + " HTTP/1.1\r\n\r\n";
-        } else {
-          body += "POST " + baseUrl + "/" + pathOf(it) + " HTTP/1.1\r\n";
-          body += "Content-Type: application/json\r\n\r\n";
-          body += JSON.stringify(bodyOf(it)) + "\r\n";
-        }
-        body += "--" + csName + "--\r\n";
+        catch { refused.add(batch + i + 1); refuse(batch + i + 1, "Both ends must be GUIDs"); }
       }
-      body += "--" + boundary + "--\r\n";
-      if (!parts) continue;
-      const serial = async () => {
-        for (let i = 0; i < chunk.length; i++) {
+      const sendRange = async (lo, hi) => {
+        const boundary = "batch_d365_" + Date.now() + "_" + (batch + lo);
+        let body = "", parts = 0;
+        for (let i = lo; i < hi; i++) {
           const rowIdx = batch + i + 1;
-          if (aborted()) break;
           if (refused.has(rowIdx)) continue;
-          take(rowIdx, await single(chunk[i]));
+          const it = chunk[i];
+          parts++;
+          const csName = "cs_" + Date.now() + "_" + (batch + i);
+          body += "--" + boundary + "\r\n";
+          body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
+          body += "--" + csName + "\r\n";
+          body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
+          body += "Content-ID: " + rowIdx + "\r\n\r\n";
+          if (removing) {
+            body += "DELETE " + baseUrl + "/" + pathOf(it) + " HTTP/1.1\r\n\r\n";
+          } else {
+            body += "POST " + baseUrl + "/" + pathOf(it) + " HTTP/1.1\r\n";
+            body += "Content-Type: application/json\r\n\r\n";
+            body += JSON.stringify(bodyOf(it)) + "\r\n";
+          }
+          body += "--" + csName + "--\r\n";
         }
-      };
-      try {
+        body += "--" + boundary + "--\r\n";
+        if (!parts) return true;
         const resp = await fetchBatchWithRetry(baseUrl + "/$batch", {
           method: "POST",
           headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" },
@@ -605,23 +576,28 @@ const ACTIONS = {
           credentials: "same-origin",
           signal: runSignal(myRun),
         }, 4, aborted);
-        if (resp.ok) {
-          const chunkLog = parseBatchResponse(await resp.text(), batch, chunk.length);
-          const seen = new Set();
-          for (const entry of chunkLog) { seen.add(entry.row); const { row, ...rest } = entry; take(row, rest); }
-          for (let i = 0; i < chunk.length; i++) {
-            const rowIdx = batch + i + 1;
-            if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
-            refuse(rowIdx, "No response received from batch");
-          }
-        } else {
-          if (resp.status === 401) throw new Error("SESSION_EXPIRED: Session expired mid-run — refresh D365 (F5), reconnect, then retry the remaining rows");
-          await serial();
+        if (resp.status === 401) throw new Error(SESSION_EXPIRED_MSG);
+        if (!resp.ok) return false;
+        const chunkLog = parseBatchResponse(await resp.text(), batch + lo, hi - lo);
+        const seen = new Set();
+        for (const entry of chunkLog) { seen.add(entry.row); const { row, ...rest } = entry; take(row, rest); }
+        for (let i = lo; i < hi; i++) {
+          const rowIdx = batch + i + 1;
+          if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
+          refuse(rowIdx, "No response received from batch");
         }
-      } catch (batchErr) {
-        if (/SESSION_EXPIRED/.test(String(batchErr?.message || ""))) throw batchErr;
-        await serial();
-      }
+        return true;
+      };
+      const serialRange = async (lo, hi) => {
+        for (let i = lo; i < hi; i++) {
+          const rowIdx = batch + i + 1;
+          if (aborted()) break;
+          if (refused.has(rowIdx)) continue;
+          take(rowIdx, await single(chunk[i]));
+        }
+      };
+      try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
+      catch (e) { if (sessionDied(e, results, items.length)) break; throw e; }
     }
     padAbortedRows(results, items.length, myRun);
     result = results;
@@ -684,27 +660,28 @@ const ACTIONS = {
     for (let batch = 0; batch < items.length; batch += BATCH_SIZE) {
       if (aborted()) break; // user cancelled / chunk timed out — stop sending further chunks
       const chunk = items.slice(batch, batch + BATCH_SIZE);
-      const boundary = "batch_d365_" + Date.now() + "_" + batch;
-      let body = "", parts = 0;
       const refused = new Set();
       for (let i = 0; i < chunk.length; i++) {
-        const csName = "cs_" + Date.now() + "_" + (batch + i);
         const kp = buildPath(chunk[i]);
-        if (kp.error) { refused.add(batch + i + 1); refuse(batch + i + 1, kp.error); continue; }
-        const path = kp.path;
-        parts++;
-        body += "--" + boundary + "\r\n";
-        body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
-        body += "--" + csName + "\r\n";
-        body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
-        body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
-        body += "DELETE " + baseUrl + "/" + path + " HTTP/1.1\r\n" + bypassHeaderLinesD + "\r\n";
-        body += "--" + csName + "--\r\n";
+        if (kp.error) { refused.add(batch + i + 1); refuse(batch + i + 1, kp.error); }
       }
-      body += "--" + boundary + "--\r\n";
-      if (!parts) continue; // every key of the chunk refused — nothing to send
-
-      try {
+      const sendRange = async (lo, hi) => {
+        const boundary = "batch_d365_" + Date.now() + "_" + (batch + lo);
+        let body = "", parts = 0;
+        for (let i = lo; i < hi; i++) {
+          if (refused.has(batch + i + 1)) continue;
+          const csName = "cs_" + Date.now() + "_" + (batch + i);
+          parts++;
+          body += "--" + boundary + "\r\n";
+          body += "Content-Type: multipart/mixed; boundary=" + csName + "\r\n\r\n";
+          body += "--" + csName + "\r\n";
+          body += "Content-Type: application/http\r\nContent-Transfer-Encoding: binary\r\n";
+          body += "Content-ID: " + (batch + i + 1) + "\r\n\r\n";
+          body += "DELETE " + baseUrl + "/" + buildPath(chunk[i]).path + " HTTP/1.1\r\n" + bypassHeaderLinesD + "\r\n";
+          body += "--" + csName + "--\r\n";
+        }
+        body += "--" + boundary + "--\r\n";
+        if (!parts) return true; // every key of the range refused — nothing to send
         const resp = await fetchBatchWithRetry(baseUrl + "/$batch", {
           method: "POST",
           headers: { "Content-Type": "multipart/mixed; boundary=" + boundary, "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" },
@@ -712,48 +689,35 @@ const ACTIONS = {
           credentials: "same-origin",
           signal: runSignal(myRun),
         }, 4, aborted);
-        if (resp.ok) {
-          const respText = await resp.text();
-          const chunkLog = parseBatchResponse(respText, batch, chunk.length);
-          for (const entry of chunkLog) {
-            if (entry.status === "ERROR") results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
-            else results.deleted++;
-            results.log.push(entry);
-          }
-          {
-            // Pad any item with no parsed response. The parser maps by Content-ID, so a gap is
-            // a SPECIFIC row — pad by row number (seen-set), not by tail position.
-            const seen = new Set(chunkLog.map(e => e.row));
-            for (let i = 0; i < chunk.length; i++) {
-              const rowIdx = batch + i + 1;
-              if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
-              results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
-              results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
-            }
-          }
-        } else {
-          // A 401 on the $batch endpoint means the SESSION died mid-run — serial-falling-back
-          // would grind through thousands of doomed per-row requests with no reconnect banner
-          // (audit finding). Throw the session marker so the bridge stops the pool and the UI
-          // shows Reconnect; rows of this and later chunks become explicit retryable errors.
-          if (resp.status === 401) throw new Error("SESSION_EXPIRED: Session expired mid-run — refresh D365 (F5), reconnect, then retry the remaining rows");
-          for (let i = 0; i < chunk.length; i++) {
-            const rowIdx = batch + i + 1;
-            if (aborted()) break; // cancelled — stop the serial fallback
-            if (refused.has(rowIdx)) continue;
-            try { await dvRequest("DELETE", buildPath(chunk[i]).path, null, bypassHeaderObjD || undefined); results.deleted++; results.log.push({ row: rowIdx, status: "DELETED" }); }
-            catch (e) { const msg = e.message?.substring(0, 500) || "Error"; results.errors.push({ row: rowIdx, msg, payload: "" }); results.log.push({ row: rowIdx, status: "ERROR", msg }); }
-          }
+        if (resp.status === 401) throw new Error(SESSION_EXPIRED_MSG); // session died: see batchCreate
+        if (!resp.ok) return false;
+        const chunkLog = parseBatchResponse(await resp.text(), batch + lo, hi - lo);
+        for (const entry of chunkLog) {
+          if (entry.status === "ERROR") results.errors.push({ row: entry.row, msg: entry.msg || "Batch error", payload: "" });
+          else results.deleted++;
+          results.log.push(entry);
         }
-      } catch (batchErr) {
-        for (let i = 0; i < chunk.length; i++) {
+        // Pad any item with no parsed response, by row number (the parser maps by Content-ID).
+        const seen = new Set(chunkLog.map(e => e.row));
+        for (let i = lo; i < hi; i++) {
+          const rowIdx = batch + i + 1;
+          if (seen.has(rowIdx) || refused.has(rowIdx)) continue;
+          results.log.push({ row: rowIdx, status: "ERROR", msg: "No response received from batch" });
+          results.errors.push({ row: rowIdx, msg: "No response received from batch", payload: "" });
+        }
+        return true;
+      };
+      const serialRange = async (lo, hi) => {
+        for (let i = lo; i < hi; i++) {
           const rowIdx = batch + i + 1;
           if (aborted()) break; // cancelled — stop the serial fallback
           if (refused.has(rowIdx)) continue;
           try { await dvRequest("DELETE", buildPath(chunk[i]).path, null, bypassHeaderObjD || undefined); results.deleted++; results.log.push({ row: rowIdx, status: "DELETED" }); }
           catch (e) { const msg = e.message?.substring(0, 500) || "Error"; results.errors.push({ row: rowIdx, msg, payload: "" }); results.log.push({ row: rowIdx, status: "ERROR", msg }); }
         }
-      }
+      };
+      try { await sendSplitting(chunk.length, sendRange, serialRange, aborted); }
+      catch (e) { if (sessionDied(e, results, items.length)) break; throw e; }
     }
     padAbortedRows(results, items.length, myRun);
     result = results;

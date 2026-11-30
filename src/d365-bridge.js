@@ -219,7 +219,14 @@ async function callD365(action, params = {}) {
           }
           reject(new Error(response.error));
         } else {
-          resolve(response?.result);
+          // A bulk call whose session died after some rows had answered comes back aborted with
+          // the session marker on the remaining rows (content sessionDied) — same banner as a 401.
+          const r = response?.result;
+          if (r?.aborted && Array.isArray(r.errors) && r.errors.some(e => /SESSION_EXPIRED/.test(e?.msg || ""))) {
+            sessionExpired = true;
+            sessionListeners.forEach(cb => cb());
+          }
+          resolve(r);
         }
       }
     );
