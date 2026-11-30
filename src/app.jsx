@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { bridge, onSessionExpired, clearSessionExpired } from "./d365-bridge.js";
 import { C, setThemeColors, I, DARK, LIGHT, useBP, useKeyboard, Spin, detectExtension, mono, ConfirmHost, confirmAsk } from "./shared.jsx";
 import { t, setLocale, getLocale } from "./i18n.js";
@@ -7,36 +7,73 @@ import { demoIsProduction } from "./demoProduction.js";
 
 // ── Components ──
 import ConnScreen from "./components/ConnScreen.jsx";
-import ShowAllData from "./components/ShowAllData.jsx";
-import MetadataBrowser from "./components/MetadataBrowser.jsx";
 import ExplorerTabs from "./components/ExplorerTabs.jsx";
-import ApiTesterTabs from "./components/ApiTesterTabs.jsx";
-import LoginHistory from "./components/LoginHistory.jsx";
-import Adoption from "./components/Adoption.jsx";
-import AutomationInventory from "./components/AutomationInventory.jsx";
-import AppInventory from "./components/AppInventory.jsx";
-import EnvVariables from "./components/EnvVariables.jsx";
 import Loader from "./components/Loader.jsx";
-import RecycleBin from "./components/RecycleBin.jsx";
-import SystemOps from "./components/SystemOps.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import WhatsNew from "./components/WhatsNew.jsx";
-import RelationshipGraph from "./components/RelationshipGraph.jsx";
-import SolutionExplorer from "./components/SolutionExplorer.jsx";
-import TranslationManager from "./components/TranslationManager.jsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import ShortcutsPanel from "./components/ShortcutsPanel.jsx";
 import OnboardingTour from "./components/OnboardingTour.jsx";
-import HelpTab from "./components/HelpTab.jsx";
-import UserLicenseMonitor from "./components/UserLicenseMonitor.jsx";
-import BusinessUnits from "./components/BusinessUnits.jsx";
-import SecurityAudit from "./components/SecurityAudit.jsx";
-import Teams from "./components/Teams.jsx";
-import Storage from "./components/Storage.jsx";
-import HealthCheck from "./components/HealthCheck.jsx";
-import WebResources from "./components/WebResources.jsx";
 import ScriptConsole from "./components/ScriptConsole.jsx";
-import SchemaViewer from "./components/SchemaViewer.jsx";
+
+// ── Modules opened on demand ──
+// Explorer, Loader and Script Console stay in the main bundle (they are mounted from the start and
+// kept alive). Every other module is its own chunk: the panel parses less code at start-up, and the
+// chunks are fetched in the background right after connection (preloadModules), so opening a module
+// later shows it at once, exactly as before.
+const MODULE_LOADERS = {
+  ShowAllData: () => import("./components/ShowAllData.jsx"),
+  MetadataBrowser: () => import("./components/MetadataBrowser.jsx"),
+  ApiTesterTabs: () => import("./components/ApiTesterTabs.jsx"),
+  LoginHistory: () => import("./components/LoginHistory.jsx"),
+  Adoption: () => import("./components/Adoption.jsx"),
+  AutomationInventory: () => import("./components/AutomationInventory.jsx"),
+  AppInventory: () => import("./components/AppInventory.jsx"),
+  EnvVariables: () => import("./components/EnvVariables.jsx"),
+  RecycleBin: () => import("./components/RecycleBin.jsx"),
+  SystemOps: () => import("./components/SystemOps.jsx"),
+  RelationshipGraph: () => import("./components/RelationshipGraph.jsx"),
+  SolutionExplorer: () => import("./components/SolutionExplorer.jsx"),
+  TranslationManager: () => import("./components/TranslationManager.jsx"),
+  HelpTab: () => import("./components/HelpTab.jsx"),
+  UserLicenseMonitor: () => import("./components/UserLicenseMonitor.jsx"),
+  BusinessUnits: () => import("./components/BusinessUnits.jsx"),
+  SecurityAudit: () => import("./components/SecurityAudit.jsx"),
+  Teams: () => import("./components/Teams.jsx"),
+  Storage: () => import("./components/Storage.jsx"),
+  HealthCheck: () => import("./components/HealthCheck.jsx"),
+  WebResources: () => import("./components/WebResources.jsx"),
+  SchemaViewer: () => import("./components/SchemaViewer.jsx"),
+};
+const ShowAllData = lazy(MODULE_LOADERS.ShowAllData);
+const MetadataBrowser = lazy(MODULE_LOADERS.MetadataBrowser);
+const ApiTesterTabs = lazy(MODULE_LOADERS.ApiTesterTabs);
+const LoginHistory = lazy(MODULE_LOADERS.LoginHistory);
+const Adoption = lazy(MODULE_LOADERS.Adoption);
+const AutomationInventory = lazy(MODULE_LOADERS.AutomationInventory);
+const AppInventory = lazy(MODULE_LOADERS.AppInventory);
+const EnvVariables = lazy(MODULE_LOADERS.EnvVariables);
+const RecycleBin = lazy(MODULE_LOADERS.RecycleBin);
+const SystemOps = lazy(MODULE_LOADERS.SystemOps);
+const RelationshipGraph = lazy(MODULE_LOADERS.RelationshipGraph);
+const SolutionExplorer = lazy(MODULE_LOADERS.SolutionExplorer);
+const TranslationManager = lazy(MODULE_LOADERS.TranslationManager);
+const HelpTab = lazy(MODULE_LOADERS.HelpTab);
+const UserLicenseMonitor = lazy(MODULE_LOADERS.UserLicenseMonitor);
+const BusinessUnits = lazy(MODULE_LOADERS.BusinessUnits);
+const SecurityAudit = lazy(MODULE_LOADERS.SecurityAudit);
+const Teams = lazy(MODULE_LOADERS.Teams);
+const Storage = lazy(MODULE_LOADERS.Storage);
+const HealthCheck = lazy(MODULE_LOADERS.HealthCheck);
+const WebResources = lazy(MODULE_LOADERS.WebResources);
+const SchemaViewer = lazy(MODULE_LOADERS.SchemaViewer);
+let modulesPreloaded = false;
+function preloadModules(){
+  if (modulesPreloaded) return;
+  modulesPreloaded = true;
+  const run = () => { for (const load of Object.values(MODULE_LOADERS)) load().catch(() => {}); };
+  if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 2000 }); else setTimeout(run, 300);
+}
 
 // Environment-type detection lives in envDetect.js (pure, tested) — built on Microsoft's REAL
 // OrganizationType enum: a customer PROD reports "Customer" or "Secondary" (the enum has no
@@ -274,6 +311,8 @@ export default function App(){
     {label:t("palette.a_shortcuts"),hint:"Ctrl+/",icon:"⌨",run:()=>setShowShortcuts(true)},
   ];
 
+  // Once connected, fetch the on-demand modules in the background (see preloadModules).
+  useEffect(()=>{if(connected)preloadModules();},[connected]);
   if(!connected) return (<ConnScreen onConnect={handleManualConnect} connecting={connecting} bp={bp} orgName={orgInfo?.orgName}/>);
 
   return(
@@ -366,35 +405,35 @@ export default function App(){
           </div>
           {showShortcuts&&<ShortcutsPanel onClose={()=>setShowShortcuts(false)}/>}
           <OnboardingTour/>
-          {tab==="apitester"&&<ErrorBoundary><ApiTesterTabs bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="show"&&<ErrorBoundary><ShowAllData bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures} permissions={permissions}/></ErrorBoundary>}
-          {tab==="metadata"&&<ErrorBoundary><MetadataBrowser bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="automation"&&<ErrorBoundary><AutomationInventory bp={bp} orgInfo={orgInfo}/></ErrorBoundary>}
-          {tab==="apps"&&<ErrorBoundary><AppInventory bp={bp} orgInfo={orgInfo}/></ErrorBoundary>}
-          {tab==="envvars"&&<ErrorBoundary><EnvVariables bp={bp} orgInfo={orgInfo}/></ErrorBoundary>}
-          {tab==="logins"&&<ErrorBoundary><LoginHistory bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures}/></ErrorBoundary>}
-          {tab==="adoption"&&<ErrorBoundary><Adoption bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures}/></ErrorBoundary>}
+          {tab==="apitester"&&<ErrorBoundary><Suspense fallback={null}><ApiTesterTabs bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="show"&&<ErrorBoundary><Suspense fallback={null}><ShowAllData bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures} permissions={permissions}/></Suspense></ErrorBoundary>}
+          {tab==="metadata"&&<ErrorBoundary><Suspense fallback={null}><MetadataBrowser bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="automation"&&<ErrorBoundary><Suspense fallback={null}><AutomationInventory bp={bp} orgInfo={orgInfo}/></Suspense></ErrorBoundary>}
+          {tab==="apps"&&<ErrorBoundary><Suspense fallback={null}><AppInventory bp={bp} orgInfo={orgInfo}/></Suspense></ErrorBoundary>}
+          {tab==="envvars"&&<ErrorBoundary><Suspense fallback={null}><EnvVariables bp={bp} orgInfo={orgInfo}/></Suspense></ErrorBoundary>}
+          {tab==="logins"&&<ErrorBoundary><Suspense fallback={null}><LoginHistory bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures}/></Suspense></ErrorBoundary>}
+          {tab==="adoption"&&<ErrorBoundary><Suspense fallback={null}><Adoption bp={bp} orgInfo={orgInfo} theme={theme} orgFeatures={orgFeatures}/></Suspense></ErrorBoundary>}
           {/* Loader stays MOUNTED (display toggle, like Explorer) so switching nav tabs during an
               import never unmounts it — the run keeps its progress, log and result, and you can
               come back to Cancel or Rollback. Conditional rendering would lose all of that. */}
           <div style={{display:tab==="loader"?"block":"none",height:"100%"}}><ErrorBoundary><Loader bp={bp} orgInfo={orgInfo} theme={theme} permissions={permissions} onBusyChange={setLoaderBusy}/></ErrorBoundary></div>
-          {tab==="recyclebin"&&<ErrorBoundary><RecycleBin bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="ops"&&<ErrorBoundary><SystemOps bp={bp} orgInfo={orgInfo} theme={theme} permissions={permissions} orgFeatures={orgFeatures}/></ErrorBoundary>}
-          {tab==="graph"&&<ErrorBoundary><RelationshipGraph bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="schema"&&<ErrorBoundary><SchemaViewer bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="solutions"&&<ErrorBoundary><SolutionExplorer bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="translations"&&<ErrorBoundary><TranslationManager bp={bp} orgInfo={orgInfo} theme={theme} canPublish={permissions?.canPublish!==false}/></ErrorBoundary>}
-          {tab==="licenses"&&<ErrorBoundary><UserLicenseMonitor bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="bu"&&<ErrorBoundary><BusinessUnits bp={bp} orgInfo={orgInfo} theme={theme} permissions={permissions} orgFeatures={orgFeatures}/></ErrorBoundary>}
-          {tab==="security"&&<ErrorBoundary><SecurityAudit bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="teams"&&<ErrorBoundary><Teams bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="storage"&&<ErrorBoundary><Storage bp={bp} orgInfo={orgInfo} theme={theme}/></ErrorBoundary>}
-          {tab==="health"&&<ErrorBoundary><HealthCheck bp={bp} orgInfo={orgInfo}/></ErrorBoundary>}
-          {tab==="webres"&&<ErrorBoundary><WebResources bp={bp} orgInfo={orgInfo}/></ErrorBoundary>}
+          {tab==="recyclebin"&&<ErrorBoundary><Suspense fallback={null}><RecycleBin bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="ops"&&<ErrorBoundary><Suspense fallback={null}><SystemOps bp={bp} orgInfo={orgInfo} theme={theme} permissions={permissions} orgFeatures={orgFeatures}/></Suspense></ErrorBoundary>}
+          {tab==="graph"&&<ErrorBoundary><Suspense fallback={null}><RelationshipGraph bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="schema"&&<ErrorBoundary><Suspense fallback={null}><SchemaViewer bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="solutions"&&<ErrorBoundary><Suspense fallback={null}><SolutionExplorer bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="translations"&&<ErrorBoundary><Suspense fallback={null}><TranslationManager bp={bp} orgInfo={orgInfo} theme={theme} canPublish={permissions?.canPublish!==false}/></Suspense></ErrorBoundary>}
+          {tab==="licenses"&&<ErrorBoundary><Suspense fallback={null}><UserLicenseMonitor bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="bu"&&<ErrorBoundary><Suspense fallback={null}><BusinessUnits bp={bp} orgInfo={orgInfo} theme={theme} permissions={permissions} orgFeatures={orgFeatures}/></Suspense></ErrorBoundary>}
+          {tab==="security"&&<ErrorBoundary><Suspense fallback={null}><SecurityAudit bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="teams"&&<ErrorBoundary><Suspense fallback={null}><Teams bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="storage"&&<ErrorBoundary><Suspense fallback={null}><Storage bp={bp} orgInfo={orgInfo} theme={theme}/></Suspense></ErrorBoundary>}
+          {tab==="health"&&<ErrorBoundary><Suspense fallback={null}><HealthCheck bp={bp} orgInfo={orgInfo}/></Suspense></ErrorBoundary>}
+          {tab==="webres"&&<ErrorBoundary><Suspense fallback={null}><WebResources bp={bp} orgInfo={orgInfo}/></Suspense></ErrorBoundary>}
           {/* Script Console stays MOUNTED (like Loader): leaving the tab mid-run must not kill the
               script's sandbox, its streamed output or the journal it is building. */}
           <div style={{display:tab==="script"?"block":"none",height:"100%"}}><ErrorBoundary><ScriptConsole bp={bp} orgInfo={orgInfo}/></ErrorBoundary></div>
-          {tab==="help"&&<HelpTab bp={bp} theme={theme} onShowShortcuts={()=>setShowShortcuts(true)} onRestartTour={async()=>{if(loaderBusy&&!(await confirmAsk("A Data Loader import is still running. Restarting the tour reloads Colvio and abandons the import (no result, no rollback). Continue?",{title:"Restart the tour?",ok:"Restart",danger:true})))return;try{localStorage.removeItem("colvio_tour_done");}catch{}window.location.reload();}}/>}
+          {tab==="help"&&<Suspense fallback={null}><HelpTab bp={bp} theme={theme} onShowShortcuts={()=>setShowShortcuts(true)} onRestartTour={async()=>{if(loaderBusy&&!(await confirmAsk("A Data Loader import is still running. Restarting the tour reloads Colvio and abandons the import (no result, no rollback). Continue?",{title:"Restart the tour?",ok:"Restart",danger:true})))return;try{localStorage.removeItem("colvio_tour_done");}catch{}window.location.reload();}}/></Suspense>}
         </div>
       </div>
       <style>{`

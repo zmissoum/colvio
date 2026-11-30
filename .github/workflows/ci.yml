@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build and package
+        run: npm run pack
+      - name: Smoke test (every module in demo mode)
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          npm run smoke
+      - name: Store zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: colvio-zip
+          path: colvio-v*.zip
+          if-no-files-found: error

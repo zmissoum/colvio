@@ -304,17 +304,18 @@ Colvio brings the same philosophy to the Microsoft ecosystem:
 - Rate limiting (30 req/sec client-side) + automatic 429 `Retry-After` back-off
 - Intelligent caching (memory + chrome.storage.local, org-scoped keys)
 - **Lazy-loaded xlsx** — the ~430 KB spreadsheet library loads only when an Excel file is dropped or exported
+- **Modules on demand** — besides Data Explorer, Data Loader and Script Console, each module is its own chunk, fetched in the background once connected: a faster start, and every module still opens at once
 
 ## Stats
 
 | Metric | Value |
 |--------|-------|
 | Modules | 24 |
-| Lines of code | ~27,100 |
+| Lines of code | ~38,400 |
 | API actions | 109 |
-| React components | 54 |
-| Unit tests | 946 |
-| Build size | ~1,310 KB panel (+430 KB xlsx & +373 KB pptx chunks on demand) |
+| React components | 57 |
+| Unit tests | 951 (+ a demo-mode smoke run over all 25 modules) |
+| Build size | ~990 KB panel (+ ~770 KB of modules, 430 KB xlsx & 373 KB pptx chunks on demand) |
 | Languages | EN / FR |
 | Price | Free |
 
