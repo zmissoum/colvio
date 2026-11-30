@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.224] - 2026-11-30
+### Changed - Faster panel start, nothing changes on screen
+- **Modules load on demand.** The panel's main file goes from ~1,716 KB to ~990 KB: Data Explorer, Data Loader and Script Console stay in it (they are mounted from the start and kept alive), and the 21 other modules and the Help tab each become their own chunk. Right after connection the chunks are fetched in the background, so opening a module shows it at once, as before.
+
+### Quality
+- **Smoke test of every screen**: `npm run smoke` serves the built `dist/`, opens the panel in demo mode and opens each of the 25 sidebar modules, failing on an error boundary or a console error. A module added to the sidebar but not to the run fails it.
+- **GitHub Actions**: every push and pull request runs lint, the unit tests, the build and the smoke run, and attaches the store zip to the run.
+- README stats brought up to date.
+
 ## [1.11.223] - 2026-11-26
 ### Added - Security › Field security, access per column
 - **Who can read, create or update each secured column of a table.** A new **🔐 Field security — access per column** button in Security Audit: pick a table (the ones with field permissions first) and see each secured column (IsSecured) × the field security profiles that grant **R**ead / **C**reate / **U**pdate on it, with 👁 when a profile reads the unmasked value. Security roles grant rights on whole tables; a column's own access exists only once it is secured, and comes from these profiles, given to users and teams — the view says so.
