@@ -1,6 +1,6 @@
 {
   "name": "colvio-d365",
-  "version": "1.11.226",
+  "version": "1.11.227",
   "description": "Colvio — Data Explorer, Loader & Inspector for Microsoft Dynamics 365 / Dataverse",
   "private": true,
   "type": "module",
@@ -11,6 +11,7 @@
     "pack": "npm run build && node scripts/pack.js",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
+    "test:browser": "node scripts/browser-panel-reuse.mjs",
     "test:watch": "vitest",
     "lint": "eslint ."
   },

@@ -14,7 +14,7 @@ const dist = resolve(root, "dist");
 // content.js is NOT copied: it is built from src/content/ by vite.content.config.js (npm run build).
 const files = ["manifest.json", "background.js", "sandbox.html", "sandbox.js"];
 // Pure modules the service worker imports (background.js is an ES module): src/x.js → dist/x.js
-const moduleFiles = ["saveCapture.js", "panelRouting.js"];
+const moduleFiles = ["saveCapture.js", "panelRouting.js", "panelOpen.js"];
 const dirs = ["icons"];
 
 console.log("📦 Copy static files to dist/...");

@@ -6,7 +6,8 @@
  * Record activity: observe (read-only) the Web API writes a D365 tab sends
  */
 import { startSave, finishSave, addSave } from "./saveCapture.js";
-import { pickPanel, relayCandidates } from "./panelRouting.js";
+import { panelOrgOf, relayCandidates } from "./panelRouting.js";
+import { listPanels, openOrgPanel } from "./panelOpen.js";
 
 let d365TabId = null;
 // Tab ids the browser swapped out from under us (memory-saver discard can REPLACE a tab: same
@@ -99,27 +100,13 @@ chrome.action.onClicked.addListener(async (tab) => {
 
   const orgUrl = new URL(tab.url).origin;
   setBound(orgUrl, tab.id);
-  const panelUrl = chrome.runtime.getURL(`panel.html?orgUrl=${encodeURIComponent(orgUrl)}&tabId=${tab.id}`);
-
-  // Always PLACED RIGHT NEXT to the D365 tab (index + 1) instead of the far end of the tab strip;
-  // openerTabId makes closing the panel return focus to the D365 tab, and keeps it in the same tab
-  // group if the org tab is in one.
-  const panels = await chrome.tabs.query({ url: chrome.runtime.getURL("panel.html*") });
-  const mine = pickPanel(panels, orgUrl, tab.windowId);
-  if (mine) {
-    try { await chrome.tabs.move(mine.id, { windowId: tab.windowId, index: tab.index + 1 }); } catch { /* dragged mid-move or pinned — keep it where it is */ }
-    try { await chrome.tabs.update(mine.id, { active: true }); }
-    catch { // the panel closed between the query and the update — open a fresh one instead of nothing
-      const created = await chrome.tabs.create({ url: panelUrl, index: tab.index + 1, openerTabId: tab.id });
-      if (created?.id != null) keepAwake(created.id);
-      return;
-    }
-    keepAwake(mine.id);
+  // The org's panel already open is focused as it is, otherwise a new one (panelOpen.js — it lists
+  // the panels by chrome.runtime.getContexts: without the "tabs" permission, a query by URL finds
+  // none on Chromium 141 and every click opened another panel).
+  const { action } = await openOrgPanel(chrome, tab, orgUrl, { keepAwake });
+  if (action === "focused") {
     // the panel now follows this tab (the record open in it, for Show All Data / the Explorer)
     try { chrome.runtime.sendMessage({ __colvioRebind: true, orgUrl, tabId: tab.id }, () => { void chrome.runtime.lastError; }); } catch { /* no panel listening */ }
-  } else {
-    const created = await chrome.tabs.create({ url: panelUrl, index: tab.index + 1, openerTabId: tab.id });
-    if (created?.id != null) keepAwake(created.id);
   }
 });
 
@@ -218,8 +205,8 @@ const releaseOrgTab = async (orgUrl) => {
   const id = bound.get(orgUrl);
   if (id == null) return;
   try {
-    const panels = await chrome.tabs.query({ url: chrome.runtime.getURL("panel.html*") });
-    if (panels.some(p => { try { return new URL(p.url).searchParams.get("orgUrl") === orgUrl; } catch { return false; } })) return;
+    const panels = await listPanels(chrome);
+    if (panels.some(p => panelOrgOf(p.url) === orgUrl)) return;
     await chrome.tabs.update(id, { autoDiscardable: true });
   } catch { /* tab gone */ }
 };
