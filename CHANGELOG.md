@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.227] - 2026-12-02
+### Fixed - The Colvio icon brings back the environment's Colvio tab instead of opening another
+- **On Chromium 141, every click on the icon opened a new Colvio tab**, even for the same environment, so the one-Colvio-per-environment rule of 1.11.203 never applied. Colvio has no "tabs" permission (it would add a "read your browsing history" warning), and without it Chromium 141 hides from the extension the URL of every tab, its own panel tabs included: the service worker's `chrome.tabs.query({ url: panel.html* })` found none. Reproduced on Chrome for Testing 141.0.7390.122; the recent Chromium bundled with Playwright (158) shows the extension its own tabs, which is why it passed there. The open panels are now listed by `chrome.runtime.getContexts` (the extension's own documents, URL, tab and window, Chrome 116+), the URL query kept as a second source and for Chrome 110-115. Closing a panel releases its org tab by the same listing.
+- `src/panelOpen.js` (the click's tab work, API passed in) + 5 unit tests against a fake browser that hides URLs as Chromium 141 does; `npm run test:browser` loads `dist/` in a real Chromium and checks that a second click on one environment leaves one Colvio tab (`COLVIO_CHROMIUM=<path>` for another build: it fails on 141 without the fix, passes with it). Run in CI after the smoke test.
+
 ## [1.11.226] - 2026-11-30
 ### Fixed - Data Loader: retry and log file after a retry, nothing changes on screen
 - **Rows refused before sending can be retried.** A row stopped during preparation (lookup not found, no existing record in UPDATE-only, a value that isn't a number, a run cancelled before it was prepared…) counted as an error but was never part of "Retry all": only rows that had been sent were. They now are, and their preparation runs again, so a lookup or record created org-side in the meantime resolves. Those that read transient ("aborted before prepare", owner type unresolved while the org throttled) are in "Retry transient" too, since nothing was sent.
