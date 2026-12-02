@@ -3,7 +3,8 @@ dist/
 *.zip
 .DS_Store
 files/
-.claude/
+.claude/*
+!.claude/agents/
 screenshots/
 tools/video/out/
 tools/video/music/
