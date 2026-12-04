@@ -21,6 +21,8 @@ const sessionDied = (e, results, total) => {
 // each row. Not every table supports these messages: when the bulk call fails but the same rows
 // then all pass through $batch, the failure wasn't the data — bulk is switched off for that
 // table and message for the rest of the page's life.
+// Explorer data runs / exports: the 9.5-min content-side budget (dvRequest strips the header before sending).
+const LONG = { "X-Colvio-Long": "1" };
 const bulkOff = new Set(); // "CreateMultiple:accounts"
 const bulkFails = new Map(); // same key → wholesale failures this page; 3 → off (a file full of bad rows pays the double send no more)
 const noteBulkFailure = (key, rowsThenAllPassed) => {
@@ -66,7 +68,7 @@ const ACTIONS = {
     }
     // Execute: GET /entitySet?fetchXml=<url-encoded>
     const encoded = encodeURIComponent(xml);
-    const data = await dvRequest("GET", `${esName}?fetchXml=${encoded}`);
+    const data = await dvRequest("GET", `${esName}?fetchXml=${encoded}`, null, params.long ? LONG : null);
     // Check for paging cookie (FetchXML pagination)
     const pagingCookie = data["@Microsoft.Dynamics.CRM.fetchxmlpagingcookie"] || null;
     // morerecords is the server's own "there is a next page"; the cookie's presence is the
@@ -99,8 +101,8 @@ const ACTIONS = {
 
     // Server-driven paging: a maxpagesize Prefer caps the page and makes Dataverse return
     // an @odata.nextLink for the next page (used by System Ops "Load more").
-    const pageHeader = params.options?.maxpagesize
-      ? { Prefer: `odata.maxpagesize=${Math.min(Math.max(parseInt(params.options.maxpagesize, 10) || 100, 1), 5000)}` }
+    const pageHeader = params.options?.maxpagesize || params.long
+      ? { ...(params.options?.maxpagesize ? { Prefer: `odata.maxpagesize=${Math.min(Math.max(parseInt(params.options.maxpagesize, 10) || 100, 1), 5000)}` } : {}), ...(params.long ? LONG : {}) }
       : null;
 
     let data;
@@ -139,7 +141,7 @@ const ACTIONS = {
     // Validate the entity set name (part before ? or ()
     const baseName = rawPath.split(/[(?/$]/)[0];
     if (!baseName || !SAFE_NAME.test(baseName)) throw new Error(`Invalid path: "${rawPath}"`);
-    const data = await dvRequest("GET", rawPath);
+    const data = await dvRequest("GET", rawPath, null, params.long ? LONG : null);
     // Detect single-record fetch (path contains GUID in parentheses before query string)
     const isDirectFetch = /^[^?]*\(/.test(rawPath);
     if (isDirectFetch) {

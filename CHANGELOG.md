@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.11.228] - 2026-12-04
+### Changed - Data Explorer: a slow query no longer fails after 30 seconds
+- **Runs and exports get 10 minutes per call, not 30 s.** Every request the Data Explorer sends for a run or an export (builder, OData, SQL, FetchXML, and each following page) now has the same 10-minute budget as the other long operations. A heavy query (many columns, link-entities, 5,000-row pages) used to fail with "Timeout after 30s — action: fetchXml / query" while Dataverse was still answering. The other modules' reads keep their 30 s budget, so a dead call there still errors quickly. Version 1.11.227 (reverted) is skipped.
+
 ## [1.11.226] - 2026-11-30
 ### Fixed - Data Loader: retry and log file after a retry, nothing changes on screen
 - **Rows refused before sending can be retried.** A row stopped during preparation (lookup not found, no existing record in UPDATE-only, a value that isn't a number, a run cancelled before it was prepared…) counted as an error but was never part of "Retry all": only rows that had been sent were. They now are, and their preparation runs again, so a lookup or record created org-side in the meantime resolves. Those that read transient ("aborted before prepare", owner type unresolved while the org throttled) are in "Retry transient" too, since nothing was sent.
