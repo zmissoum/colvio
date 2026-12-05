@@ -4,8 +4,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const V = createHash("md5").update(fs.readFileSync(path.join(root, "site/assets/style.css"))).update(fs.readFileSync(path.join(root, "site/assets/site.js"))).digest("hex").slice(0, 8);
 const md = fs.readFileSync(path.join(root, "PRIVACY.md"), "utf8").replace(/\r\n/g, "\n");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -58,7 +60,7 @@ const html = `<!DOCTYPE html>
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${V}">
 </head>
 <body>
 <!-- Generated from PRIVACY.md by scripts/site-privacy.mjs — edit PRIVACY.md, not this file. -->

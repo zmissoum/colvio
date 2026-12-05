@@ -12,8 +12,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_MODULES, GROUPS } from "./site-modules.mjs";
+import { createHash } from "node:crypto";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Cache-busting token: assets are cached 24h, so a CSS/JS change must change the URL.
+const V = createHash("md5").update(fs.readFileSync(path.join(ROOT, "site/assets/style.css"))).update(fs.readFileSync(path.join(ROOT, "site/assets/site.js"))).digest("hex").slice(0, 8);
+const bust = (html) => html.replace(/\/assets\/(style\.css|site\.js)(\?v=[a-z0-9]+)?"/g, `/assets/$1?v=${V}"`);
 const SITE = path.join(ROOT, "site");
 const BASE = "https://getcolvio.com";
 const STORE = "https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl";
@@ -74,8 +78,8 @@ function head(lang, { title, desc, path: p, alt, image }) {
 <link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon192.png">
-<link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=${V}">
+<script src="/assets/site.js?v=${V}"></script>
 </head>
 <body>
 <a class="skip" href="#main">${T[lang].skip}</a>
@@ -227,7 +231,7 @@ for (const lang of ["en", "fr"]) {
     ${groupCards(lang)}
     <p class="sub"><a href="${T[lang].modules}">${T[lang].allLink}</a></p>
     ${end}`;
-  fs.writeFileSync(landing, html.slice(0, html.indexOf(start)) + block + html.slice(html.indexOf(end) + end.length));
+  fs.writeFileSync(landing, bust(html.slice(0, html.indexOf(start)) + block + html.slice(html.indexOf(end) + end.length)));
 }
 
 // sitemap: every page with its other-language twin

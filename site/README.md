@@ -65,3 +65,5 @@ node scripts/site-pages.mjs                           # → site/modules, site/f
 ```
 
 Module texts come from the video scenes in `tools/video/deep/*.mjs`; the module list and grouping live in `scripts/site-modules.mjs`.
+
+Assets under `/assets/*` are cached 24 h. CSS and JS are linked as `style.css?v=<hash>`: re-run `node scripts/site-pages.mjs` and `node scripts/site-privacy.mjs` after changing them so the hash (and every page) updates. A replaced image must get a new file name or `?v=`.
