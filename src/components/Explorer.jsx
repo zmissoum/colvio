@@ -23,6 +23,8 @@ import ExpandCard from "./ExpandCard.jsx";
 import RelFilterCard from "./RelFilterCard.jsx";
 import ConditionRow from "./ConditionRow.jsx";
 import Results from "./Results.jsx";
+// Data runs and exports get the 10-minute budget (not 30 s): a heavy query can legitimately take minutes.
+const LONG={long:true};
 
 // A 401 / lost session looks the same whatever the query mode (Builder, OData, FetchXML, SQL) — one
 // detector + one message so every path reports it identically (and can't drift over time).
@@ -1019,12 +1021,12 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
       const t0=Date.now();
       let fellBack=false;
       try{
-        const first=await bridge.queryRaw(`${entitySet}?sql=${encodeURIComponent(sqlText)}`);
+        const first=await bridge.queryRaw(`${entitySet}?sql=${encodeURIComponent(sqlText)}`,LONG);
         if(stale())return;
         if(stream){
           setLoading(false);addToHistory(sqlEnt,q,qm,0);
           await streamRun(stream,{declared:sqlSelectColumns(sqlText),complete:false,first:first?.records||[],sheetBase:sqlEnt.l,next:first?.nextLink||null,
-            getPage:async(nlk)=>{const pd=await bridge.query(nlk,{});return {rows:pd?.records||[],next:pd?.nextLink||null};}});
+            getPage:async(nlk)=>{const pd=await bridge.query(nlk,{},LONG);return {rows:pd?.records||[],next:pd?.nextLink||null};}});
           return;
         }
         let allRecords=[...(first?.records||[])];
@@ -1042,7 +1044,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
         while(nl&&!fetchAbort.current&&!stale()){
           page++;
           try{
-            const pd=await bridge.query(nl,{}); // absolute nextLink rides the generic query action (http passthrough + org-host guard)
+            const pd=await bridge.query(nl,{},LONG); // absolute nextLink rides the generic query action (http passthrough + org-host guard)
             if(stale())return;
             if(!pd?.records?.length)break;
             addRows(allRecords,pd.records);
@@ -1085,15 +1087,15 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
       setLoading(true);
       const t0=Date.now();
       try{
-        const data=await bridge.executeFetchXml(serverFxml);
+        const data=await bridge.executeFetchXml(serverFxml,LONG);
         const t1=((Date.now()-t0)/1000).toFixed(1);
         if(!data?.records){setError("No results");setLoading(false);return;}
         // Page N+1: with the server's paging cookie (every page as cheap as the first); a query the
         // cookie doesn't fit ("Paging Cookie And Query Do Not Match") goes on by page number.
         let useCookie=true;
         const fetchPage=async(pg,cookie)=>{
-          try{ return await bridge.executeFetchXml(pagedFetchXml(serverFxml,pg,useCookie?cookie:null)); }
-          catch(e){ if(useCookie&&cookie&&isCookieMismatch(e.message)){ useCookie=false; return await bridge.executeFetchXml(pagedFetchXml(serverFxml,pg,null)); } throw e; }
+          try{ return await bridge.executeFetchXml(pagedFetchXml(serverFxml,pg,useCookie?cookie:null),LONG); }
+          catch(e){ if(useCookie&&cookie&&isCookieMismatch(e.message)){ useCookie=false; return await bridge.executeFetchXml(pagedFetchXml(serverFxml,pg,null),LONG); } throw e; }
         };
         // Columns: the ones the FetchXML names (a column empty on row 1 is simply ABSENT from that row —
         // Object.keys(firstRec) used to lose it from the grid and the exports; review finding), plus
@@ -1263,7 +1265,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
             while(more&&!fetchAbort.current&&!stale()){
               const pgXml=pg===1?pagedFlatXml:pagedFlatXml.replace(`count="5000"`,`count="5000" page="${pg}"`);
               try{
-                const pgData=await bridge.executeFetchXml(pgXml);
+                const pgData=await bridge.executeFetchXml(pgXml,LONG);
                 if(stale())return; // the table changed (or a later run began) while the page was in flight — its setRes built a `res` without entity or data and Results crashed (review finding)
                 if(!pgData?.records?.length)break;
                 addRows(allRaw,pgData.records); // in place — the spread copy was quadratic over the whole set on every page
@@ -1352,7 +1354,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
         setRunNote(norm.foreignHost?`This URL came from ${norm.host} — it ran on this environment.`:"");
         const qIdx=raw.indexOf("?");
         const entitySet=qIdx>-1?raw.substring(0,qIdx):raw;
-        const data=await bridge.queryRaw(raw);
+        const data=await bridge.queryRaw(raw,LONG);
         if(!data?.records){setError("No results");setLoading(false);return;}
         const t1=((Date.now()-t0)/1000).toFixed(1);
         if(stream){
@@ -1364,7 +1366,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
           const set0=raw.split(/[?(/]/)[0];
           setLoading(false);
           await streamRun(stream,{declared,complete,first:data.records,sheetBase:(entities.find(e=>e.p===set0)||{l:set0}).l,mapRows:cleanAndFlatten,next:data.nextLink||null,
-            getPage:async(nlk)=>{const pd=await bridge.query(nlk,{});return {rows:pd?.records||[],next:pd?.nextLink||null};}});
+            getPage:async(nlk)=>{const pd=await bridge.query(nlk,{},LONG);return {rows:pd?.records||[],next:pd?.nextLink||null};}});
           return;
         }
         const firstClean=cleanAndFlatten(data.records);
@@ -1392,7 +1394,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
         while(nextLink&&!fetchAbort.current&&!stale()){
           pageNum++;
           try{
-            const pageData=await bridge.query(nextLink,{});
+            const pageData=await bridge.query(nextLink,{},LONG);
             if(stale())return; // another table / a later run owns `res` now — this loop's setRes built a `res` without entity or data and Results crashed (review finding)
             if(!pageData?.records?.length)break;
             const pageClean=cleanAndFlatten(pageData.records);
@@ -1430,7 +1432,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
       if(gf3) opts.filter=gf3;
       if(orderF)opts.orderby=`${getOdataName(orderF)} ${orderBy.dir}`;
       if(lim>0)opts.top=String(lim);
-      const data=await bridge.query(ent.p,opts);
+      const data=await bridge.query(ent.p,opts,LONG);
       if(stale())return;
       if(!data?.records){setError("No results returned");setLoading(false);return;} // used to leave the button stuck on "Querying…" forever (audit finding)
       const t1 = ((Date.now()-t0)/1000).toFixed(1);
@@ -1439,7 +1441,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
         const declared=explicit?[...validSf.map(f=>({name:f,keys:[getOdataName(f)]})),...expands.flatMap(ex=>ex.fields.map(f=>({name:`${ex.targetEntity}.${f}`,keys:[`${ex.targetEntity}.${f}`]})))]:[];
         setLoading(false);addToHistory(ent,q,qm,declared.length);
         await streamRun(stream,{declared,complete:explicit,first:data.records,sheetBase:ent.l,mapRows:recs=>recs.map(cleanRecord),next:data.nextLink||null,
-          getPage:async(nlk)=>{const pd=await bridge.query(nlk,{});return {rows:pd?.records||[],next:pd?.nextLink||null};}});
+          getPage:async(nlk)=>{const pd=await bridge.query(nlk,{},LONG);return {rows:pd?.records||[],next:pd?.nextLink||null};}});
         return;
       }
 
@@ -1465,7 +1467,7 @@ export default function Explorer({bp,addHistory,orgInfo,theme,active=true}){
       while (nextLink && !fetchAbort.current && !stale()) {
         pageNum++;
         try {
-          const pageData = await bridge.query(nextLink, {});
+          const pageData = await bridge.query(nextLink,{},LONG);
           if (stale()) return; // another table / a later run owns `res` now — this loop's setRes built a `res` without entity or data and Results crashed (review finding)
           if (!pageData?.records?.length) break;
           const pageClean = pageData.records.map(cleanRecord);

@@ -405,3 +405,17 @@ describe("content script - writes", () => {
     expect(r.result.log[0]).toMatchObject({ status: "ERROR", msg: expect.stringMatching(/Aborted before send/) });
   });
 });
+
+describe("content script - Explorer data runs (long budget)", () => {
+  it("query / queryRaw / fetchXml with long:true send no internal header and keep the paging Prefer", async () => {
+    const n = requests.length;
+    await send("query", { entitySet: "accounts", options: { select: "name", maxpagesize: "500" }, long: true });
+    await send("queryRaw", { path: "accounts?$select=name", long: true });
+    await send("fetchXml", { fetchXml: "<fetch><entity name='account'><attribute name='name'/></entity></fetch>", long: true });
+    const sent = since(n).filter(q => /accounts\?/.test(q.url));
+    expect(sent.length).toBe(3);
+    for (const q of sent) expect(q.headers["X-Colvio-Long"]).toBeUndefined();
+    expect(sent[0].headers.Prefer).toMatch(/odata\.maxpagesize=500/);
+    expect(sent[0].headers.Prefer).toMatch(/include-annotations/);
+  });
+});
