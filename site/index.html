@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colvio — the free toolkit for Dynamics 365 &amp; Dataverse</title>
+<meta name="description" content="Free, open-source browser extension for Dynamics 365 / Dataverse: query, load, inspect, test the Web API and audit your org from one side panel. No account, no telemetry, nothing leaves your browser.">
+<link rel="canonical" href="https://colvio.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://colvio.pages.dev/">
+<link rel="alternate" hreflang="fr" href="https://colvio.pages.dev/fr/">
+<link rel="alternate" hreflang="x-default" href="https://colvio.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colvio">
+<meta property="og:title" content="Colvio — the free toolkit Dynamics 365 has been missing">
+<meta property="og:description" content="24 modules to query, load, inspect and audit Dataverse, right in your browser, with your own session.">
+<meta property="og:url" content="https://colvio.pages.dev/">
+<meta property="og:image" content="https://colvio.pages.dev/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon192.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Colvio for Dynamics 365","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Microsoft Edge","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://colvio.pages.dev/","downloadUrl":"https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl","license":"https://opensource.org/licenses/MIT"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/colvio.svg" alt="" width="32" height="32">Colvio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#modules">Modules</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+    </nav>
+    <a class="lang" href="/fr/" hreflang="fr" lang="fr" data-lang="fr">FR</a>
+    <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl">Install</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>The free toolkit Dynamics&nbsp;365 has been missing</h1>
+      <p class="lead">Query, load, inspect, test the Web API and audit your org from one side panel in your browser. Colvio uses the session you are already signed in with: nothing to register, nothing to configure.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+          Add to Chrome — it's free
+        </a>
+        <a class="btn btn-ghost" href="#video">Watch the 3-minute tour</a>
+      </div>
+      <ul class="pills">
+        <li>Free and open source (MIT)</li>
+        <li>No account, no API key</li>
+        <li>No telemetry</li>
+        <li>Chrome and Edge</li>
+      </ul>
+    </div>
+    <div class="hero-shot">
+      <img src="/assets/img/explorer.webp" width="1118" height="641" alt="Colvio's Data Explorer: a visual query builder on the Account table with filters, and the results grid below" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Why Colvio</p>
+    <h2>Everything an admin, consultant or developer needs, without leaving the tab</h2>
+    <p class="sub">24 modules for data, development and administration. Colvio adapts to your rights: admin-only modules stay hidden for standard users.</p>
+    <div class="promises">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h3>Your session, zero setup</h3>
+        <p>No app registration, no client secret, no XrmToolBox connection to maintain. Open Dynamics 365, click the icon, work.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Nothing leaves your browser</h3>
+        <p>Colvio talks only to your own Dynamics 365 server. No analytics, no telemetry, no third-party server in between.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Dataverse stays in charge</h3>
+        <p>Every read and write goes through Dataverse's own security. What you can't do in Dynamics 365, you can't do in Colvio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Built for the questions Dynamics 365 makes hard to answer</h2>
+
+    <div class="show">
+      <div class="show-text">
+        <h3>Query any table, your way</h3>
+        <p>A visual Builder, OData, FetchXML or SQL, completed as you type. No 5,000-row cap, and every row streams to a file whatever the size.</p>
+        <ul>
+          <li>Relational filters: "accounts with no open opportunity"</li>
+          <li>Edit cells in place, or update and delete in bulk with a preview</li>
+          <li>Excel, CSV and JSON exports, saved queries, personal views</li>
+        </ul>
+      </div>
+      <div class="show-img"><img src="/assets/img/explorer.webp" width="1118" height="641" loading="lazy" alt="Data Explorer with a filtered query and its results"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="show-text">
+        <h3>Every field of a record, and what its save set off</h3>
+        <p>Show All Data lists every column of the record open in your tab, with logical names and types, editable in place.</p>
+        <ul>
+          <li>Record activity: the plug-ins, jobs and flows a save triggered, in order</li>
+          <li>Record access: why a user can or can't read, edit or share it</li>
+          <li>Field-level change history</li>
+        </ul>
+      </div>
+      <div class="show-img"><img src="/assets/img/showalldata.webp" width="1118" height="641" loading="lazy" alt="Show All Data listing every field of a record"></div>
+    </div>
+
+    <div class="show">
+      <div class="show-text">
+        <h3>Who can do what, in plain words</h3>
+        <p>A role's privileges as a table × operation matrix with depths, sensitive rights flagged, and who holds each role through users and teams.</p>
+        <ul>
+          <li>Org-wide "who can do what" analysis</li>
+          <li>Field security: each secured column and the profiles that grant it</li>
+          <li>Bulk role assignment</li>
+        </ul>
+      </div>
+      <div class="show-img"><img src="/assets/img/security.webp" width="1118" height="641" loading="lazy" alt="Security Audit showing a role's privilege matrix"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="show-text">
+        <h3>Who actually uses the CRM you pay for</h3>
+        <p>DAU, WAU and MAU, adoption per business unit, and the paid seats that never sign in.</p>
+        <ul>
+          <li>A 5-slide PowerPoint report with real charts</li>
+          <li>Login history per user, app or API</li>
+          <li>Unused licenses at a glance</li>
+        </ul>
+      </div>
+      <div class="show-img"><img src="/assets/img/adoption.webp" width="1118" height="641" loading="lazy" alt="Adoption dashboard with daily, weekly and monthly active users"></div>
+    </div>
+
+    <div class="show">
+      <div class="show-text">
+        <h3>See what fills your Dataverse capacity</h3>
+        <p>Row counts for every table in seconds, file storage per table, and the cleanup that applies.</p>
+        <ul>
+          <li>Tables that grow silently, spotted</li>
+          <li>Health check: failing jobs, flows owned by disabled users, empty variables…</li>
+          <li>Each finding comes with what to do</li>
+        </ul>
+      </div>
+      <div class="show-img"><img src="/assets/img/storage.webp" width="1118" height="641" loading="lazy" alt="Storage module listing tables by size"></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <p class="eyebrow">24 modules</p>
+    <h2>One side panel, three toolboxes</h2>
+    <div class="groups">
+      <div class="card group">
+        <h3><span>Data</span></h3>
+        <ul>
+          <li><b>Data Explorer</b>Builder, OData, FetchXML or SQL, bulk edits, exports</li>
+          <li><b>Data Loader</b>CSV / Excel import, upsert, N:N, dry run and rollback, 3–4k records/s</li>
+          <li><b>Recycle Bin</b>Restore deleted records, with who deleted them</li>
+          <li><b>Show All Data</b>Every field, record activity, record access</li>
+        </ul>
+      </div>
+      <div class="card group">
+        <h3><span>Develop</span></h3>
+        <ul>
+          <li><b>Script Console</b>JavaScript on the Web API, dry run, one-click rollback</li>
+          <li><b>API Tester</b>A Postman for Dataverse, authenticated for you</li>
+          <li><b>Metadata</b>Tables, columns, choices, fill rates, dependencies, data dictionary</li>
+          <li><b>Automation</b>Plug-ins, workflows, flows, business rules, who runs what</li>
+          <li><b>Web Resources, Apps, Solutions</b>Edit and publish, compare, deployment history</li>
+          <li><b>Relationships, Schema, Env variables, Translations</b></li>
+        </ul>
+      </div>
+      <div class="card group">
+        <h3><span>Administration</span></h3>
+        <ul>
+          <li><b>Users &amp; licenses</b>Access mode, roles, last login, bulk settings</li>
+          <li><b>Security Audit</b>Privilege matrix, field security, who can do what</li>
+          <li><b>Business units &amp; Teams</b>Tree, org chart, members, inherited roles</li>
+          <li><b>Adoption &amp; Login history</b>Active users, unused seats, PowerPoint report</li>
+          <li><b>Storage &amp; Health check</b>Capacity per table, what silently hurts the org</li>
+          <li><b>System operations</b>Stuck jobs, plug-in traces, flow runs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="video">
+  <div class="wrap">
+    <p class="eyebrow">See it</p>
+    <h2>The tour, in a few minutes</h2>
+    <div class="video">
+      <button type="button" data-yt="QTexhCTIGWI" aria-label="Play the Colvio tour video">
+        <img src="/assets/img/tour-thumb.webp" width="960" height="540" loading="lazy" alt="">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <p class="video-note">The video loads from YouTube only when you press play. Prefer YouTube? <a href="https://youtu.be/QTexhCTIGWI">Watch it there</a>.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <p class="eyebrow">Privacy &amp; permissions</p>
+    <h2>An extension that reads your CRM should say exactly what it does</h2>
+    <p class="sub">Colvio is a single-purpose tool to explore, inspect, load and audit your own Dynamics 365 data. Here is every permission it asks Chrome for, and why.</p>
+
+    <div class="never">
+      <div class="card"><b>No data collection</b><p>Nothing is sent to us or anyone else.</p></div>
+      <div class="card"><b>No account</b><p>No sign-up, no personal information.</p></div>
+      <div class="card"><b>No remote code</b><p>Everything ships in the reviewed package.</p></div>
+      <div class="card"><b>No ads, no payment</b><p>Free, with no Pro version.</p></div>
+    </div>
+
+    <table class="perm">
+      <thead><tr><th>Permission</th><th>What Colvio does with it</th></tr></thead>
+      <tbody>
+        <tr><td><code>*.dynamics.com</code><br><code>*.microsoftdynamics.us</code><br><code>*.dynamics.cn</code></td><td>Talk to your own Dynamics 365 / Dataverse environment, and nothing else.</td></tr>
+        <tr><td><code>scripting</code></td><td>Run Colvio's requests inside your Dynamics 365 tab, so they use your own session and your own rights.</td></tr>
+        <tr><td><code>storage</code></td><td>Keep your saved queries, history, templates and a metadata cache, locally in your browser.</td></tr>
+        <tr><td><code>declarativeContent</code></td><td>Enable the toolbar icon on Dynamics 365 pages only.</td></tr>
+        <tr><td><code>webRequest</code></td><td>Observe, read-only, the saves your Dynamics 365 tab sends, so Record activity can show what each save triggered. Only the record, column names (never values), status and timing are kept, in memory, until the browser closes. Requests are never blocked, changed or sent elsewhere.</td></tr>
+        <tr><td><code>alarms</code></td><td>Put the plug-in trace log setting back to its previous value at the time you chose.</td></tr>
+        <tr><td><code>unlimitedStorage</code></td><td>Keep the Script Console's rollback journal whole, even past the browser's default 10 MB quota, so a run can always be undone.</td></tr>
+      </tbody>
+    </table>
+    <p class="sub">Read the <a href="/privacy">full privacy policy</a>, or check the <a href="https://github.com/zmissoum/colvio">source code</a> yourself.</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions admins ask before installing</h2>
+    <div class="faq">
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. Colvio is open source under the MIT license. There is no freemium tier, no Pro version and no subscription.</p>
+      </details>
+      <details>
+        <summary>Does my data leave my browser?</summary>
+        <p>No. Requests go straight from your browser to your Dynamics 365 server. Colvio has no server of its own, no analytics and no telemetry. Exports are files you download yourself.</p>
+      </details>
+      <details>
+        <summary>Can a user do more with Colvio than in Dynamics 365?</summary>
+        <p>No. Colvio uses your session and inherits your security roles. Dataverse checks every request exactly as it would from the standard interface.</p>
+      </details>
+      <details>
+        <summary>Can I break my org with it?</summary>
+        <p>Writes are always deliberate: bulk deletes need a typed confirmation, bulk updates a confirmation, and production asks once more. SQL updates are previewed, imports have a dry run and a rollback, and the Script Console keeps a journal that undoes a run in one click.</p>
+      </details>
+      <details>
+        <summary>Which environments does it work with?</summary>
+        <p>Dynamics 365 / Dataverse online in every region (<code>*.dynamics.com</code>), plus the US Government (GCC) and China clouds.</p>
+      </details>
+      <details>
+        <summary>Does it work in Microsoft Edge?</summary>
+        <p>Yes. Edge installs extensions from the Chrome Web Store: allow extensions from other stores when Edge asks, then click "Add to Chrome".</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>Try it on your next Dynamics 365 tab</h2>
+    <p class="sub">Install takes ten seconds. Open Dynamics 365, click the Colvio icon, and you're in.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl">Add to Chrome — it's free</a>
+    </div>
+    <div class="contact">
+      <div class="card">
+        <h3>Found a bug, have an idea?</h3>
+        <p>Open an issue on GitHub. Every report is read.</p>
+        <a href="https://github.com/zmissoum/colvio/issues">Open an issue →</a>
+      </div>
+      <div class="card">
+        <h3>Read the code</h3>
+        <p>Everything Colvio does is in the public repository.</p>
+        <a href="https://github.com/zmissoum/colvio">github.com/zmissoum/colvio →</a>
+      </div>
+      <div class="card">
+        <h3>What's new</h3>
+        <p>Every release and what changed, in the changelog.</p>
+        <a href="https://github.com/zmissoum/colvio/blob/main/CHANGELOG.md">Read the changelog →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zakaria Missoum · Colvio is free software under the MIT license. Not affiliated with Microsoft.</span>
+    <nav aria-label="Footer">
+      <a href="/privacy">Privacy</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+      <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
