@@ -150,7 +150,7 @@ h3 { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
 .final h2, .final .sub { margin-left: auto; margin-right: auto; }
 .final h2 { max-width: 30ch; }
 .final .cta { justify-content: center; }
-.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; text-align: left; }
+.contact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 56px; text-align: left; }
 .contact .card a { display: inline-block; margin-top: 10px; font-weight: 600; }
 
 /* Footer */
@@ -177,7 +177,8 @@ footer a:hover { color: #fff; }
   .nav { display: none; }
   .top .wrap { gap: 14px; }
   .top .lang { margin-left: auto; }
-  .promises, .groups, .contact { grid-template-columns: 1fr; }
+  .promises, .groups { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr 1fr; }
   .never { grid-template-columns: 1fr 1fr; }
   .show, .show.rev { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
   .show.rev .show-text { order: 0; }
@@ -185,7 +186,7 @@ footer a:hover { color: #fff; }
   .perm td:first-child { white-space: normal; }
 }
 @media (max-width: 560px) {
-  .never { grid-template-columns: 1fr; }
+  .never, .contact { grid-template-columns: 1fr; }
   .top .btn-sm { display: none; }
   .perm thead { display: none; }
   .perm tr, .perm td { display: block; }
