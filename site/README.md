@@ -61,9 +61,12 @@ Images are 2x renders of the demo mode (`npm run build` first, so `dist/` is cur
 node scripts/site-shots.mjs /tmp/siteshots            # landing images, EN + FR UI
 node scripts/site-module-shots.mjs /tmp/ms            # one shot per deep-dive chapter (optional 3rd arg: modules)
 python3 scripts/site-webp.py /tmp/ms /tmp/siteshots   # → site/assets/img (webp q90) + scripts/site-modules.json
+python3 scripts/site-crops.py                         # → *-m.webp phone crops + scripts/site-crops.json
 node scripts/site-pages.mjs                           # → site/modules, site/fr/modules, landing module cards, sitemap
 ```
 
 Module texts come from the video scenes in `tools/video/deep/*.mjs`; the module list and grouping live in `scripts/site-modules.mjs`.
 
 Assets under `/assets/*` are cached 24 h. CSS and JS are linked as `style.css?v=<hash>`: re-run `node scripts/site-pages.mjs` and `node scripts/site-privacy.mjs` after changing them so the hash (and every page) updates. A replaced image must get a new file name or `?v=`.
+
+On phones (≤ 700 px) each shot shows its `-m.webp` crop (no sidebar, no empty space); wide crops pan sideways at a readable size. `SHOT_W`, `SHOT_H`, `SHOT_DSF` override the capture viewport.

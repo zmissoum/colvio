@@ -68,7 +68,7 @@ try {
     let n = 0;
     for (const sceneKey of mod.scenes) {
       const def = (await import(new URL(`../tools/video/deep/${sceneKey}.mjs`, import.meta.url))).default;
-      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2, locale: "en-US" });
+      const context = await browser.newContext({ viewport: { width: +(process.env.SHOT_W || 1280), height: +(process.env.SHOT_H || 720) }, deviceScaleFactor: +(process.env.SHOT_DSF || 2), locale: "en-US" });
       try { await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(url).origin }); } catch { /* unsupported */ }
       await context.addInitScript((extra) => {
         try {

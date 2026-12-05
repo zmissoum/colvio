@@ -156,7 +156,7 @@ h3 { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
 /* Footer */
 footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--dim); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-footer nav { display: flex; gap: 20px; margin-left: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-left: auto; }
 footer a { color: var(--dim); }
 footer a:hover { color: #fff; }
 
@@ -170,6 +170,8 @@ footer a:hover { color: #fff; }
 .doc strong { color: #fff; }
 .doc .meta { color: var(--dim); margin-top: 8px; }
 .doc table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+.doc .table-scroll { overflow-x: auto; }
+.doc td, .doc th { overflow-wrap: anywhere; }
 .doc th, .doc td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; color: var(--muted); }
 .doc th { color: #fff; }
 
@@ -209,6 +211,8 @@ footer a:hover { color: #fff; }
 .show.text-only { grid-template-columns: 1fr; }
 .mod-sub { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--border); max-width: 36ch; }
 .show-img { display: block; }
+.shot { min-width: 0; }
+.pan-hint { display: none; }
 .show-img:hover { border-color: var(--blue-2); }
 .demo-note { color: var(--dim); font-size: 14px; margin-top: 56px; }
 .mod-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -218,3 +222,9 @@ footer a:hover { color: #fff; }
 .group li a:hover { text-decoration: none; }
 .group li a:hover b { color: var(--blue-2); }
 .group li.here b { color: var(--teal); }
+/* phones: shots use the cropped version; wide ones pan sideways at a readable size */
+@media (max-width: 700px) {
+  .show-img.pan { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .show-img.pan img { width: 175%; max-width: none; }
+  .pan-hint { display: block; color: var(--dim); font-size: 13px; margin-top: 8px; text-align: center; }
+}

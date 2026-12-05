@@ -66,7 +66,7 @@ try {
   for (const lang of ["en", "fr"]) {
     const L = LOCALES[lang];
     fs.mkdirSync(path.join(OUT, lang), { recursive: true });
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: lang === "fr" ? "fr-FR" : "en-US" });
+    const context = await browser.newContext({ viewport: { width: +(process.env.SHOT_W || 1280), height: +(process.env.SHOT_H || 800) }, deviceScaleFactor: +(process.env.SHOT_DSF || 2), locale: lang === "fr" ? "fr-FR" : "en-US" });
     try { await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(url).origin }); } catch { /* unsupported */ }
     await context.addInitScript((loc) => {
       try { localStorage.setItem("colvio_tour_done", "1"); localStorage.setItem("colvio_locale", loc); localStorage.setItem("colvio_theme", "dark"); } catch { /* blocked */ }
