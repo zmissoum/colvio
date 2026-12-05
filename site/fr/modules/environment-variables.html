@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables d'environnement — Colvio for Dynamics 365</title>
+<meta name="description" content="Valeurs par défaut, valeurs par environnement et valeurs manquantes — vérifiées et corrigées sur un seul écran">
+<link rel="canonical" href="https://getcolvio.com/fr/modules/environment-variables">
+<link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/environment-variables">
+<link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/environment-variables">
+<link rel="alternate" hreflang="x-default" href="https://getcolvio.com/modules/environment-variables">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colvio">
+<meta property="og:title" content="Variables d'environnement — Colvio for Dynamics 365">
+<meta property="og:description" content="Valeurs par défaut, valeurs par environnement et valeurs manquantes — vérifiées et corrigées sur un seul écran">
+<meta property="og:url" content="https://getcolvio.com/fr/modules/environment-variables">
+<meta property="og:image" content="https://getcolvio.com/assets/img/m/envvars/01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon192.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/fr/"><img src="/assets/img/colvio.svg" alt="" width="32" height="32">Colvio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/fr/#fonctionnalites">Fonctionnalités</a>
+      <a href="/fr/modules/">Modules</a>
+      <a href="/fr/#confidentialite">Confidentialité</a>
+      <a href="/fr/#faq">FAQ</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+    </nav>
+    <a class="lang" href="/modules/environment-variables" hreflang="en" lang="en" data-lang="en">EN</a>
+    <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Installer</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero mod-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/fr/modules/">Tous les modules</a> <span aria-hidden="true">/</span> Développement</p>
+    <h1>Variables d'environnement</h1>
+    <p class="lead">Valeurs par défaut, valeurs par environnement et valeurs manquantes — vérifiées et corrigées sur un seul écran</p>
+    <div class="cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Ajouter à Chrome, c'est gratuit</a></div>
+  </div>
+</section>
+<section class="mod-body">
+  <div class="wrap">
+    <div class="show">
+      <div class="show-text"><h3>Repérer les valeurs manquantes</h3><p>Une variable sans valeur actuelle NI valeur par défaut se lit comme une chaîne vide dans les flows et plug-ins. Colvio les compte et les liste en un clic.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/01.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/01.webp" width="1280" height="720" loading="lazy" alt="Repérer les valeurs manquantes"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Définir la valeur</h3><p>Les booléens ont un sélecteur yes / no — la convention documentée. L'enregistrement crée la valeur de l'environnement et l'alerte disparaît.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/02.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/02.webp" width="1280" height="720" loading="lazy" alt="Définir la valeur"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Vérifié avant l'enregistrement</h3><p>Le JSON doit être valide, un nombre doit être un nombre : une valeur incorrecte est refusée avec la raison, avant tout envoi.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/03.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/03.webp" width="1280" height="720" loading="lazy" alt="Vérifié avant l'enregistrement"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Revenir à la valeur par défaut</h3><p>« Clear override » supprime la valeur de cet environnement : la variable retombe sur la valeur par défaut de sa définition.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/04.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/04.webp" width="1280" height="720" loading="lazy" alt="Revenir à la valeur par défaut"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Ce que cet environnement définit</h3><p>Le filtre Overridden liste les variables qui ont leur propre valeur dans cet environnement, en plus de la valeur par défaut de la définition.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/05.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/05.webp" width="1280" height="720" loading="lazy" alt="Ce que cet environnement définit"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Les secrets restent dans Key Vault</h3><p>Les variables Secret contiennent un chemin de référence Key Vault : Colvio affiche et modifie la référence, jamais le secret lui-même.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/06.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/06.webp" width="1280" height="720" loading="lazy" alt="Les secrets restent dans Key Vault"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Rechercher, puis exporter</h3><p>Recherche par nom d'affichage ou nom de schéma. Les exports CSV et Excel reprennent la liste affichée : défaut, valeur actuelle et origine de la valeur effective.</p></div>
+      <a class="show-img" href="/assets/img/m/envvars/07.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/envvars/07.webp" width="1280" height="720" loading="lazy" alt="Rechercher, puis exporter"></a>
+    </div>
+    <p class="demo-note">Écrans du mode démo de Colvio : données d'exemple, aucune vraie organisation.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Autres modules</h2>
+    <div class="mod-links">
+      <a href="/fr/modules/data-explorer">Data Explorer</a>
+      <a href="/fr/modules/data-loader">Data Loader</a>
+      <a href="/fr/modules/recycle-bin">Corbeille</a>
+      <a href="/fr/modules/show-all-data">Show All Data</a>
+      <a href="/fr/modules/api-tester">API Tester</a>
+      <a href="/fr/modules/script-console">Script Console</a>
+      <a href="/fr/modules/metadata">Métadonnées</a>
+      <a href="/fr/modules/automation">Automatisations</a>
+      <a href="/fr/modules/apps">Applications</a>
+      <a href="/fr/modules/relationships">Relations</a>
+      <a href="/fr/modules/schema">Schéma</a>
+      <a href="/fr/modules/solutions">Solutions</a>
+      <a href="/fr/modules/web-resources">Web Resources</a>
+      <a href="/fr/modules/translations">Traductions</a>
+      <a href="/fr/modules/users-and-licenses">Utilisateurs &amp; licences</a>
+      <a href="/fr/modules/business-units">Business units</a>
+      <a href="/fr/modules/security-audit">Audit de sécurité</a>
+      <a href="/fr/modules/teams">Teams</a>
+      <a href="/fr/modules/adoption">Adoption</a>
+      <a href="/fr/modules/login-history">Historique de connexion</a>
+      <a href="/fr/modules/storage">Stockage</a>
+      <a href="/fr/modules/health-check">Bilan de santé</a>
+      <a href="/fr/modules/system-ops">Opérations système</a>
+    </div>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>Essayez-le sur votre prochain onglet Dynamics 365</h2>
+    <p class="sub">Gratuit, open source, sans compte. Ouvrez Dynamics 365, cliquez sur l'icône Colvio, c'est parti.</p>
+    <div class="cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Ajouter à Chrome, c'est gratuit</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zakaria Missoum · Colvio est un logiciel libre sous licence MIT. Sans lien avec Microsoft.</span>
+    <nav aria-label="Footer">
+      <a href="/fr/modules/">Tous les modules</a>
+      <a href="/privacy" hreflang="en">Confidentialité</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+      <a href="https://www.linkedin.com/company/colviod365/">LinkedIn</a>
+      <a href="/modules/environment-variables" hreflang="en" lang="en" data-lang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

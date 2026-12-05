@@ -10,5 +10,255 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/"/>
   </url>
+  <url>
+    <loc>https://getcolvio.com/modules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/data-explorer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/data-explorer"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/data-explorer"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/data-explorer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/data-explorer"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/data-explorer"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/data-loader</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/data-loader"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/data-loader"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/data-loader</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/data-loader"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/data-loader"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/recycle-bin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/recycle-bin"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/recycle-bin"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/recycle-bin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/recycle-bin"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/recycle-bin"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/show-all-data</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/show-all-data"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/show-all-data"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/show-all-data</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/show-all-data"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/show-all-data"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/api-tester</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/api-tester"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/api-tester"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/api-tester</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/api-tester"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/api-tester"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/script-console</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/script-console"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/script-console"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/script-console</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/script-console"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/script-console"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/metadata"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/metadata"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/metadata"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/metadata"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/automation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/automation"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/automation"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/automation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/automation"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/automation"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/apps"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/apps"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/relationships</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/relationships"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/relationships"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/relationships</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/relationships"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/relationships"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/schema</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/schema"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/schema"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/schema</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/schema"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/schema"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/solutions"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/solutions"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/solutions"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/solutions"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/environment-variables</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/environment-variables"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/environment-variables"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/environment-variables</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/environment-variables"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/environment-variables"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/web-resources</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/web-resources"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/web-resources"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/web-resources</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/web-resources"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/web-resources"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/translations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/translations"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/translations"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/translations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/translations"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/translations"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/users-and-licenses</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/users-and-licenses"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/users-and-licenses"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/users-and-licenses</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/users-and-licenses"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/users-and-licenses"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/business-units</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/business-units"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/business-units"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/business-units</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/business-units"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/business-units"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/security-audit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/security-audit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/security-audit"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/security-audit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/security-audit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/security-audit"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/teams</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/teams"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/teams"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/teams</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/teams"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/teams"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/adoption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/adoption"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/adoption"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/adoption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/adoption"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/adoption"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/login-history</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/login-history"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/login-history"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/login-history</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/login-history"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/login-history"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/storage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/storage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/storage"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/storage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/storage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/storage"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/health-check</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/health-check"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/health-check"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/health-check</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/health-check"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/health-check"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/modules/system-ops</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/system-ops"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/system-ops"/>
+  </url>
+  <url>
+    <loc>https://getcolvio.com/fr/modules/system-ops</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/system-ops"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/system-ops"/>
+  </url>
   <url><loc>https://getcolvio.com/privacy</loc></url>
 </urlset>
