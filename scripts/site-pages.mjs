@@ -23,6 +23,21 @@ const BASE = "https://getcolvio.com";
 const STORE = "https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl";
 const LINKEDIN = "https://www.linkedin.com/company/colviod365/";
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "site-modules.json"), "utf8"));
+// mobile crops (scripts/site-crops.py): the shot without sidebar and empty space
+const CROPS = fs.existsSync(path.join(ROOT, "scripts", "site-crops.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "site-crops.json"), "utf8")) : {};
+
+// <picture>: full shot on wide screens, the cropped one on phones
+function pic(src, w, h, alt, attrs = 'loading="lazy"') {
+  const c = CROPS[src];
+  const img = `<img src="/assets/img/${src}" width="${w}" height="${h}" ${attrs} alt="${alt}">`;
+  return c ? `<picture><source media="(max-width: 700px)" srcset="/assets/img/${c.m}" width="${c.w}" height="${c.h}">${img}</picture>` : img;
+}
+// a wide crop pans sideways on phones, so its text stays readable
+const pans = (src) => { const c = CROPS[src]; return !!c && c.w / c.h > 1.25; };
+function shot(src, w, h, alt, lang) {
+  const pan = pans(src);
+  return `<div class="shot"><a class="show-img${pan ? " pan" : ""}" href="/assets/img/${src}" title="${T[lang].zoom}">${pic(src, w, h, alt)}</a>${pan ? `<p class="pan-hint">${T[lang].pan}</p>` : ""}</div>`;
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const T = {
@@ -35,7 +50,7 @@ const T = {
     moduleWord: "module", demo: "Screens from Colvio's demo mode: sample data, no real organization.",
     seeAlso: "Other modules", tryIt: "Try it on your next Dynamics 365 tab", tryLead: "Free, open source, no account. Open Dynamics 365, click the Colvio icon, and you're in.",
     footer: "© 2026 Zakaria Missoum · Colvio is free software under the MIT license. Not affiliated with Microsoft.",
-    privacy: "Privacy", skip: "Skip to content", zoom: "Open the full-size screenshot", allLink: "See every module →",
+    privacy: "Privacy", skip: "Skip to content", zoom: "Open the full-size screenshot", pan: "Swipe to see more · tap to enlarge", allLink: "See every module →",
     groupsHeading: "One side panel, three toolboxes", groupsEyebrow: "24 modules",
   },
   fr: {
@@ -47,7 +62,7 @@ const T = {
     moduleWord: "module", demo: "Écrans du mode démo de Colvio : données d'exemple, aucune vraie organisation.",
     seeAlso: "Autres modules", tryIt: "Essayez-le sur votre prochain onglet Dynamics 365", tryLead: "Gratuit, open source, sans compte. Ouvrez Dynamics 365, cliquez sur l'icône Colvio, c'est parti.",
     footer: "© 2026 Zakaria Missoum · Colvio est un logiciel libre sous licence MIT. Sans lien avec Microsoft.",
-    privacy: "Confidentialité", skip: "Aller au contenu", zoom: "Ouvrir la capture en taille réelle", allLink: "Voir tous les modules →",
+    privacy: "Confidentialité", skip: "Aller au contenu", zoom: "Ouvrir la capture en taille réelle", pan: "Glissez pour voir la suite · touchez pour agrandir", allLink: "Voir tous les modules →",
     groupsHeading: "Un panneau latéral, trois boîtes à outils", groupsEyebrow: "24 modules",
   },
 };
@@ -154,7 +169,7 @@ function chapterBlocks(m, lang) {
   let side = 0;
   return blocks.map(b => {
     if (b.heading) { side = 0; return `    <h2 class="mod-sub">${esc(b.heading)}</h2>`; }
-    const img = b.img ? `<a class="show-img" href="/assets/img/${b.img}" title="${T[lang].zoom}"><img src="/assets/img/${b.img}" width="${b.w}" height="${b.h}" loading="lazy" alt="${esc(b.title)}"></a>` : "";
+    const img = b.img ? shot(b.img, b.w, b.h, esc(b.title), lang) : "";
     const cls = b.img ? `show${side++ % 2 ? " rev" : ""}` : "show text-only";
     return `    <div class="${cls}">
       <div class="show-text"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>
@@ -231,7 +246,16 @@ for (const lang of ["en", "fr"]) {
     ${groupCards(lang)}
     <p class="sub"><a href="${T[lang].modules}">${T[lang].allLink}</a></p>
     ${end}`;
-  fs.writeFileSync(landing, bust(html.slice(0, html.indexOf(start)) + block + html.slice(html.indexOf(end) + end.length)));
+  let out = html.slice(0, html.indexOf(start)) + block + html.slice(html.indexOf(end) + end.length);
+  // feature shots: <!-- shot NAME.webp | ALT --> … <!-- /shot -->  (first run converts the plain <div class="show-img"><img …></div>)
+  out = out.replace(/<div class="show-img"><img src="\/assets\/img\/([^"]+)" width="1280" height="800" loading="lazy" alt="([^"]*)"><\/div>/g, '<!-- shot $1 | $2 --><!-- /shot -->')
+    .replace(/<!-- shot (\S+) \| ([^>]*?) -->[\s\S]*?<!-- \/shot -->/g, (_, src, alt) => `<!-- shot ${src} | ${alt} -->${shot(src, 1280, 800, alt, lang)}<!-- /shot -->`);
+  // hero: cropped on phones too, no link
+  out = out.replace(/(<div class="hero-shot">\s*)(?:<picture>[\s\S]*?<\/picture>|<img src="\/assets\/img\/([^"]+)"[^>]*>)/, (m0, pre) => {
+    const mm = m0.match(/<img src="\/assets\/img\/([^"]+)"[^>]*? alt="([^"]*)"/);
+    return pre + pic(mm[1], 1280, 800, mm[2], 'fetchpriority="high"');
+  });
+  fs.writeFileSync(landing, bust(out));
 }
 
 // sitemap: every page with its other-language twin

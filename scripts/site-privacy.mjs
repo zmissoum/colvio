@@ -32,8 +32,8 @@ for (let i = 0; i < lines.length; i++) {
     while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
     i--;
     const [head, , ...body] = rows;
-    out.push("<table><thead><tr>" + cells(head).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>" +
-      body.map((r) => "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table>");
+    out.push("<div class=\"table-scroll\"><table><thead><tr>" + cells(head).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>" +
+      body.map((r) => "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>");
     continue;
   }
   if (/^[-*] /.test(line)) {
