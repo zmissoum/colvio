@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://colvio.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colvio.dev/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://colvio.dev/fr/"/>
+    <loc>https://getcolvio.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/"/>
   </url>
   <url>
-    <loc>https://colvio.dev/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colvio.dev/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://colvio.dev/fr/"/>
+    <loc>https://getcolvio.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcolvio.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/"/>
   </url>
-  <url><loc>https://colvio.dev/privacy</loc></url>
+  <url><loc>https://getcolvio.com/privacy</loc></url>
 </urlset>
