@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan de santé — Colvio for Dynamics 365</title>
+<meta name="description" content="Un seul rapport sur ce qui abîme votre environnement Dataverse en silence — et quoi faire pour chaque point">
+<link rel="canonical" href="https://getcolvio.com/fr/modules/health-check">
+<link rel="alternate" hreflang="fr" href="https://getcolvio.com/fr/modules/health-check">
+<link rel="alternate" hreflang="en" href="https://getcolvio.com/modules/health-check">
+<link rel="alternate" hreflang="x-default" href="https://getcolvio.com/modules/health-check">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colvio">
+<meta property="og:title" content="Bilan de santé — Colvio for Dynamics 365">
+<meta property="og:description" content="Un seul rapport sur ce qui abîme votre environnement Dataverse en silence — et quoi faire pour chaque point">
+<meta property="og:url" content="https://getcolvio.com/fr/modules/health-check">
+<meta property="og:image" content="https://getcolvio.com/assets/img/m/health/01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon192.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/fr/"><img src="/assets/img/colvio.svg" alt="" width="32" height="32">Colvio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/fr/#fonctionnalites">Fonctionnalités</a>
+      <a href="/fr/modules/">Modules</a>
+      <a href="/fr/#confidentialite">Confidentialité</a>
+      <a href="/fr/#faq">FAQ</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+    </nav>
+    <a class="lang" href="/modules/health-check" hreflang="en" lang="en" data-lang="en">EN</a>
+    <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Installer</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero mod-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/fr/modules/">Tous les modules</a> <span aria-hidden="true">/</span> Administration</p>
+    <h1>Bilan de santé</h1>
+    <p class="lead">Un seul rapport sur ce qui abîme votre environnement Dataverse en silence — et quoi faire pour chaque point</p>
+    <div class="cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Ajouter à Chrome, c'est gratuit</a></div>
+  </div>
+</section>
+<section class="mod-body">
+  <div class="wrap">
+    <div class="show">
+      <div class="show-text"><h3>Un clic, 12 contrôles</h3><p>Jobs, flows, plug-ins, connexions, variables, utilisateurs, solutions, tables de logs — quelques lectures par contrôle, l'un après l'autre. En lecture seule.</p></div>
+      <a class="show-img" href="/assets/img/m/health/01.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/01.webp" width="1280" height="720" loading="lazy" alt="Un clic, 12 contrôles"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Le plus grave d'abord</h3><p>Chaque contrôle est noté — avertissement, note, OK — et trié du plus grave au moins grave. Chaque constat dit quoi faire (→).</p></div>
+      <a class="show-img" href="/assets/img/m/health/01.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/01.webp" width="1280" height="720" loading="lazy" alt="Le plus grave d'abord"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Jobs en échec et suspendus</h3><p>135 travaux système en échec sur 7 jours, regroupés par nom ; 42 travaux suspendus qui attendent une reprise qui n'aboutira peut-être jamais.</p></div>
+      <a class="show-img" href="/assets/img/m/health/03.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/03.webp" width="1280" height="720" loading="lazy" alt="Jobs en échec et suspendus"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Flows orphelins, plug-ins bavards</h3><p>Les cloud flows actifs d'un utilisateur désactivé s'arrêtent quand ses connexions expirent. Une étape Update synchrone sans attributs filtrés se déclenche à chaque enregistrement.</p></div>
+      <a class="show-img" href="/assets/img/m/health/04.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/04.webp" width="1280" height="720" loading="lazy" alt="Flows orphelins, plug-ins bavards"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Connexions et variables vides</h3><p>Une référence de connexion sans connexion : les flows qui l'utilisent ne tournent pas. Une variable d'environnement sans valeur ni défaut : ce qui la lit reçoit du vide.</p></div>
+      <a class="show-img" href="/assets/img/m/health/05.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/05.webp" width="1280" height="720" loading="lazy" alt="Connexions et variables vides"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Les tables de logs qui mangent le stockage</h3><p>asyncoperation (travaux système) : 1 240 300 lignes, au-delà du seuil de 1 000 000. Les lignes par table de logs, issues du snapshot de Dataverse (≤ 24 h), et le nettoyage par suppression en bloc.</p></div>
+      <a class="show-img" href="/assets/img/m/health/06.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/06.webp" width="1280" height="720" loading="lazy" alt="Les tables de logs qui mangent le stockage"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Production : solutions unmanaged</h3><p>Sur une org de production — le badge PROD — les solutions unmanaged sont signalées : 2 ici. Les modifications qu'elles portent s'écartent de vos sources, et aucune mise à jour ne les retire.</p></div>
+      <a class="show-img" href="/assets/img/m/health/07.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/07.webp" width="1280" height="720" loading="lazy" alt="Production : solutions unmanaged"></a>
+    </div>
+    <div class="show rev">
+      <div class="show-text"><h3>Plus strict en production, et les notes</h3><p>Le trace log sur « All » est ici un avertissement — en production il ralentit chaque enregistrement. Audit conservé indéfiniment et utilisateurs actifs sans rôle restent des notes.</p></div>
+      <a class="show-img" href="/assets/img/m/health/08.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/08.webp" width="1280" height="720" loading="lazy" alt="Plus strict en production, et les notes"></a>
+    </div>
+    <div class="show">
+      <div class="show-text"><h3>Copier, coller, exporter</h3><p>📋 Copy report : tout le rapport en texte brut, prêt à coller dans un ticket ou un chat. Ou exportez-le en CSV / Excel.</p></div>
+      <a class="show-img" href="/assets/img/m/health/09.webp" title="Ouvrir la capture en taille réelle"><img src="/assets/img/m/health/09.webp" width="1280" height="720" loading="lazy" alt="Copier, coller, exporter"></a>
+    </div>
+    <p class="demo-note">Écrans du mode démo de Colvio : données d'exemple, aucune vraie organisation.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Autres modules</h2>
+    <div class="mod-links">
+      <a href="/fr/modules/data-explorer">Data Explorer</a>
+      <a href="/fr/modules/data-loader">Data Loader</a>
+      <a href="/fr/modules/recycle-bin">Corbeille</a>
+      <a href="/fr/modules/show-all-data">Show All Data</a>
+      <a href="/fr/modules/api-tester">API Tester</a>
+      <a href="/fr/modules/script-console">Script Console</a>
+      <a href="/fr/modules/metadata">Métadonnées</a>
+      <a href="/fr/modules/automation">Automatisations</a>
+      <a href="/fr/modules/apps">Applications</a>
+      <a href="/fr/modules/relationships">Relations</a>
+      <a href="/fr/modules/schema">Schéma</a>
+      <a href="/fr/modules/solutions">Solutions</a>
+      <a href="/fr/modules/environment-variables">Variables d'environnement</a>
+      <a href="/fr/modules/web-resources">Web Resources</a>
+      <a href="/fr/modules/translations">Traductions</a>
+      <a href="/fr/modules/users-and-licenses">Utilisateurs &amp; licences</a>
+      <a href="/fr/modules/business-units">Business units</a>
+      <a href="/fr/modules/security-audit">Audit de sécurité</a>
+      <a href="/fr/modules/teams">Teams</a>
+      <a href="/fr/modules/adoption">Adoption</a>
+      <a href="/fr/modules/login-history">Historique de connexion</a>
+      <a href="/fr/modules/storage">Stockage</a>
+      <a href="/fr/modules/system-ops">Opérations système</a>
+    </div>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>Essayez-le sur votre prochain onglet Dynamics 365</h2>
+    <p class="sub">Gratuit, open source, sans compte. Ouvrez Dynamics 365, cliquez sur l'icône Colvio, c'est parti.</p>
+    <div class="cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl?hl=fr">Ajouter à Chrome, c'est gratuit</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zakaria Missoum · Colvio est un logiciel libre sous licence MIT. Sans lien avec Microsoft.</span>
+    <nav aria-label="Footer">
+      <a href="/fr/modules/">Tous les modules</a>
+      <a href="/privacy" hreflang="en">Confidentialité</a>
+      <a href="https://github.com/zmissoum/colvio">GitHub</a>
+      <a href="https://www.linkedin.com/company/colviod365/">LinkedIn</a>
+      <a href="/modules/health-check" hreflang="en" lang="en" data-lang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

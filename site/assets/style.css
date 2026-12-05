@@ -25,7 +25,7 @@ body {
 }
 a { color: var(--blue-2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 code { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: .9em; color: var(--muted); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .skip { position: absolute; left: -999px; }
@@ -196,3 +196,25 @@ footer a:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .video .play { transition: none; } }
 .notfound { min-height: 100vh; padding-top: 120px; }
 .notfound h1 { margin-top: 40px; }
+
+/* Module pages */
+.mod-hero { padding: 64px 0 56px; }
+.mod-hero h1 { max-width: none; }
+.mod-hero .lead { max-width: 60ch; }
+.crumbs { color: var(--dim); font-size: 15px; margin-bottom: 18px; }
+.crumbs a { color: var(--muted); }
+.mod-body { padding-top: 40px; }
+.mod-body .show { margin-top: 64px; }
+.mod-body .show:first-child { margin-top: 0; }
+.show.text-only { grid-template-columns: 1fr; }
+.mod-sub { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--border); max-width: 36ch; }
+.show-img { display: block; }
+.show-img:hover { border-color: var(--blue-2); }
+.demo-note { color: var(--dim); font-size: 14px; margin-top: 56px; }
+.mod-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.mod-links a { border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; color: var(--muted); font-size: 15px; }
+.mod-links a:hover { color: #fff; border-color: var(--blue-2); text-decoration: none; }
+.group li a { display: block; color: var(--muted); }
+.group li a:hover { text-decoration: none; }
+.group li a:hover b { color: var(--blue-2); }
+.group li.here b { color: var(--teal); }

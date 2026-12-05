@@ -52,3 +52,16 @@ grep -rl "getcolvio.com" site scripts/site-privacy.mjs | xargs sed -i "s#https:/
 - Text: edit `index.html` and `fr/index.html` (keep both in step).
 - Privacy policy: edit `PRIVACY.md`, then `node scripts/site-privacy.mjs`.
 - Screenshots: after `cd tools/video && node store-shots.mjs`, crop `store/en/*.png` to the UI area (x 81–1199, y 159–800) and save as WebP in `assets/img/`.
+
+## Screenshots and module pages
+
+Images are 2x renders of the demo mode (`npm run build` first, so `dist/` is current).
+
+```sh
+node scripts/site-shots.mjs /tmp/siteshots            # landing images, EN + FR UI
+node scripts/site-module-shots.mjs /tmp/ms            # one shot per deep-dive chapter (optional 3rd arg: modules)
+python3 scripts/site-webp.py /tmp/ms /tmp/siteshots   # → site/assets/img (webp q90) + scripts/site-modules.json
+node scripts/site-pages.mjs                           # → site/modules, site/fr/modules, landing module cards, sitemap
+```
+
+Module texts come from the video scenes in `tools/video/deep/*.mjs`; the module list and grouping live in `scripts/site-modules.mjs`.

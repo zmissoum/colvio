@@ -36,7 +36,7 @@
     <a class="brand" href="/fr/"><img src="/assets/img/colvio.svg" alt="" width="32" height="32">Colvio</a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#modules">Modules</a>
+      <a href="/fr/modules/">Modules</a>
       <a href="#confidentialite">Confidentialité</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/zmissoum/colvio">GitHub</a>
@@ -68,7 +68,7 @@
       </ul>
     </div>
     <div class="hero-shot">
-      <img src="/assets/img/explorer.webp" width="1118" height="641" alt="Le Data Explorer de Colvio : un constructeur de requêtes visuel sur la table Account avec ses filtres, et la grille de résultats" fetchpriority="high">
+      <img src="/assets/img/explorer-fr.webp" width="1280" height="800" alt="Le Data Explorer de Colvio : un constructeur de requêtes visuel sur la table Account avec ses filtres, et la grille de résultats" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -113,7 +113,7 @@
           <li>Exports Excel, CSV et JSON, requêtes enregistrées, vues personnelles</li>
         </ul>
       </div>
-      <div class="show-img"><img src="/assets/img/explorer.webp" width="1118" height="641" loading="lazy" alt="Le Data Explorer avec une requête filtrée et ses résultats"></div>
+      <div class="show-img"><img src="/assets/img/explorer-fr.webp" width="1280" height="800" loading="lazy" alt="Le Data Explorer avec une requête filtrée et ses résultats"></div>
     </div>
 
     <div class="show rev">
@@ -126,7 +126,7 @@
           <li>Historique des modifications par champ</li>
         </ul>
       </div>
-      <div class="show-img"><img src="/assets/img/showalldata.webp" width="1118" height="641" loading="lazy" alt="Show All Data affichant tous les champs d'un enregistrement"></div>
+      <div class="show-img"><img src="/assets/img/showalldata-fr.webp" width="1280" height="800" loading="lazy" alt="Show All Data affichant tous les champs d'un enregistrement"></div>
     </div>
 
     <div class="show">
@@ -139,7 +139,7 @@
           <li>Attribution de rôles en masse</li>
         </ul>
       </div>
-      <div class="show-img"><img src="/assets/img/security.webp" width="1118" height="641" loading="lazy" alt="L'audit de sécurité affichant la matrice des privilèges d'un rôle"></div>
+      <div class="show-img"><img src="/assets/img/security-fr.webp" width="1280" height="800" loading="lazy" alt="L'audit de sécurité affichant la matrice des privilèges d'un rôle"></div>
     </div>
 
     <div class="show rev">
@@ -152,7 +152,7 @@
           <li>Les licences inutilisées en un coup d'œil</li>
         </ul>
       </div>
-      <div class="show-img"><img src="/assets/img/adoption.webp" width="1118" height="641" loading="lazy" alt="Tableau de bord d'adoption avec les utilisateurs actifs par jour, semaine et mois"></div>
+      <div class="show-img"><img src="/assets/img/adoption-fr.webp" width="1280" height="800" loading="lazy" alt="Tableau de bord d'adoption avec les utilisateurs actifs par jour, semaine et mois"></div>
     </div>
 
     <div class="show">
@@ -165,48 +165,59 @@
           <li>Chaque constat vient avec quoi faire</li>
         </ul>
       </div>
-      <div class="show-img"><img src="/assets/img/storage.webp" width="1118" height="641" loading="lazy" alt="Le module Stockage listant les tables par taille"></div>
+      <div class="show-img"><img src="/assets/img/storage-fr.webp" width="1280" height="800" loading="lazy" alt="Le module Stockage listant les tables par taille"></div>
     </div>
   </div>
 </section>
 
 <section id="modules">
   <div class="wrap">
+    <!-- modules:start -->
     <p class="eyebrow">24 modules</p>
     <h2>Un panneau latéral, trois boîtes à outils</h2>
     <div class="groups">
       <div class="card group">
         <h3><span>Données</span></h3>
         <ul>
-          <li><b>Data Explorer</b>Builder, OData, FetchXML ou SQL, éditions en masse, exports</li>
-          <li><b>Data Loader</b>Import CSV / Excel, upsert, N:N, simulation et annulation, 3 à 4 000 enregistrements/s</li>
-          <li><b>Corbeille</b>Restaurez les enregistrements supprimés, avec l'auteur de la suppression</li>
-          <li><b>Show All Data</b>Tous les champs, record activity, record access</li>
+          <li><a href="/fr/modules/data-explorer"><b>Data Explorer</b>Interrogez n'importe quelle table Dataverse — puis éditez, nettoyez et exportez les résultats</a></li>
+          <li><a href="/fr/modules/data-loader"><b>Data Loader</b>Collez un tableur, mappez-le, vérifiez-le — puis chargez-le dans Dataverse ligne par ligne, avec retour arrière</a></li>
+          <li><a href="/fr/modules/recycle-bin"><b>Corbeille</b>Voyez ce qui a été supprimé, par qui et quand — et récupérez-le avec une vraie restauration côté serveur</a></li>
+          <li><a href="/fr/modules/show-all-data"><b>Show All Data</b>Toutes les colonnes d'un enregistrement — même celles que le formulaire masque</a></li>
         </ul>
       </div>
       <div class="card group">
         <h3><span>Développement</span></h3>
         <ul>
-          <li><b>Script Console</b>JavaScript sur la Web API, dry run, rollback en un clic</li>
-          <li><b>API Tester</b>Un Postman pour Dataverse, authentifié pour vous</li>
-          <li><b>Métadonnées</b>Tables, colonnes, choix, taux de remplissage, dépendances, dictionnaire de données</li>
-          <li><b>Automatisation</b>Plug-ins, workflows, flux, règles métier, qui exécute quoi</li>
-          <li><b>Web Resources, Apps, Solutions</b>Édition et publication, comparaison, historique des déploiements</li>
-          <li><b>Relations, Schéma, Variables d'environnement, Traductions</b></li>
+          <li><a href="/fr/modules/api-tester"><b>API Tester</b>Appelez l'API Web Dataverse depuis le navigateur — sans jeton, sans configurer Postman</a></li>
+          <li><a href="/fr/modules/script-console"><b>Script Console</b>Du JavaScript sur la Web API Dataverse — dry run d'abord, chaque écriture journalisée, rollback en un clic</a></li>
+          <li><a href="/fr/modules/metadata"><b>Métadonnées</b>Tables, colonnes et option sets — parcourez, copiez, exportez et comparez</a></li>
+          <li><a href="/fr/modules/automation"><b>Automatisations</b>Tout ce qui est enregistré pour s'exécuter dans l'org — steps de plug-in, workflows, flows, règles métier, BPF</a></li>
+          <li><a href="/fr/modules/apps"><b>Applications</b>Ce que chaque model-driven app expose vraiment — tables, formulaires, vues, commandes</a></li>
+          <li><a href="/fr/modules/relationships"><b>Relations</b>Voyez comment une table se relie — parents, enfants et N:N, clic après clic</a></li>
+          <li><a href="/fr/modules/schema"><b>Schéma</b>Dessinez votre modèle de données Dataverse — tables, lookups et N:N sur un seul canevas</a></li>
+          <li><a href="/fr/modules/solutions"><b>Solutions</b>Le contenu de chaque solution — et ce qui diffère entre deux d'entre elles, même d'une org à l'autre</a></li>
+          <li><a href="/fr/modules/environment-variables"><b>Variables d'environnement</b>Valeurs par défaut, valeurs par environnement et valeurs manquantes — vérifiées et corrigées sur un seul écran</a></li>
+          <li><a href="/fr/modules/web-resources"><b>Web Resources</b>Chaque script, style et page de l'org — recherchés, modifiés et publiés depuis un seul écran</a></li>
+          <li><a href="/fr/modules/translations"><b>Traductions</b>Chaque libellé de colonne dans toutes les langues de l'org — édité côte à côte, aller-retour par Excel</a></li>
         </ul>
       </div>
       <div class="card group">
         <h3><span>Administration</span></h3>
         <ul>
-          <li><b>Utilisateurs &amp; licences</b>Mode d'accès, rôles, dernière connexion, paramètres en masse</li>
-          <li><b>Audit de sécurité</b>Matrice des privilèges, sécurité des champs, qui peut faire quoi</li>
-          <li><b>Business units &amp; Teams</b>Arborescence, organigramme, membres, rôles hérités</li>
-          <li><b>Adoption &amp; Historique de connexion</b>Utilisateurs actifs, licences inutilisées, rapport PowerPoint</li>
-          <li><b>Stockage &amp; Bilan de santé</b>Capacité par table, ce qui abîme l'org en silence</li>
-          <li><b>Opérations système</b>Tâches bloquées, traces de plug-ins, exécutions de flux</li>
+          <li><a href="/fr/modules/users-and-licenses"><b>Utilisateurs &amp; licences</b>Chaque utilisateur avec son type de CAL, son mode d'accès, ses rôles et sa dernière connexion — et ses paramètres modifiés en masse</a></li>
+          <li><a href="/fr/modules/business-units"><b>Business units</b>La hiérarchie des business units et leurs membres — en arbre ou en organigramme, avec déplacements en masse</a></li>
+          <li><a href="/fr/modules/security-audit"><b>Audit de sécurité</b>Chaque rôle de sécurité, privilège par privilège — et qui le détient vraiment, dans toute l'org</a></li>
+          <li><a href="/fr/modules/teams"><b>Teams</b>Équipes propriétaires, de groupe Entra et d'accès — leurs membres et les rôles de sécurité qu'elles transmettent</a></li>
+          <li><a href="/fr/modules/adoption"><b>Adoption</b>Qui utilise vraiment Dynamics 365 — tendances, inactivité, jamais connectés, par rôle et business unit</a></li>
+          <li><a href="/fr/modules/login-history"><b>Historique de connexion</b>La trace d'accès de n'importe quel utilisateur, lue dans l'audit Dataverse — jour par jour</a></li>
+          <li><a href="/fr/modules/storage"><b>Stockage</b>Trouvez les tables qui remplissent votre capacité Dataverse — lignes, octets de fichiers, croissance silencieuse</a></li>
+          <li><a href="/fr/modules/health-check"><b>Bilan de santé</b>Un seul rapport sur ce qui abîme votre environnement Dataverse en silence — et quoi faire pour chaque point</a></li>
+          <li><a href="/fr/modules/system-ops"><b>Opérations système</b>Tâches système bloquées, traces de plug-ins et exécutions de flux cloud — trouvées et traitées en masse</a></li>
         </ul>
       </div>
     </div>
+    <p class="sub"><a href="/fr/modules/">Voir tous les modules →</a></p>
+    <!-- modules:end -->
   </div>
 </section>
 
@@ -216,7 +227,7 @@
     <h2>La visite, en quelques minutes</h2>
     <div class="video">
       <button type="button" data-yt="QTexhCTIGWI" aria-label="Lire la vidéo de présentation de Colvio">
-        <img src="/assets/img/tour-thumb.webp" width="960" height="540" loading="lazy" alt="">
+        <img src="/assets/img/tour-thumb.webp" width="1280" height="720" loading="lazy" alt="">
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
     </div>

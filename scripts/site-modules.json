@@ -1,0 +1,3441 @@
+{
+ "explorer": [
+  {
+   "scene": "explorer",
+   "label": "Data Explorer",
+   "tagline": {
+    "en": "Query any Dataverse table — then edit, clean and export the results",
+    "fr": "Interrogez n'importe quelle table Dataverse — puis éditez, nettoyez et exportez les résultats"
+   },
+   "chapters": [
+    {
+     "key": "table-columns",
+     "shot": "01",
+     "en": [
+      "Pick a table and its columns",
+      "Every table of the org with its row count. Choose the columns to return — searchable, by type."
+     ],
+     "fr": [
+      "Choisir une table et ses colonnes",
+      "Toutes les tables de l'org avec leur volume. Choisissez les colonnes à renvoyer — recherche et filtre par type."
+     ],
+     "img": "m/explorer/01.webp"
+    },
+    {
+     "key": "builder-filter",
+     "shot": "02",
+     "en": [
+      "Filter visually",
+      "Add conditions with the operators that fit each column type — text, numbers, dates, choices. Groups combine with AND / OR."
+     ],
+     "fr": [
+      "Filtrer visuellement",
+      "Ajoutez des conditions avec les opérateurs adaptés à chaque type de colonne — texte, nombres, dates, choix. Les groupes se combinent en ET / OU."
+     ],
+     "img": "m/explorer/02.webp"
+    },
+    {
+     "key": "run-sort-filter",
+     "shot": "03",
+     "en": [
+      "Run, sort, narrow down",
+      "Ctrl+Enter runs it — no 5,000-row cap. Sort any column, filter the loaded rows instantly."
+     ],
+     "fr": [
+      "Exécuter, trier, affiner",
+      "Ctrl+Entrée lance la requête — sans plafond à 5 000 lignes. Triez n'importe quelle colonne, filtrez les lignes chargées instantanément."
+     ],
+     "img": "m/explorer/03.webp"
+    },
+    {
+     "key": "languages",
+     "shot": "04",
+     "en": [
+      "Four query languages",
+      "The same query in OData or FetchXML — or write SQL: run natively by Dataverse, or converted to FetchXML."
+     ],
+     "fr": [
+      "Quatre langages de requête",
+      "La même requête en OData ou en FetchXML — ou écrivez du SQL : exécuté nativement par Dataverse, ou converti en FetchXML."
+     ],
+     "img": "m/explorer/03.webp"
+    },
+    {
+     "key": "inline-edit",
+     "shot": "05",
+     "en": [
+      "Edit in place",
+      "Double-click a cell to change it. Values are checked against the column's type before anything is sent."
+     ],
+     "fr": [
+      "Éditer sur place",
+      "Double-cliquez une cellule pour la modifier. La valeur est vérifiée selon le type de la colonne avant tout envoi."
+     ],
+     "img": "m/explorer/05.webp"
+    },
+    {
+     "key": "bulk-update",
+     "shot": "06",
+     "en": [
+      "Bulk update",
+      "Tick records, pick a column and a value: one update for all of them, with a confirmation first."
+     ],
+     "fr": [
+      "Mise à jour en masse",
+      "Cochez des enregistrements, choisissez une colonne et une valeur : une mise à jour pour tous, après confirmation."
+     ],
+     "img": "m/explorer/06.webp"
+    },
+    {
+     "key": "duplicates",
+     "shot": "07",
+     "en": [
+      "Find duplicates",
+      "Choose the columns that define a duplicate: Colvio groups the rows and selects the extras, ready for a bulk delete."
+     ],
+     "fr": [
+      "Trouver les doublons",
+      "Choisissez les colonnes qui définissent un doublon : Colvio regroupe les lignes et sélectionne l'excédent, prêt pour une suppression en masse."
+     ],
+     "img": "m/explorer/07.webp"
+    },
+    {
+     "key": "tabs-history",
+     "shot": "08",
+     "en": [
+      "Tabs, history, exports",
+      "Several queries side by side, a history that reopens Builder queries — values redacted for privacy — and Excel / CSV / JSON exports."
+     ],
+     "fr": [
+      "Onglets, historique, exports",
+      "Plusieurs requêtes côte à côte, un historique qui rouvre les requêtes du Builder — valeurs masquées par confidentialité — et les exports Excel / CSV / JSON."
+     ],
+     "img": "m/explorer/08.webp"
+    }
+   ]
+  },
+  {
+   "scene": "sqlpower",
+   "label": "Data Explorer, SQL and beyond",
+   "tagline": {
+    "en": "Paste a URL, write SQL with completion, preview every write — then keep the query as a view",
+    "fr": "Collez une URL, écrivez du SQL avec complétion, prévisualisez chaque écriture — puis gardez la requête en vue"
+   },
+   "chapters": [
+    {
+     "key": "paste-url",
+     "shot": "09",
+     "en": [
+      "Paste a Web API URL",
+      "A full URL copied from the browser or Postman, even from another environment: Colvio opens its table in OData mode — and says it runs here."
+     ],
+     "fr": [
+      "Coller une URL Web API",
+      "Une URL complète copiée du navigateur ou de Postman, même d'un autre environnement : Colvio ouvre sa table en mode OData — et précise qu'elle s'exécute ici."
+     ],
+     "img": "m/explorer/09.webp"
+    },
+    {
+     "key": "to-file",
+     "shot": "10",
+     "en": [
+      "Every row, straight to a file",
+      "⬇ To file runs the query and streams every row to CSV or Excel — page after page, nothing kept in the browser."
+     ],
+     "fr": [
+      "Toutes les lignes, directement dans un fichier",
+      "⬇ To file exécute la requête et écrit chaque ligne en CSV ou Excel — page après page, rien n'est gardé dans le navigateur."
+     ],
+     "img": "m/explorer/10.webp"
+    },
+    {
+     "key": "sql-tables",
+     "shot": "11",
+     "en": [
+      "SQL completes as you type",
+      "Right after FROM, the org's tables whose name matches what you typed. Tab inserts it."
+     ],
+     "fr": [
+      "Le SQL se complète à la frappe",
+      "Juste après FROM, les tables de l'org dont le nom correspond à la saisie. Tab l'insère."
+     ],
+     "img": "m/explorer/11.webp"
+    },
+    {
+     "key": "sql-columns",
+     "shot": "12",
+     "en": [
+      "…and the table's columns",
+      "In the SELECT list, the columns of the FROM table — with their display name and type."
+     ],
+     "fr": [
+      "…et les colonnes de la table",
+      "Dans la liste du SELECT, les colonnes de la table du FROM — avec leur nom d'affichage et leur type."
+     ],
+     "img": "m/explorer/12.webp"
+    },
+    {
+     "key": "sql-select",
+     "shot": "13",
+     "en": [
+      "Your columns, in your order",
+      "Execute: the grid holds exactly the SELECT's columns, in its order — an alias names its column."
+     ],
+     "fr": [
+      "Vos colonnes, dans votre ordre",
+      "Execute : la grille reprend exactement les colonnes du SELECT, dans son ordre — un alias nomme sa colonne."
+     ],
+     "img": "m/explorer/13.webp"
+    },
+    {
+     "key": "sql-refused",
+     "shot": "14",
+     "en": [
+      "UPDATE in SQL — checked first",
+      "Write an UPDATE and Execute becomes Preview UPDATE. Values are typed first: a label where an option set needs its number is refused, with the reason."
+     ],
+     "fr": [
+      "UPDATE en SQL — vérifié d'abord",
+      "Écrivez un UPDATE et Execute devient Preview UPDATE. Les valeurs sont typées d'abord : un libellé là où un groupe d'options attend son numéro est refusé, avec la raison."
+     ],
+     "img": "m/explorer/14.webp"
+    },
+    {
+     "key": "sql-preview",
+     "shot": "15",
+     "en": [
+      "Every row it would touch",
+      "With the value fixed, the WHERE runs as a SELECT: the six accounts it matches, with their current status. Nothing is written yet."
+     ],
+     "fr": [
+      "Chaque ligne concernée",
+      "Une fois la valeur corrigée, le WHERE s'exécute comme un SELECT : les six comptes visés, avec leur statut actuel. Rien n'est encore écrit."
+     ],
+     "img": "m/explorer/15.webp"
+    },
+    {
+     "key": "sql-apply",
+     "shot": "16",
+     "en": [
+      "Apply asks first",
+      "Apply writes exactly the previewed rows — after a confirmation that repeats the statement and what each record gets."
+     ],
+     "fr": [
+      "Apply demande d'abord",
+      "Apply écrit exactement les lignes prévisualisées — après une confirmation qui reprend l'instruction et ce que reçoit chaque enregistrement."
+     ],
+     "img": "m/explorer/16.webp"
+    },
+    {
+     "key": "save-view",
+     "shot": "17",
+     "en": [
+      "Save as a personal view",
+      "👁 Save as view: the Builder query — its columns, filters and sort — becomes a personal view of the table, under My views in the app."
+     ],
+     "fr": [
+      "Enregistrer en vue personnelle",
+      "👁 Save as view : la requête du Builder — colonnes, filtres et tri — devient une vue personnelle de la table, dans Mes vues de l'application."
+     ],
+     "img": "m/explorer/17.webp"
+    },
+    {
+     "key": "view-related",
+     "shot": "18",
+     "en": [
+      "…with related tables",
+      "A filter on related records (accounts with at least one contact) and a lookup's columns (the primary contact's) become joins of the view — the confirmation lists them, and shows the FetchXML saved."
+     ],
+     "fr": [
+      "…avec des tables liées",
+      "Un filtre sur des enregistrements liés (comptes ayant au moins un contact) et les colonnes d'une recherche (celles du contact principal) deviennent des jointures de la vue — la confirmation les liste et montre le FetchXML enregistré."
+     ],
+     "img": "m/explorer/18.webp"
+    },
+    {
+     "key": "saved-update",
+     "shot": "19",
+     "en": [
+      "Update a saved query in one click",
+      "⭐ saves the query. Loaded, its name shows next to 💾 Update, which overwrites it with the current query — the saved list marks it as loaded."
+     ],
+     "fr": [
+      "Mettre à jour une requête en un clic",
+      "⭐ enregistre la requête. Chargée, son nom s'affiche à côté de 💾 Update, qui l'écrase avec la requête actuelle — la liste la marque comme chargée."
+     ],
+     "img": "m/explorer/19.webp"
+    }
+   ]
+  }
+ ],
+ "loader": [
+  {
+   "scene": "loader",
+   "label": "Data Loader",
+   "tagline": {
+    "en": "Paste a spreadsheet, map it, check it — then load it into Dataverse row by row, with a way back",
+    "fr": "Collez un tableur, mappez-le, vérifiez-le — puis chargez-le dans Dataverse ligne par ligne, avec retour arrière"
+   },
+   "chapters": [
+    {
+     "key": "paste",
+     "shot": "01",
+     "en": [
+      "Paste from Excel",
+      "Copy the rows in Excel and paste them: the tab delimiter is detected, and the 12 rows arrive with their column headers."
+     ],
+     "fr": [
+      "Coller depuis Excel",
+      "Copiez les lignes dans Excel et collez-les : le séparateur tabulation est détecté, les 12 lignes arrivent avec leurs en-têtes de colonnes."
+     ],
+     "img": "m/loader/01.webp"
+    },
+    {
+     "key": "mapping",
+     "shot": "02",
+     "en": [
+      "Target table and mapping",
+      "Search the target table. Columns named after a field — or Phone, Email — map themselves; type the field name for the rest."
+     ],
+     "fr": [
+      "Table cible et mapping",
+      "Cherchez la table cible. Les colonnes qui portent le nom d'un champ — ou Phone, Email — se mappent seules ; tapez le champ pour les autres."
+     ],
+     "img": "m/loader/02.webp"
+    },
+    {
+     "key": "modes",
+     "shot": "03",
+     "en": [
+      "Four import modes",
+      "UPDATE never creates, DELETE asks for a typed confirmation, UPSERT matches on the alternate key — and Delta skips rows that wouldn't change."
+     ],
+     "fr": [
+      "Quatre modes d'import",
+      "UPDATE ne crée jamais, DELETE exige une confirmation saisie, l'upsert s'appuie sur la clé alternative — et le mode Delta ignore les lignes inchangées."
+     ],
+     "img": "m/loader/03.webp"
+    },
+    {
+     "key": "preflight",
+     "shot": "04",
+     "en": [
+      "Checked before anything is sent",
+      "A plain-language summary, the exact record that will be written, and pre-flight checks — here, an option set with no transform."
+     ],
+     "fr": [
+      "Vérifié avant tout envoi",
+      "Un résumé en clair, l'enregistrement exact qui sera écrit, et les contrôles préalables — ici, un groupe d'options sans transformation."
+     ],
+     "img": "m/loader/04.webp"
+    },
+    {
+     "key": "transforms",
+     "shot": "05",
+     "en": [
+      "Transforms",
+      "One transform per column: option-set labels to values, HTML to plain text. Back on the preview, the warning is gone."
+     ],
+     "fr": [
+      "Transformations",
+      "Une transformation par colonne : libellés d'options en valeurs, HTML en texte brut. De retour sur l'aperçu, l'alerte a disparu."
+     ],
+     "img": "m/loader/04.webp"
+    },
+    {
+     "key": "dry-run",
+     "shot": "06",
+     "en": [
+      "Dry run",
+      "The whole import simulated, nothing written: 8 would be created, 4 updated — and one industry label matches no option."
+     ],
+     "fr": [
+      "Simulation",
+      "Tout l'import simulé, rien n'est écrit : 8 seraient créés, 4 mis à jour — et un libellé de secteur ne correspond à aucune option."
+     ],
+     "img": "m/loader/06.webp"
+    },
+    {
+     "key": "run",
+     "shot": "07",
+     "en": [
+      "Load, row by row",
+      "Set the batch size and parallel threads, then Load: each row lands in the live log as its batch returns."
+     ],
+     "fr": [
+      "Chargement ligne par ligne",
+      "Réglez la taille des lots et les threads parallèles, puis Load : chaque ligne arrive dans le journal en direct au retour de son lot."
+     ],
+     "img": "m/loader/07.webp"
+    },
+    {
+     "key": "result",
+     "shot": "08",
+     "en": [
+      "Every row accounted for",
+      "8 created, 3 updated, 1 skipped: delta found nothing to change in it. Click any row to see the exact request that was sent."
+     ],
+     "fr": [
+      "Chaque ligne justifiée",
+      "8 créés, 3 mis à jour, 1 ignoré : le delta n'y trouvait rien à changer. Cliquez une ligne pour voir la requête exacte envoyée."
+     ],
+     "img": "m/loader/08.webp"
+    },
+    {
+     "key": "rollback",
+     "shot": "09",
+     "en": [
+      "Rollback",
+      "Type ROLLBACK and the records this run created are deleted again — the updated ones are left as they are."
+     ],
+     "fr": [
+      "Retour arrière",
+      "Tapez ROLLBACK et les enregistrements créés par ce chargement sont supprimés — ceux mis à jour restent tels quels."
+     ],
+     "img": "m/loader/09.webp"
+    }
+   ]
+  },
+  {
+   "scene": "association",
+   "label": "Data Loader · N:N tables",
+   "tagline": {
+    "en": "Load teammembership and every many-to-many table: each row associates two records — checked first, with a way back",
+    "fr": "Chargez teammembership et toute table N:N : chaque ligne associe deux enregistrements — vérifié d'abord, avec retour arrière"
+   },
+   "chapters": [
+    {
+     "key": "paste",
+     "shot": "10",
+     "en": [
+      "Paste the pairs",
+      "Two columns from Excel: a user's email and a team's name per row — one row has no team, and one pair appears twice."
+     ],
+     "fr": [
+      "Coller les paires",
+      "Deux colonnes depuis Excel : l'email d'un utilisateur et le nom d'une équipe par ligne — une ligne n'a pas d'équipe, une paire apparaît deux fois."
+     ],
+     "img": "m/loader/10.webp"
+    },
+    {
+     "key": "pick-nn",
+     "shot": "11",
+     "en": [
+      "Pick the N:N table",
+      "The many-to-many tables are in the target list, badged N:N — Team Membership links users and teams."
+     ],
+     "fr": [
+      "Choisir la table N:N",
+      "Les tables plusieurs-à-plusieurs sont dans la liste des cibles, avec le badge N:N — Team Membership relie utilisateurs et équipes."
+     ],
+     "img": "m/loader/11.webp"
+    },
+    {
+     "key": "explain",
+     "shot": "12",
+     "en": [
+      "Records associated, not rows created",
+      "Its rows aren't created: each file row associates one user with one team. A link that already exists counts as \"already\", never as an error."
+     ],
+     "fr": [
+      "Des enregistrements associés, pas des lignes créées",
+      "Ses lignes ne se créent pas : chaque ligne du fichier associe un utilisateur à une équipe. Un lien déjà présent compte comme « already », jamais comme une erreur."
+     ],
+     "img": "m/loader/12.webp"
+    },
+    {
+     "key": "ends",
+     "shot": "13",
+     "en": [
+      "One column per end",
+      "The file's columns pair themselves with each end — user → systemuser, team → team. They hold no GUIDs, so each end asks what its column holds."
+     ],
+     "fr": [
+      "Une colonne par extrémité",
+      "Les colonnes du fichier s'associent seules à chaque extrémité — user → systemuser, team → team. Elles ne contiennent pas de GUID : chaque extrémité demande ce que sa colonne contient."
+     ],
+     "img": "m/loader/12.webp"
+    },
+    {
+     "key": "match-by",
+     "shot": "14",
+     "en": [
+      "Matched by email and by name",
+      "Users by their Primary Email, teams by their Team Name: Colvio looks every value up — and a value that matches two records is reported, never picked at random."
+     ],
+     "fr": [
+      "Rapprochés par email et par nom",
+      "Les utilisateurs par leur Primary Email, les équipes par leur Team Name : Colvio cherche chaque valeur — et une valeur qui correspond à deux enregistrements est signalée, jamais choisie au hasard."
+     ],
+     "img": "m/loader/14.webp"
+    },
+    {
+     "key": "dry-run",
+     "shot": "15",
+     "en": [
+      "Dry run",
+      "Every value looked up, every pair checked, nothing written: 5 would be associated — the row without a team and the repeated pair are skipped, each with its reason."
+     ],
+     "fr": [
+      "Simulation",
+      "Chaque valeur cherchée, chaque paire vérifiée, rien n'est écrit : 5 seraient associées — la ligne sans équipe et la paire répétée sont ignorées, chacune avec sa raison."
+     ],
+     "img": "m/loader/15.webp"
+    },
+    {
+     "key": "associate",
+     "shot": "16",
+     "en": [
+      "Associate",
+      "Then the real run, in batches: 3 associated, 2 already linked — Marie and Sophie were already in those teams, which counts as \"already\", not as an error. The log keeps every row."
+     ],
+     "fr": [
+      "Associer",
+      "Puis le vrai chargement, par lots : 3 associées, 2 déjà liées — Marie et Sophie étaient déjà dans ces équipes, ce qui compte comme « already », pas comme une erreur. Le journal garde chaque ligne."
+     ],
+     "img": "m/loader/16.webp"
+    },
+    {
+     "key": "rollback",
+     "shot": "17",
+     "en": [
+      "A way back",
+      "Rollback removes only the links this run added — 3, not the 2 that were already there — after a confirmation. The whole log exports to CSV."
+     ],
+     "fr": [
+      "Un retour arrière",
+      "Le rollback ne retire que les liens ajoutés par ce chargement — 3, pas les 2 qui existaient déjà — après confirmation. Tout le journal s'exporte en CSV."
+     ],
+     "img": "m/loader/17.webp"
+    },
+    {
+     "key": "fit",
+     "shot": "18",
+     "en": [
+      "Back to a normal table: how the file fits",
+      "An Excel export of accounts read against Contact: 1 column fits — and Colvio recognises the export's table from its headers."
+     ],
+     "fr": [
+      "Retour à une table classique : l'adéquation du fichier",
+      "Un export Excel de comptes lu contre Contact : 1 colonne correspond — et Colvio reconnaît la table de l'export à ses en-têtes."
+     ],
+     "img": "m/loader/18.webp"
+    },
+    {
+     "key": "follows",
+     "shot": "19",
+     "en": [
+      "The mapping follows the table",
+      "One click to Account and every column is matched again: display names like \"Main Phone\", \"(Do Not Modify) Account\" as the record id, checksum and modified-on skipped."
+     ],
+     "fr": [
+      "Le mapping suit la table",
+      "Un clic vers Account et chaque colonne est rapprochée à nouveau : noms d'affichage comme « Main Phone », « (Do Not Modify) Account » comme id de l'enregistrement, checksum et date de modification ignorés."
+     ],
+     "img": "m/loader/19.webp"
+    }
+   ]
+  }
+ ],
+ "recyclebin": [
+  {
+   "scene": "recyclebin",
+   "label": "Recycle Bin",
+   "tagline": {
+    "en": "See what was deleted, by whom and when — and bring it back with a real server-side restore",
+    "fr": "Voyez ce qui a été supprimé, par qui et quand — et récupérez-le avec une vraie restauration côté serveur"
+   },
+   "chapters": [
+    {
+     "key": "tables",
+     "shot": "01",
+     "en": [
+      "Only restorable tables",
+      "Retention comes from the org's recycle-bin setting, and the table picker lists only the tables enabled for restore on this environment."
+     ],
+     "fr": [
+      "Uniquement les tables restaurables",
+      "La rétention vient du paramètre corbeille de l'org, et le sélecteur ne liste que les tables activées pour la restauration sur cet environnement."
+     ],
+     "img": "m/recyclebin/01.webp"
+    },
+    {
+     "key": "deleted-list",
+     "shot": "02",
+     "en": [
+      "Who deleted what, and when",
+      "Pick a table: its deleted records, with who deleted them and when (from the audit log), plus who created and last modified them."
+     ],
+     "fr": [
+      "Qui a supprimé quoi, et quand",
+      "Choisissez une table : ses enregistrements supprimés, avec qui les a supprimés et quand (journal d'audit), et qui les a créés et modifiés en dernier."
+     ],
+     "img": "m/recyclebin/02.webp"
+    },
+    {
+     "key": "paging",
+     "shot": "03",
+     "en": [
+      "Page through a mass delete",
+      "After a mass delete, the bin is read one page at a time — 100 to 1,000 rows — with Prev / Next; only the current page is loaded."
+     ],
+     "fr": [
+      "Paginer une suppression de masse",
+      "Après une suppression en masse, la corbeille se lit page par page — de 100 à 1 000 lignes — avec Prev / Next ; seule la page affichée est chargée."
+     ],
+     "img": "m/recyclebin/03.webp"
+    },
+    {
+     "key": "search",
+     "shot": "04",
+     "en": [
+      "Find a record by name",
+      "The name search runs in Dataverse, not on the loaded page — Fourth Coffee, on page 2, comes straight up."
+     ],
+     "fr": [
+      "Retrouver un enregistrement par son nom",
+      "La recherche par nom s'exécute dans Dataverse, pas sur la page chargée — Fourth Coffee, en page 2, remonte directement."
+     ],
+     "img": "m/recyclebin/04.webp"
+    },
+    {
+     "key": "export",
+     "shot": "05",
+     "en": [
+      "Export before you restore",
+      "CSV or Excel export of the current page — names, who deleted, modified and created each record, with dates and IDs — as an evidence list."
+     ],
+     "fr": [
+      "Exporter avant de restaurer",
+      "Export CSV ou Excel de la page affichée — noms, qui a supprimé, modifié et créé chaque enregistrement, avec dates et ID — comme liste de preuves."
+     ],
+     "img": "m/recyclebin/05.webp"
+    },
+    {
+     "key": "restore",
+     "shot": "06",
+     "en": [
+      "Restore, server-side",
+      "Tick records and Restore: Dataverse's own Restore action brings each one back by its primary key, and it leaves the bin."
+     ],
+     "fr": [
+      "Restaurer, côté serveur",
+      "Cochez des enregistrements puis Restore : l'action Restore de Dataverse les rétablit par clé primaire, et ils quittent la corbeille."
+     ],
+     "img": "m/recyclebin/06.webp"
+    },
+    {
+     "key": "failures",
+     "shot": "07",
+     "en": [
+      "Failures, explained",
+      "When Dataverse refuses a restore — here a live record already uses the same alternate key — Colvio reports it per record, with the fix."
+     ],
+     "fr": [
+      "Les échecs, expliqués",
+      "Quand Dataverse refuse une restauration — ici, un enregistrement actif utilise déjà la même clé alternative — Colvio le signale par enregistrement, avec la solution."
+     ],
+     "img": "m/recyclebin/07.webp"
+    },
+    {
+     "key": "limitations",
+     "shot": "08",
+     "en": [
+      "Microsoft's limits, spelled out",
+      "Records deleted before the setting was on, unsupported tables, cascade order, key conflicts: the platform's limitations sit under the list."
+     ],
+     "fr": [
+      "Les limites Microsoft, en clair",
+      "Suppressions antérieures à l'activation, tables non supportées, ordre des cascades, conflits de clés : les limitations de la plateforme sont rappelées sous la liste."
+     ],
+     "img": "m/recyclebin/08.webp"
+    }
+   ]
+  }
+ ],
+ "show": [
+  {
+   "scene": "showalldata",
+   "label": "Show All Data",
+   "tagline": {
+    "en": "Every column of a record — including the ones the form hides",
+    "fr": "Toutes les colonnes d'un enregistrement — même celles que le formulaire masque"
+   },
+   "chapters": [
+    {
+     "key": "inspect",
+     "shot": "01",
+     "en": [
+      "Inspect any record",
+      "Paste a D365 record URL or table/GUID and hit Inspect: every filled column, with its logical name, label and type."
+     ],
+     "fr": [
+      "Inspecter un enregistrement",
+      "Collez l'URL d'un enregistrement D365 ou table/GUID puis Inspect : chaque colonne renseignée, avec nom logique, libellé et type."
+     ],
+     "img": "m/show/01.webp"
+    },
+    {
+     "key": "find-column",
+     "shot": "02",
+     "en": [
+      "Find a column",
+      "Type part of a logical name or label: the grid narrows as you type, with a live column count."
+     ],
+     "fr": [
+      "Trouver une colonne",
+      "Tapez une partie d'un nom logique ou d'un libellé : la grille se réduit à la frappe, avec le décompte des colonnes."
+     ],
+     "img": "m/show/02.webp"
+    },
+    {
+     "key": "empty-columns",
+     "shot": "03",
+     "en": [
+      "Show the empty columns too",
+      "Tick Empty columns to list every column of the table, filled or not — the blank ones show a dash."
+     ],
+     "fr": [
+      "Afficher aussi les colonnes vides",
+      "Cochez Empty columns pour lister toutes les colonnes de la table, renseignées ou non — les vides affichent un tiret."
+     ],
+     "img": "m/show/03.webp"
+    },
+    {
+     "key": "choices",
+     "shot": "04",
+     "en": [
+      "Labels, not codes",
+      "Choice columns show their label rather than the stored number, with a green type badge — and Active / Inactive in color."
+     ],
+     "fr": [
+      "Des libellés, pas des codes",
+      "Les colonnes de choix affichent leur libellé plutôt que la valeur stockée, avec un badge vert — et Active / Inactive en couleur."
+     ],
+     "img": "m/show/04.webp"
+    },
+    {
+     "key": "custom-only",
+     "shot": "05",
+     "en": [
+      "Custom columns only",
+      "Custom only keeps the columns your own publishers added — Microsoft's msdyn_ or adx_ columns stay out."
+     ],
+     "fr": [
+      "Uniquement les colonnes custom",
+      "Custom only garde les colonnes ajoutées par vos propres éditeurs — les colonnes Microsoft msdyn_ ou adx_ sont écartées."
+     ],
+     "img": "m/show/05.webp"
+    },
+    {
+     "key": "copy",
+     "shot": "06",
+     "en": [
+      "Copy anything",
+      "Click any value to copy it, copy the record's GUID, or the whole record as JSON in one click."
+     ],
+     "fr": [
+      "Tout copier",
+      "Cliquez une valeur pour la copier, copiez le GUID de l'enregistrement, ou tout l'enregistrement en JSON en un clic."
+     ],
+     "img": "m/show/06.webp"
+    }
+   ]
+  },
+  {
+   "scene": "access",
+   "label": "Record access",
+   "tagline": {
+    "en": "Why can't this user see the record? And what did that save just trigger?",
+    "fr": "Pourquoi cet utilisateur ne voit-il pas l'enregistrement ? Et qu'a déclenché cette sauvegarde ?"
+   },
+   "chapters": [
+    {
+     "key": "pick-user",
+     "shot": "07",
+     "en": [
+      "Pick a user",
+      "Inspect the record, open 🔐 Record access and search the user by name or email."
+     ],
+     "fr": [
+      "Choisir un utilisateur",
+      "Inspectez l'enregistrement, ouvrez 🔐 Record access et cherchez l'utilisateur par nom ou e-mail."
+     ],
+     "img": "m/show/07.webp"
+    },
+    {
+     "key": "verdict",
+     "shot": "08",
+     "en": [
+      "Dataverse's own yes / no",
+      "One line per right. Read ✓ — through his team Key Accounts EU's role, at Parent: Child BU depth. Write ✗. And where the record sits."
+     ],
+     "fr": [
+      "Le oui / non de Dataverse",
+      "Une ligne par droit. Read ✓ — via le rôle de son équipe Key Accounts EU, en profondeur Parent: Child BU. Write ✗. Et où se trouve l'enregistrement."
+     ],
+     "img": "m/show/08.webp"
+    },
+    {
+     "key": "fix",
+     "shot": "09",
+     "en": [
+      "For every no, what would fix it",
+      "His widest Write is User, this record needs Organization — or share it (he has the privilege), or assign it to him."
+     ],
+     "fr": [
+      "Pour chaque non, ce qui le réglerait",
+      "Son Write le plus large est User, il faut Organization ici — ou partagez-le (il a le privilège), ou attribuez-le-lui."
+     ],
+     "img": "m/show/09.webp"
+    },
+    {
+     "key": "context",
+     "shot": "10",
+     "en": [
+      "Roles, teams and shares",
+      "His roles, his teams with their roles, and who the record is already shared with — and with which rights."
+     ],
+     "fr": [
+      "Rôles, équipes et partages",
+      "Ses rôles, ses équipes avec leurs rôles, et avec qui l'enregistrement est déjà partagé — avec quels droits."
+     ],
+     "img": "m/show/10.webp"
+    },
+    {
+     "key": "owner",
+     "shot": "11",
+     "en": [
+      "Same record, another user",
+      "Jeanne owns it: every right ✓, and Dataverse says why. The whole check exports to CSV or Excel."
+     ],
+     "fr": [
+      "Même enregistrement, autre utilisateur",
+      "Jeanne en est propriétaire : tous les droits ✓, et Dataverse dit pourquoi. Tout le diagnostic s'exporte en CSV ou Excel."
+     ],
+     "img": "m/show/11.webp"
+    },
+    {
+     "key": "saves",
+     "shot": "12",
+     "en": [
+      "Record activity: what each save triggered",
+      "Every save of the record made in this browser — time, outcome, columns sent — and the plug-ins it ran, in order, a cascade on contact indented."
+     ],
+     "fr": [
+      "Record activity : ce que chaque sauvegarde a déclenché",
+      "Chaque sauvegarde faite dans ce navigateur — heure, résultat, colonnes envoyées — et les plug-ins exécutés, dans l'ordre, la cascade sur contact en retrait."
+     ],
+     "img": "m/show/12.webp"
+    },
+    {
+     "key": "failed-save",
+     "shot": "13",
+     "en": [
+      "A save that failed",
+      "HTTP 400: the validation plug-in threw — its message in red. Click the row for the full trace and exception, with Copy."
+     ],
+     "fr": [
+      "Une sauvegarde en échec",
+      "HTTP 400 : le plug-in de validation a levé une exception — son message en rouge. Cliquez la ligne pour la trace complète et l'exception, avec Copy."
+     ],
+     "img": "m/show/13.webp"
+    },
+    {
+     "key": "job",
+     "shot": "14",
+     "en": [
+      "An async job that keeps failing",
+      "Its last 6 runs all failed — since when, last success. The step behind it (runs as, has a secure configuration), and what a 401 usually means."
+     ],
+     "fr": [
+      "Un job asynchrone qui échoue en boucle",
+      "Ses 6 dernières exécutions ont échoué — depuis quand, dernier succès. Le step derrière (exécuté en tant que, configuration sécurisée), et ce que veut dire un 401."
+     ],
+     "img": "m/show/14.webp"
+    },
+    {
+     "key": "flows",
+     "shot": "15",
+     "en": [
+      "Which cloud flows it set off",
+      "Triggered, with their run; May trigger — it depends on a row filter; Won't trigger, with the reason: none of its trigger columns were sent."
+     ],
+     "fr": [
+      "Les cloud flows déclenchés",
+      "Triggered, avec leur exécution ; May trigger — selon un filtre de ligne ; Won't trigger, avec la raison : aucune de ses colonnes déclencheuses n'a été envoyée."
+     ],
+     "img": "m/show/15.webp"
+    }
+   ]
+  }
+ ],
+ "apitester": [
+  {
+   "scene": "apitester",
+   "label": "API Tester",
+   "tagline": {
+    "en": "Call the Dataverse Web API from the browser — no token, no Postman setup",
+    "fr": "Appelez l'API Web Dataverse depuis le navigateur — sans jeton, sans configurer Postman"
+   },
+   "chapters": [
+    {
+     "key": "template",
+     "shot": "01",
+     "en": [
+      "Start from a template",
+      "Seven ready-made requests — WhoAmI, create, upsert by alternate key, delete… One click fills method, path and body."
+     ],
+     "fr": [
+      "Partir d'un modèle",
+      "Sept requêtes prêtes — WhoAmI, création, upsert par clé alternative, suppression… Un clic remplit méthode, chemin et corps."
+     ],
+     "img": "m/apitester/01.webp"
+    },
+    {
+     "key": "query",
+     "shot": "02",
+     "en": [
+      "Write any query",
+      "Type the path after /api/data/v9.2/ — $select, $filter, $top… Ctrl+Enter sends it: status, time, size and pretty-printed JSON."
+     ],
+     "fr": [
+      "Écrire n'importe quelle requête",
+      "Tapez le chemin après /api/data/v9.2/ — $select, $filter, $top… Ctrl+Entrée l'envoie : statut, durée, taille et JSON indenté."
+     ],
+     "img": "m/apitester/02.webp"
+    },
+    {
+     "key": "headers",
+     "shot": "03",
+     "en": [
+      "Headers, sent and received",
+      "Add any header — here Prefer asks for formatted values, which appear next to the raw ones. The Headers tab shows what came back."
+     ],
+     "fr": [
+      "Les en-têtes, envoyés et reçus",
+      "Ajoutez n'importe quel en-tête — ici Prefer demande les valeurs formatées, affichées près des valeurs brutes. L'onglet Headers montre la réponse."
+     ],
+     "img": "m/apitester/03.webp"
+    },
+    {
+     "key": "json-editor",
+     "shot": "04",
+     "en": [
+      "A JSON editor that checks as you type",
+      "Line numbers and live validation: a syntax error names its line — here an unquoted key on line 4. Fix it and the body is valid again."
+     ],
+     "fr": [
+      "Un éditeur JSON qui vérifie en direct",
+      "Numéros de ligne et validation en direct : l'erreur indique sa ligne — ici une clé sans guillemets, ligne 4. Corrigée, le corps redevient valide."
+     ],
+     "img": "m/apitester/04.webp"
+    },
+    {
+     "key": "create",
+     "shot": "05",
+     "en": [
+      "Create a record",
+      "204 No Content, with the new record's URL in OData-EntityId — or, with Prefer: return=representation, 201 and the record itself."
+     ],
+     "fr": [
+      "Créer un enregistrement",
+      "204 No Content, avec l'URL du nouvel enregistrement dans OData-EntityId — ou, avec Prefer: return=representation, 201 et l'enregistrement complet."
+     ],
+     "img": "m/apitester/05.webp"
+    },
+    {
+     "key": "delete",
+     "shot": "06",
+     "en": [
+      "DELETE asks twice",
+      "The first click only arms a red Confirm button — no accidental deletes. Errors are shown raw, with Dataverse's own code and message."
+     ],
+     "fr": [
+      "DELETE demande confirmation",
+      "Le premier clic ne fait qu'armer un bouton Confirm rouge — pas de suppression par mégarde. Les erreurs s'affichent brutes, code et message Dataverse."
+     ],
+     "img": "m/apitester/06.webp"
+    },
+    {
+     "key": "same-origin",
+     "shot": "07",
+     "en": [
+      "Your org, and nothing else",
+      "Requests only go to the Dynamics 365 org you're on: any other host is refused before anything is sent."
+     ],
+     "fr": [
+      "Votre org, rien d'autre",
+      "Les requêtes ne partent que vers l'org Dynamics 365 ouverte : tout autre hôte est refusé avant le moindre envoi."
+     ],
+     "img": "m/apitester/07.webp"
+    },
+    {
+     "key": "history",
+     "shot": "08",
+     "en": [
+      "History, values blanked",
+      "The last 50 requests, one click to reload. $filter and body values are blanked before saving — the structure stays, ready to refill."
+     ],
+     "fr": [
+      "Historique, valeurs masquées",
+      "Les 50 dernières requêtes, rechargées en un clic. Les valeurs du $filter et du corps sont effacées avant sauvegarde — la structure reste, à compléter."
+     ],
+     "img": "m/apitester/08.webp"
+    },
+    {
+     "key": "tabs-curl",
+     "shot": "09",
+     "en": [
+      "Tabs and cURL",
+      "Copy any request as cURL — a placeholder stands in for your session cookie. Open more tabs: each keeps its own request and response."
+     ],
+     "fr": [
+      "Onglets et cURL",
+      "Copiez une requête en cURL — un espace réservé remplace votre cookie de session. Ouvrez d'autres onglets : chacun garde sa requête et sa réponse."
+     ],
+     "img": "m/apitester/09.webp"
+    }
+   ]
+  }
+ ],
+ "script": [
+  {
+   "scene": "script",
+   "label": "Script Console",
+   "tagline": {
+    "en": "JavaScript on the Dataverse Web API — dry run first, every write journaled, one-click rollback",
+    "fr": "Du JavaScript sur la Web API Dataverse — dry run d'abord, chaque écriture journalisée, rollback en un clic"
+   },
+   "chapters": [
+    {
+     "key": "template",
+     "shot": "01",
+     "en": [
+      "For what no screen does",
+      "JavaScript on the Dataverse Web API. Start from a template — here: fill each user's sales code from the sales organization they belong to."
+     ],
+     "fr": [
+      "Pour ce qu'aucun écran ne fait",
+      "Du JavaScript sur la Web API Dataverse. Partez d'un modèle — ici : renseigner le code commercial de chaque utilisateur d'après son organisation commerciale."
+     ],
+     "img": "m/script/01.webp"
+    },
+    {
+     "key": "sandbox",
+     "shot": "02",
+     "en": [
+      "Isolated, and only through dv",
+      "The code runs in a sandbox with no network of its own: it reaches your org only through dv — reads, writes, $batch, actions, all in the API reference."
+     ],
+     "fr": [
+      "Isolé, et seulement via dv",
+      "Le code tourne dans un bac à sable sans réseau propre : il n'atteint votre org que par dv — lectures, écritures, $batch, actions, tout est dans la référence de l'API."
+     ],
+     "img": "m/script/02.webp"
+    },
+    {
+     "key": "dry-run",
+     "shot": "03",
+     "en": [
+      "Dry run: reads real, writes listed",
+      "Reads run for real; every write goes to the Plan and is NOT sent. Here: 8 lookups the script would set."
+     ],
+     "fr": [
+      "Dry run : lectures réelles, écritures listées",
+      "Les lectures s'exécutent vraiment ; chaque écriture va dans le Plan et n'est PAS envoyée. Ici : 8 lookups que le script renseignerait."
+     ],
+     "img": "m/script/03.webp"
+    },
+    {
+     "key": "report",
+     "shot": "04",
+     "en": [
+      "A report per row",
+      "The script's own table: who would be updated, who already has the right code, and the rows it skipped rather than guess."
+     ],
+     "fr": [
+      "Un rapport par ligne",
+      "Le tableau du script : qui serait mis à jour, qui a déjà le bon code, et les lignes qu'il a ignorées plutôt que de deviner."
+     ],
+     "img": "m/script/04.webp"
+    },
+    {
+     "key": "live",
+     "shot": "05",
+     "en": [
+      "Run for real, journaled",
+      "Confirmed against the dry run's plan, with the rollback journal on: the Writes tab lists every change made — 8 of 8 reversible."
+     ],
+     "fr": [
+      "Exécution réelle, journalisée",
+      "Confirmée face au plan du dry run, journal de rollback activé : l'onglet Writes liste chaque modification faite — 8 sur 8 réversibles."
+     ],
+     "img": "m/script/05.webp"
+    },
+    {
+     "key": "rollback",
+     "shot": "06",
+     "en": [
+      "Rollback",
+      "One click sends the inverse operations, last write first — then counts what was undone, failed or skipped."
+     ],
+     "fr": [
+      "Rollback",
+      "Un clic envoie les opérations inverses, de la dernière écriture à la première — puis compte ce qui a été annulé, en échec ou ignoré."
+     ],
+     "img": "m/script/06.webp"
+    },
+    {
+     "key": "proof",
+     "shot": "07",
+     "en": [
+      "Back as before",
+      "Dry run again: the same 8 writes are planned — the rows really are as they were before the run."
+     ],
+     "fr": [
+      "Comme avant",
+      "Nouveau dry run : les mêmes 8 écritures sont prévues — les lignes sont bien revenues à leur état d'avant."
+     ],
+     "img": "m/script/07.webp"
+    },
+    {
+     "key": "input-file",
+     "shot": "08",
+     "en": [
+      "Rows from a file",
+      "An input file — here a 2-row CSV — reaches the script as input: update accounts by account number, and a number that matches nothing is reported, not guessed."
+     ],
+     "fr": [
+      "Des lignes depuis un fichier",
+      "Un fichier d'entrée — ici un CSV de 2 lignes — arrive dans le script en tant qu'input : mise à jour des comptes par numéro de compte, et un numéro introuvable est signalé, pas deviné."
+     ],
+     "img": "m/script/08.webp"
+    },
+    {
+     "key": "save-export",
+     "shot": "09",
+     "en": [
+      "Saved scripts, exported journal",
+      "Save a script to the Saved scripts list, download it as .js — and export the run's journal as JSON, or import one back."
+     ],
+     "fr": [
+      "Scripts enregistrés, journal exporté",
+      "Enregistrez un script dans la liste Saved scripts, téléchargez-le en .js — et exportez le journal de l'exécution en JSON, ou réimportez-en un."
+     ],
+     "img": "m/script/09.webp"
+    }
+   ]
+  }
+ ],
+ "metadata": [
+  {
+   "scene": "metadata",
+   "label": "Metadata",
+   "tagline": {
+    "en": "Tables, columns and option sets — browse, copy, export and compare",
+    "fr": "Tables, colonnes et option sets — parcourez, copiez, exportez et comparez"
+   },
+   "chapters": [
+    {
+     "key": "table-chips",
+     "shot": "01",
+     "en": [
+      "Every table, filtered your way",
+      "Chips filter the table list by category — and Virtual / Elastic chips single out the special table types, badged in the list."
+     ],
+     "fr": [
+      "Toutes les tables, filtrées à votre façon",
+      "Des filtres par catégorie réduisent la liste des tables — et Virtual / Elastic isolent les types de tables spéciaux, signalés par un badge."
+     ],
+     "img": "m/metadata/01.webp"
+    },
+    {
+     "key": "pick-table",
+     "shot": "02",
+     "en": [
+      "Open a table",
+      "Search by display or logical name, pick a table: every column with its label and type — red dot if required, orange if custom."
+     ],
+     "fr": [
+      "Ouvrir une table",
+      "Cherchez par nom d'affichage ou logique, choisissez une table : chaque colonne avec libellé et type — point rouge si obligatoire, orange si custom."
+     ],
+     "img": "m/metadata/02.webp"
+    },
+    {
+     "key": "filter-columns",
+     "shot": "03",
+     "en": [
+      "Filter the columns",
+      "Hundreds of columns? Type a fragment of a logical name or label and the list narrows instantly."
+     ],
+     "fr": [
+      "Filtrer les colonnes",
+      "Des centaines de colonnes ? Tapez un fragment de nom logique ou de libellé : la liste se réduit instantanément."
+     ],
+     "img": "m/metadata/03.webp"
+    },
+    {
+     "key": "option-values",
+     "shot": "04",
+     "en": [
+      "Read option set values",
+      "Values opens a choice column's options — each number with its label — exportable to CSV or Excel from the same window."
+     ],
+     "fr": [
+      "Lire les valeurs d'un option set",
+      "Values ouvre les options d'une colonne de choix — chaque valeur avec son libellé — exportables en CSV ou Excel depuis la même fenêtre."
+     ],
+     "img": "m/metadata/04.webp"
+    },
+    {
+     "key": "copy-names",
+     "shot": "05",
+     "en": [
+      "Copy logical names",
+      "Click any logical name to copy it — or the table's own — ready for your code, FetchXML or Power Automate."
+     ],
+     "fr": [
+      "Copier les noms logiques",
+      "Cliquez un nom logique pour le copier — ou celui de la table — prêt pour votre code, FetchXML ou Power Automate."
+     ],
+     "img": "m/metadata/05.webp"
+    },
+    {
+     "key": "dictionary-export",
+     "shot": "06",
+     "en": [
+      "Export the data dictionary",
+      "One click exports every column — logical, label, OData name, type, required, custom — or all option set values, to CSV or Excel."
+     ],
+     "fr": [
+      "Exporter le dictionnaire de données",
+      "Un clic exporte toutes les colonnes — nom logique, libellé, nom OData, type, obligatoire, custom — ou toutes les valeurs d'option set, en CSV ou Excel."
+     ],
+     "img": "m/metadata/06.webp"
+    },
+    {
+     "key": "schema-diff",
+     "shot": "07",
+     "en": [
+      "Snapshot & compare schemas",
+      "Export the schema as JSON, load a snapshot taken on another org and compare: missing tables and columns, type and requirement gaps."
+     ],
+     "fr": [
+      "Capturer et comparer les schémas",
+      "Exportez le schéma en JSON, chargez une capture prise sur une autre org et comparez : tables et colonnes manquantes, écarts de type et d'obligation."
+     ],
+     "img": "m/metadata/07.webp"
+    }
+   ]
+  },
+  {
+   "scene": "datamodel",
+   "label": "Metadata",
+   "tagline": {
+    "en": "Know your data model — fill rate, dependencies, solution layers, search columns",
+    "fr": "Connaître son modèle de données — taux de remplissage, dépendances, couches de solution, colonnes de recherche"
+   },
+   "chapters": [
+    {
+     "key": "fill-rate",
+     "shot": "08",
+     "en": [
+      "Which columns are really used?",
+      "📊 Fill rate counts, for every column, the rows that hold a value — the whole table in a couple of requests, never row by row. Never-filled columns show in red."
+     ],
+     "fr": [
+      "Quelles colonnes sont vraiment utilisées ?",
+      "📊 Fill rate compte, pour chaque colonne, les lignes qui ont une valeur — toute la table en quelques requêtes, jamais ligne à ligne. Les colonnes jamais remplies ressortent en rouge."
+     ],
+     "img": "m/metadata/08.webp"
+    },
+    {
+     "key": "dictionary",
+     "shot": "09",
+     "en": [
+      "A data dictionary for many tables",
+      "📚 Data dictionary writes every column of the custom tables, the tables listed or all of them — type, required, custom, descriptions — to one CSV or Excel file."
+     ],
+     "fr": [
+      "Un dictionnaire de données multi-tables",
+      "📚 Data dictionary écrit chaque colonne des tables custom, des tables listées ou de toutes — type, obligatoire, custom, descriptions — dans un seul fichier CSV ou Excel."
+     ],
+     "img": "m/metadata/09.webp"
+    },
+    {
+     "key": "delete-column",
+     "shot": "10",
+     "en": [
+      "🧨 What blocks deleting this column?",
+      "Dataverse's own dependency check, every component named and grouped — forms, views, business rules, flows, plug-in steps, keys — each with how to remove it."
+     ],
+     "fr": [
+      "🧨 Qu'est-ce qui bloque la suppression de cette colonne ?",
+      "Le contrôle de dépendances de Dataverse lui-même, chaque composant nommé et groupé — formulaires, vues, règles métier, flows, steps de plug-in, clés — avec comment le retirer."
+     ],
+     "img": "m/metadata/10.webp"
+    },
+    {
+     "key": "used-by-table",
+     "shot": "11",
+     "en": [
+      "…and everything that uses the table",
+      "On the table: lookups from other tables, their forms and views, apps, flows, charts — then its own forms, views and columns, set apart: deleted with it."
+     ],
+     "fr": [
+      "…et tout ce qui utilise la table",
+      "Sur la table : lookups des autres tables, leurs formulaires et vues, apps, flows, graphiques — puis ses propres formulaires, vues et colonnes, à part : supprimés avec elle."
+     ],
+     "img": "m/metadata/11.webp"
+    },
+    {
+     "key": "layers",
+     "shot": "12",
+     "en": [
+      "📑 Solution layers",
+      "Which solutions change this column, top layer first. Here an unmanaged \"Active\" layer hides the managed ContosoSAP: the 2 values it overrides are struck through — they don't win."
+     ],
+     "fr": [
+      "📑 Couches de solution",
+      "Quelles solutions modifient cette colonne, couche du dessus d'abord. Ici une couche unmanaged « Active » masque la solution managed ContosoSAP : les 2 valeurs qu'elle écrase sont barrées — elles ne gagnent pas."
+     ],
+     "img": "m/metadata/12.webp"
+    },
+    {
+     "key": "search-columns",
+     "shot": "13",
+     "en": [
+      "🔎 What the global search shows and searches",
+      "For every table, from its Quick Find view: the columns shown in the results, the columns the typed text is searched in — and the index: rows indexed, last sync."
+     ],
+     "fr": [
+      "🔎 Ce que la recherche globale affiche et cherche",
+      "Pour chaque table, d'après sa vue Quick Find : les colonnes affichées dans les résultats, celles où le texte tapé est cherché — et l'index : lignes indexées, dernière synchro."
+     ],
+     "img": "m/metadata/13.webp"
+    },
+    {
+     "key": "search-gaps",
+     "shot": "14",
+     "en": [
+      "…and where search falls short",
+      "Flagged: a table enabled with no Quick Find view, one with no Find column, an index sync still running — and tables switched off when you untick \"enabled only\"."
+     ],
+     "fr": [
+      "…et là où la recherche coince",
+      "Signalés : une table activée sans vue Quick Find, une autre sans colonne Find, une synchro d'index en cours — et les tables désactivées en décochant « enabled only »."
+     ],
+     "img": "m/metadata/14.webp"
+    },
+    {
+     "key": "multiselect",
+     "shot": "15",
+     "en": [
+      "Multi-select choices too",
+      "A multi-select choice column has its Values too: each value with its label, exportable to CSV or Excel — and a row can hold several of them."
+     ],
+     "fr": [
+      "Les choix multiples aussi",
+      "Une colonne à choix multiples a aussi ses Values : chaque valeur avec son libellé, exportables en CSV ou Excel — et une ligne peut en porter plusieurs."
+     ],
+     "img": "m/metadata/15.webp"
+    }
+   ]
+  },
+  {
+   "scene": "modelwrites",
+   "label": "Metadata · Automation",
+   "tagline": {
+    "en": "Change the model without XrmToolBox — choice values, columns from a file, plug-in step filters",
+    "fr": "Modifier le modèle sans XrmToolBox — valeurs de choix, colonnes depuis un fichier, filtres de steps"
+   },
+   "chapters": [
+    {
+     "key": "edit-values",
+     "shot": "16",
+     "en": [
+      "Edit a choice column's values",
+      "Values › ✏️ Edit values. It says what you touch: here a global choice — a change applies to every column that uses it — and each change is published right away."
+     ],
+     "fr": [
+      "Modifier les valeurs d'une colonne de choix",
+      "Values › ✏️ Edit values. Il dit ce que vous touchez : ici un choix global — le changement vaut pour toutes les colonnes qui l'utilisent — et chaque changement est publié aussitôt."
+     ],
+     "img": "m/metadata/16.webp"
+    },
+    {
+     "key": "add",
+     "shot": "17",
+     "en": [
+      "Add an option",
+      "A label, the value optional — Dataverse then picks one with your publisher's prefix. Confirmed first, then published: the new value comes back."
+     ],
+     "fr": [
+      "Ajouter une option",
+      "Un libellé, la valeur en option — Dataverse en choisit une avec le préfixe de votre éditeur. Confirmé d'abord, puis publié : la nouvelle valeur s'affiche."
+     ],
+     "img": "m/metadata/17.webp"
+    },
+    {
+     "key": "rename-reorder",
+     "shot": "18",
+     "en": [
+      "Rename one, reorder them",
+      "A new label: rows keep their value, labels in other languages are kept. ↑ ↓ then Save order: how forms and filters list them — the values don't change."
+     ],
+     "fr": [
+      "En renommer une, les réordonner",
+      "Un nouveau libellé : les lignes gardent leur valeur, les libellés des autres langues sont conservés. ↑ ↓ puis Save order : l'ordre des formulaires et filtres — les valeurs ne changent pas."
+     ],
+     "img": "m/metadata/18.webp"
+    },
+    {
+     "key": "delete",
+     "shot": "19",
+     "en": [
+      "Delete one — knowing who holds it",
+      "Before a delete, one count of the rows that hold the value. The confirmation says it, says it's a global choice, and that it can't be undone."
+     ],
+     "fr": [
+      "En supprimer une — en sachant qui la porte",
+      "Avant une suppression, un comptage des lignes qui portent la valeur. La confirmation le dit, rappelle que c'est un choix global, et que c'est irréversible."
+     ],
+     "img": "m/metadata/19.webp"
+    },
+    {
+     "key": "columns-file",
+     "shot": "20",
+     "en": [
+      "Create columns from a file",
+      "➕ Columns from file: one row per column — name, type, required, options, lookup target. Every row is checked first: choice without options, unknown table, length out of bounds, duplicate."
+     ],
+     "fr": [
+      "Créer des colonnes depuis un fichier",
+      "➕ Columns from file : une ligne par colonne — nom, type, obligatoire, options, table cible. Chaque ligne est vérifiée d'abord : choix sans options, table inconnue, longueur hors limites, doublon."
+     ],
+     "img": "m/metadata/20.webp"
+    },
+    {
+     "key": "columns-create",
+     "shot": "21",
+     "en": [
+      "…then create them in one go",
+      "Confirmed with the list, in the unmanaged solution you picked (its prefix), one request per column: then the table is published once. Rows with errors are skipped."
+     ],
+     "fr": [
+      "…puis les créer d'un coup",
+      "Confirmé avec la liste, dans la solution unmanaged choisie (son préfixe), une requête par colonne : puis la table est publiée une fois. Les lignes en erreur sont ignorées."
+     ],
+     "img": "m/metadata/21.webp"
+    },
+    {
+     "key": "step-filtering",
+     "shot": "22",
+     "en": [
+      "A plug-in step's filtering attributes",
+      "Automation: an Update step's Filtering column opens its columns — tick or untick, Save confirms the diff before the step is updated."
+     ],
+     "fr": [
+      "Les attributs de filtrage d'un step",
+      "Automation : la colonne Filtering d'un step Update ouvre ses colonnes — cochez, décochez, Save confirme l'écart avant de mettre le step à jour."
+     ],
+     "img": "m/metadata/22.webp"
+    }
+   ]
+  }
+ ],
+ "automation": [
+  {
+   "scene": "automation",
+   "label": "Automation",
+   "tagline": {
+    "en": "Everything registered to run in the org — plug-in steps, workflows, flows, business rules, BPFs",
+    "fr": "Tout ce qui est enregistré pour s'exécuter dans l'org — steps de plug-in, workflows, flows, règles métier, BPF"
+   },
+   "chapters": [
+    {
+     "key": "plugin-steps",
+     "shot": "01",
+     "en": [
+      "Every plug-in step",
+      "Each registered step with its plug-in type, message, table, stage, sync / async mode, state and source — read-only, in one table."
+     ],
+     "fr": [
+      "Tous les steps de plug-in",
+      "Chaque step enregistré : type de plug-in, message, table, stage, mode sync / async, état et source — en lecture seule, dans un seul tableau."
+     ],
+     "img": "m/automation/01.webp"
+    },
+    {
+     "key": "search",
+     "shot": "02",
+     "en": [
+      "Find a step in seconds",
+      "Filter by name, table, message or assembly — here every step of one assembly, then every step on contact."
+     ],
+     "fr": [
+      "Retrouver un step en quelques secondes",
+      "Filtrez par nom, table, message ou assembly — ici tous les steps d'une assembly, puis tous les steps sur contact."
+     ],
+     "img": "m/automation/02.webp"
+    },
+    {
+     "key": "state",
+     "shot": "03",
+     "en": [
+      "Spot what's switched off",
+      "Show only disabled steps — the first thing to check when \"my plug-in doesn't fire\"."
+     ],
+     "fr": [
+      "Repérer ce qui est désactivé",
+      "N'affichez que les steps désactivés — le premier réflexe quand « mon plug-in ne se déclenche pas »."
+     ],
+     "img": "m/automation/03.webp"
+    },
+    {
+     "key": "source",
+     "shot": "04",
+     "en": [
+      "Custom, managed or Microsoft",
+      "Filter by source: your unmanaged customizations, managed solutions or Microsoft's — best-effort, from publisher prefixes and the managed flag."
+     ],
+     "fr": [
+      "Custom, managed ou Microsoft",
+      "Filtrez par source : vos personnalisations unmanaged, les solutions managed ou Microsoft — une estimation via les préfixes d'éditeur et le flag managed."
+     ],
+     "img": "m/automation/04.webp"
+    },
+    {
+     "key": "workflows",
+     "shot": "05",
+     "en": [
+      "Classic workflows and their triggers",
+      "Each workflow with its table, state, background or real-time mode, triggers — create, update (watched columns count), delete — and owner."
+     ],
+     "fr": [
+      "Les workflows classiques et leurs déclencheurs",
+      "Chaque workflow : table, état, arrière-plan ou temps réel, déclencheurs (création, mise à jour + colonnes surveillées, suppression) et propriétaire."
+     ],
+     "img": "m/automation/05.webp"
+    },
+    {
+     "key": "process-types",
+     "shot": "06",
+     "en": [
+      "Every process type",
+      "Cloud flows, business rules, actions, BPFs, dialogs, desktop flows — each tab counts its type, so a zero answers \"do we have any?\" at a glance."
+     ],
+     "fr": [
+      "Tous les types de processus",
+      "Cloud flows, règles métier, actions, BPF, dialogues, desktop flows — chaque onglet compte son type : un zéro répond d'un coup d'œil à « en a-t-on ? »."
+     ],
+     "img": "m/automation/06.webp"
+    },
+    {
+     "key": "export",
+     "shot": "07",
+     "en": [
+      "Export for the audit",
+      "Filter, then export what's shown to CSV or Excel — for plug-in steps with stage, mode, rank, filtering attributes, source and last change."
+     ],
+     "fr": [
+      "Exporter pour l'audit",
+      "Filtrez, puis exportez l'affichage en CSV ou Excel — pour les steps : stage, mode, rang, attributs de filtrage, source et dernière modification."
+     ],
+     "img": "m/automation/07.webp"
+    }
+   ]
+  },
+  {
+   "scene": "whoruns",
+   "label": "Who runs it",
+   "tagline": {
+    "en": "The identity behind every flow, workflow and plug-in step — and what fires when a column changes",
+    "fr": "L'identité derrière chaque flow, workflow et step de plug-in — et ce qui se déclenche quand une colonne change"
+   },
+   "chapters": [
+    {
+     "key": "identities",
+     "shot": "08",
+     "en": [
+      "Who runs it",
+      "Every identity behind a cloud flow, workflow or plug-in step, by kind — person, team, app registration, service account, built-in — and what it runs."
+     ],
+     "fr": [
+      "Qui l'exécute",
+      "Chaque identité derrière un cloud flow, un workflow ou un step de plug-in, par type — personne, équipe, app registration, compte de service, intégré — et ce qu'elle exécute."
+     ],
+     "img": "m/automation/08.webp"
+    },
+    {
+     "key": "flags",
+     "shot": "09",
+     "en": [
+      "What stops when someone leaves",
+      "Flags first: a disabled user still behind active automation, and people — not service accounts — whose flows and workflows break when they leave."
+     ],
+     "fr": [
+      "Ce qui s'arrête quand quelqu'un part",
+      "Les alertes d'abord : un utilisateur désactivé encore derrière de l'automatisation active, et des personnes — pas des comptes de service — dont les flows et workflows cassent à leur départ."
+     ],
+     "img": "m/automation/09.webp"
+    },
+    {
+     "key": "connections",
+     "shot": "10",
+     "en": [
+      "The account behind each connection",
+      "Each connection reference: its connector, the account it's signed in with — a service account, a person — or no connection at all, and the flows using it."
+     ],
+     "fr": [
+      "Le compte derrière chaque connexion",
+      "Chaque référence de connexion : son connecteur, le compte avec lequel elle est connectée — compte de service, personne — ou aucune connexion, et les flows qui l'utilisent."
+     ],
+     "img": "m/automation/10.webp"
+    },
+    {
+     "key": "flow-runs-as",
+     "shot": "11",
+     "en": [
+      "A flow doesn't run as its owner",
+      "Cloud flows › Runs as: the account of each connection, or whoever runs it. Sends email as: each email action followed to its sender — a From, a shared mailbox."
+     ],
+     "fr": [
+      "Un flow ne s'exécute pas en tant que son propriétaire",
+      "Cloud flows › Runs as : le compte de chaque connexion, ou celui qui le lance. Sends email as : chaque action d'e-mail suivie jusqu'à l'expéditeur — un From, une boîte partagée."
+     ],
+     "img": "m/automation/11.webp"
+    },
+    {
+     "key": "workflow-runs-as",
+     "shot": "12",
+     "en": [
+      "Classic workflows too",
+      "Runs as: the owner when real-time set to Execute as owner, or when an event starts a background one. Sends email as: each Send Email step's From — the record's owner, a fixed user (ℹ)."
+     ],
+     "fr": [
+      "Les workflows classiques aussi",
+      "Runs as : le propriétaire en temps réel avec Execute as owner, ou quand un événement lance un workflow en arrière-plan. Sends email as : le From de chaque étape Send Email — le propriétaire de la ligne, un utilisateur fixe (ℹ)."
+     ],
+     "img": "m/automation/12.webp"
+    },
+    {
+     "key": "fires-on",
+     "shot": "13",
+     "en": [
+      "🎯 What fires when a column changes",
+      "Pick a table, then a column: every step, workflow and flow that runs when telephone1 of account changes — here only one flow."
+     ],
+     "fr": [
+      "🎯 Ce qui se déclenche quand une colonne change",
+      "Choisissez une table, puis une colonne : chaque step, workflow et flow qui s'exécute quand telephone1 d'account change — ici un seul flow."
+     ],
+     "img": "m/automation/13.webp"
+    },
+    {
+     "key": "disable",
+     "shot": "14",
+     "en": [
+      "Switch steps off",
+      "Filter on an assembly, tick every step shown, Disable — before a data migration, say. The rows now read Disabled."
+     ],
+     "fr": [
+      "Désactiver des steps",
+      "Filtrez sur une assembly, cochez tous les steps affichés, Disable — avant une migration de données, par exemple. Les lignes affichent Disabled."
+     ],
+     "img": "m/automation/14.webp"
+    },
+    {
+     "key": "filtering",
+     "shot": "15",
+     "en": [
+      "Set a step's filtering attributes",
+      "The step runs only when an update carries a ticked column. Add telephone1 to the SAP sync — +1 — and Save."
+     ],
+     "fr": [
+      "Régler les attributs de filtrage",
+      "Le step ne s'exécute que si une mise à jour porte une colonne cochée. Ajoutez telephone1 au sync SAP — +1 — puis Save."
+     ],
+     "img": "m/automation/15.webp"
+    },
+    {
+     "key": "fires-again",
+     "shot": "16",
+     "en": [
+      "Ask again",
+      "telephone1 of account now fires two registrations: the flow, and the SAP sync step — async, post-operation, running as the SAP app."
+     ],
+     "fr": [
+      "Reposez la question",
+      "telephone1 d'account déclenche maintenant deux enregistrements : le flow, et le step de sync SAP — async, post-opération, exécuté en tant que l'app SAP."
+     ],
+     "img": "m/automation/16.webp"
+    }
+   ]
+  }
+ ],
+ "apps": [
+  {
+   "scene": "apps",
+   "label": "Apps",
+   "tagline": {
+    "en": "What each model-driven app really exposes — tables, forms, views, commands",
+    "fr": "Ce que chaque model-driven app expose vraiment — tables, formulaires, vues, commandes"
+   },
+   "chapters": [
+    {
+     "key": "app-content",
+     "shot": "01",
+     "en": [
+      "Inside an app",
+      "Pick an app: its tables, then the forms and views it shows — hand-picked (explicit) or brought in by include-all (implicit)."
+     ],
+     "fr": [
+      "Le contenu d'une app",
+      "Choisissez une app : ses tables, puis les formulaires et vues affichés — choisis un par un (explicit) ou inclus via « tout inclure » (implicit)."
+     ],
+     "img": "m/apps/01.webp"
+    },
+    {
+     "key": "include-all",
+     "shot": "02",
+     "en": [
+      "Include-all, made visible",
+      "This app hand-picked one view but includes ALL forms, current and future. The maker portal doesn't show it — Colvio infers it."
+     ],
+     "fr": [
+      "« Tout inclure », enfin visible",
+      "Cette app a choisi une seule vue mais inclut TOUS les formulaires, actuels et futurs. Le maker portal ne le montre pas — Colvio le déduit."
+     ],
+     "img": "m/apps/02.webp"
+    },
+    {
+     "key": "commands",
+     "shot": "03",
+     "en": [
+      "Modern commands",
+      "The command-bar buttons the app surfaces — app-only, global to one table, or table-generic templates. Classic ribbon buttons aren't listed."
+     ],
+     "fr": [
+      "Les commandes modernes",
+      "Les boutons de barre de commandes de l'app — propres à l'app, globaux à une table ou modèles génériques. Le ruban classique n'est pas listé."
+     ],
+     "img": "m/apps/02.webp"
+    },
+    {
+     "key": "subgrids",
+     "shot": "04",
+     "en": [
+      "A form's subgrids",
+      "List a form's subgrids: the child table, the view each one renders and the relationship that links the rows to the record."
+     ],
+     "fr": [
+      "Les sous-grilles d'un formulaire",
+      "Listez les sous-grilles d'un formulaire : la table enfant, la vue que chacune affiche et la relation qui relie les lignes à l'enregistrement."
+     ],
+     "img": "m/apps/04.webp"
+    },
+    {
+     "key": "view-inspector",
+     "shot": "05",
+     "en": [
+      "Inspect a view",
+      "Open the view: the filters a row must pass, the columns shown, the sort — the answer to \"why isn't my row in this subgrid?\"."
+     ],
+     "fr": [
+      "Inspecter une vue",
+      "Ouvrez la vue : les filtres à passer, les colonnes affichées, le tri — la réponse à « pourquoi ma ligne n'est pas dans cette sous-grille ? »."
+     ],
+     "img": "m/apps/05.webp"
+    },
+    {
+     "key": "reverse",
+     "shot": "06",
+     "en": [
+      "Reverse lens",
+      "Type a form, view or command name: every app that exposes it, and whether explicitly or through include-all."
+     ],
+     "fr": [
+      "La recherche inversée",
+      "Tapez le nom d'un formulaire, d'une vue ou d'une commande : chaque app qui l'expose, explicitement ou via « tout inclure »."
+     ],
+     "img": "m/apps/06.webp"
+    },
+    {
+     "key": "open-explorer",
+     "shot": "07",
+     "en": [
+      "Straight to the Data Explorer",
+      "Open the view from the results, then \"Open in Explorer\": its FetchXML lands in the Data Explorer, ready to run or to add a test condition."
+     ],
+     "fr": [
+      "Direction le Data Explorer",
+      "Ouvrez la vue depuis les résultats, puis « Open in Explorer » : son FetchXML arrive dans le Data Explorer, prêt à exécuter ou à compléter."
+     ],
+     "img": "m/apps/07.webp"
+    }
+   ]
+  }
+ ],
+ "graph": [
+  {
+   "scene": "relationships",
+   "label": "Relationships",
+   "tagline": {
+    "en": "See how a table connects — parents, children and N:N, one click at a time",
+    "fr": "Voyez comment une table se relie — parents, enfants et N:N, clic après clic"
+   },
+   "chapters": [
+    {
+     "key": "find-table",
+     "shot": "01",
+     "en": [
+      "Find a table",
+      "Search by display or logical name, then pick a table to draw its relationship map."
+     ],
+     "fr": [
+      "Trouver une table",
+      "Cherchez par nom d'affichage ou logique, puis choisissez une table pour dessiner sa carte des relations."
+     ],
+     "img": "m/graph/01.webp"
+    },
+    {
+     "key": "read-map",
+     "shot": "02",
+     "en": [
+      "Read the map",
+      "Parents (N:1) on top, N:N in the middle, children (1:N) below — each box names its lookup or relationship."
+     ],
+     "fr": [
+      "Lire la carte",
+      "Parents (N:1) en haut, N:N au milieu, enfants (1:N) en bas — chaque bloc indique son lookup ou sa relation."
+     ],
+     "img": "m/graph/02.webp"
+    },
+    {
+     "key": "system",
+     "shot": "03",
+     "en": [
+      "System links, on demand",
+      "Owner, currency, created-by links exist on every table, so they start hidden — one click shows them, apart from your own lookups to the same tables."
+     ],
+     "fr": [
+      "Les liens système, à la demande",
+      "Propriétaire, devise, créé par : présents sur toutes les tables, ils sont masqués d'office — un clic les affiche, à part de vos propres lookups vers ces tables."
+     ],
+     "img": "m/graph/03.webp"
+    },
+    {
+     "key": "walk",
+     "shot": "04",
+     "en": [
+      "Click to walk the model",
+      "Click any related table and it becomes the center — follow the data model from table to table."
+     ],
+     "fr": [
+      "Cliquer pour parcourir le modèle",
+      "Cliquez une table liée : elle passe au centre — suivez le modèle de données de table en table."
+     ],
+     "img": "m/graph/04.webp"
+    },
+    {
+     "key": "depth",
+     "shot": "05",
+     "en": [
+      "Go two levels deep",
+      "Depth 2 also pulls in the relationships of the related tables — capped at 30 tables to stay readable."
+     ],
+     "fr": [
+      "Descendre de deux niveaux",
+      "Depth 2 récupère aussi les relations des tables liées — plafonné à 30 tables pour rester lisible."
+     ],
+     "img": "m/graph/05.webp"
+    },
+    {
+     "key": "refresh",
+     "shot": "06",
+     "en": [
+      "Always up to date",
+      "Relationship metadata is cached for an hour: ↻ clears the cache and redraws the map, so a relationship created minutes ago shows up."
+     ],
+     "fr": [
+      "Toujours à jour",
+      "Les métadonnées de relations restent une heure en cache : ↻ vide le cache et redessine la carte — une relation toute neuve apparaît."
+     ],
+     "img": "m/graph/06.webp"
+    }
+   ]
+  }
+ ],
+ "schema": [
+  {
+   "scene": "schema",
+   "label": "Schema",
+   "tagline": {
+    "en": "Draw your Dataverse data model — tables, lookups and N:N on one canvas",
+    "fr": "Dessinez votre modèle de données Dataverse — tables, lookups et N:N sur un seul canevas"
+   },
+   "chapters": [
+    {
+     "key": "add-tables",
+     "shot": "01",
+     "en": [
+      "Pick your tables",
+      "Click tables in the list: each one lands on the canvas as a card listing its columns and their types, lookups on top."
+     ],
+     "fr": [
+      "Choisir ses tables",
+      "Cliquez des tables dans la liste : chacune arrive sur le canevas en carte avec ses colonnes et leur type, lookups en tête."
+     ],
+     "img": "m/schema/01.webp"
+    },
+    {
+     "key": "lookups",
+     "shot": "02",
+     "en": [
+      "Follow the lookups",
+      "Lookup columns carry a violet reference badge and a curve to their target table — hover one to light it up with its name."
+     ],
+     "fr": [
+      "Suivre les lookups",
+      "Les colonnes lookup portent un badge reference violet et une courbe vers leur table cible — survolez-en une pour l'éclairer avec son nom."
+     ],
+     "img": "m/schema/02.webp"
+    },
+    {
+     "key": "many-to-many",
+     "shot": "03",
+     "en": [
+      "N:N relationships too",
+      "Many-to-many relationships draw as dashed lines between card headers, labelled N:N — Lead links to both Account and Contact."
+     ],
+     "fr": [
+      "Les relations N:N aussi",
+      "Les relations plusieurs-à-plusieurs se tracent en pointillés entre les en-têtes, étiquetées N:N — Lead est relié à Account et à Contact."
+     ],
+     "img": "m/schema/03.webp"
+    },
+    {
+     "key": "add-related",
+     "shot": "04",
+     "en": [
+      "Add related tables",
+      "The + on a card header adds the tables its lookups point to that aren't on the canvas yet — for Lead, that's User."
+     ],
+     "fr": [
+      "Ajouter les tables liées",
+      "Le + d'un en-tête de carte ajoute les tables visées par ses lookups qui manquent au canevas — pour Lead, c'est User."
+     ],
+     "img": "m/schema/04.webp"
+    },
+    {
+     "key": "drag",
+     "shot": null,
+     "en": [
+      "Arrange the cards",
+      "Drag a card by its header to move it anywhere on the canvas — every curve follows it."
+     ],
+     "fr": [
+      "Disposer les cartes",
+      "Glissez une carte par son en-tête pour la placer où vous voulez — toutes les courbes la suivent."
+     ]
+    },
+    {
+     "key": "zoom-pan",
+     "shot": null,
+     "en": [
+      "Zoom and pan",
+      "Drag the empty canvas to pan, scroll to zoom where the mouse points, and Fit frames every card again."
+     ],
+     "fr": [
+      "Zoomer et se déplacer",
+      "Glissez le fond du canevas pour vous déplacer, la molette zoome là où pointe la souris, et Fit recadre toutes les cartes."
+     ]
+    },
+    {
+     "key": "detail",
+     "shot": "05",
+     "en": [
+      "Choose the level of detail",
+      "“+ 13 more” unfolds all of Account's columns; Tables folds every card down to its header for a high-level view of the model."
+     ],
+     "fr": [
+      "Choisir le niveau de détail",
+      "« + 13 more » déplie toutes les colonnes d'Account ; Tables replie chaque carte sur son en-tête pour une vue d'ensemble du modèle."
+     ],
+     "img": "m/schema/05.webp"
+    },
+    {
+     "key": "export",
+     "shot": "06",
+     "en": [
+      "Export the diagram",
+      "Save it as a PNG image or an SVG file, or as a Mermaid erDiagram for your docs and wikis."
+     ],
+     "fr": [
+      "Exporter le diagramme",
+      "Enregistrez-le en image PNG ou en fichier SVG, ou en erDiagram Mermaid pour vos docs et wikis."
+     ],
+     "img": "m/schema/05.webp"
+    }
+   ]
+  }
+ ],
+ "solutions": [
+  {
+   "scene": "solutions",
+   "label": "Solutions",
+   "tagline": {
+    "en": "What's inside every solution — and how two of them differ, even across orgs",
+    "fr": "Le contenu de chaque solution — et ce qui diffère entre deux d'entre elles, même d'une org à l'autre"
+   },
+   "chapters": [
+    {
+     "key": "browse",
+     "shot": "01",
+     "en": [
+      "Browse every solution",
+      "Managed and unmanaged solutions with their version and component count — filter by type or search by name."
+     ],
+     "fr": [
+      "Parcourir les solutions",
+      "Solutions managed et unmanaged avec leur version et leur nombre de composants — filtrez par type ou cherchez par nom."
+     ],
+     "img": "m/solutions/01.webp"
+    },
+    {
+     "key": "components",
+     "shot": "02",
+     "en": [
+      "What's inside",
+      "Pick a solution: its components grouped by type — tables, columns, option sets, views, charts, plug-in assemblies. Fold any group."
+     ],
+     "fr": [
+      "Ce qu'elle contient",
+      "Choisissez une solution : ses composants par type — tables, colonnes, option sets, vues, graphiques, assemblies de plug-ins. Chaque groupe se replie."
+     ],
+     "img": "m/solutions/02.webp"
+    },
+    {
+     "key": "export",
+     "shot": "03",
+     "en": [
+      "The deployment checklist",
+      "Export the full component list to CSV or Excel — type, name and id of everything the solution ships."
+     ],
+     "fr": [
+      "La checklist de déploiement",
+      "Exportez la liste complète des composants en CSV ou Excel — type, nom et id de tout ce que la solution embarque."
+     ],
+     "img": "m/solutions/02.webp"
+    },
+    {
+     "key": "compare",
+     "shot": "04",
+     "en": [
+      "Compare two solutions",
+      "Pick another solution of the org: components split into only here, in both, only there — each bucket grouped by type and exportable."
+     ],
+     "fr": [
+      "Comparer deux solutions",
+      "Choisissez une autre solution de l'org : composants uniquement ici, dans les deux, uniquement là-bas — groupés par type et exportables."
+     ],
+     "img": "m/solutions/04.webp"
+    },
+    {
+     "key": "cross-org",
+     "shot": "05",
+     "en": [
+      "Compare across orgs",
+      "Export a compare file on one org, load it on another: DEV vs PROD drift, matched by GUID or by type + name."
+     ],
+     "fr": [
+      "Comparer entre deux orgs",
+      "Exportez un fichier de comparaison sur une org, chargez-le sur une autre : l'écart DEV / PROD, rapproché par GUID ou par type + nom."
+     ],
+     "img": "m/solutions/05.webp"
+    },
+    {
+     "key": "drift",
+     "shot": "06",
+     "en": [
+      "Read the drift",
+      "Each side's extras, type by type: what this org has that the file lacks, and what only the other org still carries — all exportable."
+     ],
+     "fr": [
+      "Lire l'écart",
+      "Les écarts de chaque côté, type par type : ce que cette org a et pas le fichier, et ce que seule l'autre org porte encore — le tout exportable."
+     ],
+     "img": "m/solutions/06.webp"
+    }
+   ]
+  },
+  {
+   "scene": "deployments",
+   "label": "Deployments",
+   "tagline": {
+    "en": "Every solution import, export and uninstall — when, which version, the result, who",
+    "fr": "Chaque import, export et désinstallation de solution — quand, quelle version, le résultat, qui"
+   },
+   "chapters": [
+    {
+     "key": "open",
+     "shot": "07",
+     "en": [
+      "Every deployment, one window",
+      "Solutions › 🚀 Deployments: what this environment recorded — imports, exports, uninstalls, failures, the last and the oldest."
+     ],
+     "fr": [
+      "Tous les déploiements, une fenêtre",
+      "Solutions › 🚀 Deployments : ce que l'environnement a enregistré — imports, exports, désinstallations, échecs, le plus récent et le plus ancien."
+     ],
+     "img": "m/solutions/07.webp"
+    },
+    {
+     "key": "timeline",
+     "shot": "08",
+     "en": [
+      "The timeline",
+      "Newest first: when and how long, the solution and its publisher, the version (managed, patch), new / upgrade / update, the result, and who started it."
+     ],
+     "fr": [
+      "La chronologie",
+      "Du plus récent au plus ancien : quand et combien de temps, la solution et son éditeur, la version (managed, patch), new / upgrade / update, le résultat, et qui l'a lancé."
+     ],
+     "img": "m/solutions/07.webp"
+    },
+    {
+     "key": "flags",
+     "shot": "09",
+     "en": [
+      "What went wrong, flagged",
+      "A failed upgrade with its error, retried the next day; an import that overwrote unmanaged customizations; one started and never completed."
+     ],
+     "fr": [
+      "Ce qui a mal tourné, signalé",
+      "Un upgrade en échec avec son erreur, relancé le lendemain ; un import qui a écrasé des personnalisations unmanaged ; un autre lancé et jamais terminé."
+     ],
+     "img": "m/solutions/07.webp"
+    },
+    {
+     "key": "details",
+     "shot": "10",
+     "en": [
+      "Open a run",
+      "Click a row: status, error code and message, the activity id for Microsoft support, the import job — then its import log, parsed: what failed, and why."
+     ],
+     "fr": [
+      "Ouvrir une exécution",
+      "Cliquez une ligne : statut, code et message d'erreur, l'activity id pour le support Microsoft, le job d'import — puis son journal d'import, analysé : ce qui a échoué, et pourquoi."
+     ],
+     "img": "m/solutions/10.webp"
+    },
+    {
+     "key": "filters",
+     "shot": "11",
+     "en": [
+      "Filter the history",
+      "By text (solution, version, who, error), solution, operation, result and period. Failed only: one row. Uninstalls: one."
+     ],
+     "fr": [
+      "Filtrer l'historique",
+      "Par texte (solution, version, qui, erreur), solution, opération, résultat et période. Échecs seulement : une ligne. Désinstallations : une."
+     ],
+     "img": "m/solutions/11.webp"
+    },
+    {
+     "key": "beyond-180",
+     "shot": "12",
+     "en": [
+      "Older than 180 days",
+      "Dataverse purges its solution history after 180 days and never says who. The import jobs are kept longer: they still show who imported, and when."
+     ],
+     "fr": [
+      "Au-delà de 180 jours",
+      "Dataverse purge l'historique des solutions après 180 jours et n'indique jamais qui. Les jobs d'import sont gardés plus longtemps : ils montrent encore qui a importé, et quand."
+     ],
+     "img": "m/solutions/12.webp"
+    },
+    {
+     "key": "ladder",
+     "shot": "13",
+     "en": [
+      "Version ladders",
+      "By solution: each solution's whole history, version by version — the current one, imports, failures, who, and what was uninstalled."
+     ],
+     "fr": [
+      "Les échelles de versions",
+      "Par solution : tout l'historique de chaque solution, version par version — la version actuelle, les imports, les échecs, qui, et ce qui a été désinstallé."
+     ],
+     "img": "m/solutions/13.webp"
+    },
+    {
+     "key": "from-solution",
+     "shot": "14",
+     "en": [
+      "From any solution",
+      "Pick a solution, then 🚀 Deployment history: the same window, already filtered on it. Export the timeline to CSV or Excel."
+     ],
+     "fr": [
+      "Depuis n'importe quelle solution",
+      "Choisissez une solution, puis 🚀 Deployment history : la même fenêtre, déjà filtrée dessus. Exportez la chronologie en CSV ou Excel."
+     ],
+     "img": "m/solutions/14.webp"
+    }
+   ]
+  }
+ ],
+ "envvars": [
+  {
+   "scene": "envvars",
+   "label": "Environment Variables",
+   "tagline": {
+    "en": "Defaults, per-environment values and the missing ones — checked and fixed in one screen",
+    "fr": "Valeurs par défaut, valeurs par environnement et valeurs manquantes — vérifiées et corrigées sur un seul écran"
+   },
+   "chapters": [
+    {
+     "key": "no-value",
+     "shot": "01",
+     "en": [
+      "Spot the missing values",
+      "A variable with no current value AND no default reads as an empty string in flows and plug-ins. Colvio counts them and lists them in one click."
+     ],
+     "fr": [
+      "Repérer les valeurs manquantes",
+      "Une variable sans valeur actuelle NI valeur par défaut se lit comme une chaîne vide dans les flows et plug-ins. Colvio les compte et les liste en un clic."
+     ],
+     "img": "m/envvars/01.webp"
+    },
+    {
+     "key": "set-boolean",
+     "shot": "02",
+     "en": [
+      "Set the value",
+      "Booleans get a yes / no picker — the documented convention. Saving creates the environment's value and the warning clears."
+     ],
+     "fr": [
+      "Définir la valeur",
+      "Les booléens ont un sélecteur yes / no — la convention documentée. L'enregistrement crée la valeur de l'environnement et l'alerte disparaît."
+     ],
+     "img": "m/envvars/02.webp"
+    },
+    {
+     "key": "validation",
+     "shot": "03",
+     "en": [
+      "Checked before saving",
+      "JSON must parse, numbers must be numbers: an invalid value is refused with the reason, before anything is sent."
+     ],
+     "fr": [
+      "Vérifié avant l'enregistrement",
+      "Le JSON doit être valide, un nombre doit être un nombre : une valeur incorrecte est refusée avec la raison, avant tout envoi."
+     ],
+     "img": "m/envvars/03.webp"
+    },
+    {
+     "key": "clear-override",
+     "shot": "04",
+     "en": [
+      "Fall back to the default",
+      "Clear override deletes this environment's value: the variable goes back to its definition's default."
+     ],
+     "fr": [
+      "Revenir à la valeur par défaut",
+      "« Clear override » supprime la valeur de cet environnement : la variable retombe sur la valeur par défaut de sa définition."
+     ],
+     "img": "m/envvars/04.webp"
+    },
+    {
+     "key": "overridden",
+     "shot": "05",
+     "en": [
+      "What this environment sets",
+      "The Overridden filter lists the variables that carry their own value in this environment, on top of the definition's default."
+     ],
+     "fr": [
+      "Ce que cet environnement définit",
+      "Le filtre Overridden liste les variables qui ont leur propre valeur dans cet environnement, en plus de la valeur par défaut de la définition."
+     ],
+     "img": "m/envvars/05.webp"
+    },
+    {
+     "key": "secrets",
+     "shot": "06",
+     "en": [
+      "Secrets stay in Key Vault",
+      "Secret variables hold a Key Vault reference path: Colvio shows and edits the reference, never the secret itself."
+     ],
+     "fr": [
+      "Les secrets restent dans Key Vault",
+      "Les variables Secret contiennent un chemin de référence Key Vault : Colvio affiche et modifie la référence, jamais le secret lui-même."
+     ],
+     "img": "m/envvars/06.webp"
+    },
+    {
+     "key": "search-export",
+     "shot": "07",
+     "en": [
+      "Search, then export",
+      "Search by display or schema name. CSV and Excel export the list on screen: default, current value and where the effective value comes from."
+     ],
+     "fr": [
+      "Rechercher, puis exporter",
+      "Recherche par nom d'affichage ou nom de schéma. Les exports CSV et Excel reprennent la liste affichée : défaut, valeur actuelle et origine de la valeur effective."
+     ],
+     "img": "m/envvars/07.webp"
+    }
+   ]
+  }
+ ],
+ "webres": [
+  {
+   "scene": "webres",
+   "label": "Web Resources",
+   "tagline": {
+    "en": "Every script, style and page of the org — searched, edited and published from one screen",
+    "fr": "Chaque script, style et page de l'org — recherchés, modifiés et publiés depuis un seul écran"
+   },
+   "chapters": [
+    {
+     "key": "list",
+     "shot": "01",
+     "en": [
+      "Every web resource, by kind",
+      "Scripts, styles, HTML, images — filter by kind. Microsoft's own libraries stay hidden until you ask; M marks a managed solution."
+     ],
+     "fr": [
+      "Chaque web resource, par type",
+      "Scripts, styles, HTML, images — filtrez par type. Les bibliothèques de Microsoft restent masquées jusqu'à ce que vous les demandiez ; M signale une solution managée."
+     ],
+     "img": "m/webres/01.webp"
+    },
+    {
+     "key": "open",
+     "shot": "02",
+     "en": [
+      "Open one in the editor",
+      "Click a resource: its content, decoded, with its kind, display name and size."
+     ],
+     "fr": [
+      "L'ouvrir dans l'éditeur",
+      "Cliquez une ressource : son contenu, décodé, avec son type, son nom d'affichage et sa taille."
+     ],
+     "img": "m/webres/02.webp"
+    },
+    {
+     "key": "search",
+     "shot": "03",
+     "en": [
+      "Search inside every script",
+      "Type a column name: every line that uses it, in scripts and HTML pages alike — what Dataverse's dependency tracking never sees."
+     ],
+     "fr": [
+      "Chercher dans chaque script",
+      "Tapez le nom d'une colonne : chaque ligne qui l'utilise, dans les scripts comme dans les pages HTML — ce que le suivi des dépendances de Dataverse ne voit jamais."
+     ],
+     "img": "m/webres/03.webp"
+    },
+    {
+     "key": "hit",
+     "shot": "04",
+     "en": [
+      "Straight to the line",
+      "Click a hit: the resource opens with that line selected — here the contact form script that reads new_sapid."
+     ],
+     "fr": [
+      "Directement à la ligne",
+      "Cliquez un résultat : la ressource s'ouvre avec cette ligne sélectionnée — ici le script du formulaire contact qui lit new_sapid."
+     ],
+     "img": "m/webres/04.webp"
+    },
+    {
+     "key": "edit",
+     "shot": "05",
+     "en": [
+      "Edit",
+      "Change the code in place: a dot marks unsaved changes, and Revert brings back the version you opened."
+     ],
+     "fr": [
+      "Modifier",
+      "Modifiez le code sur place : un point signale les changements non enregistrés, et Revert rétablit la version ouverte."
+     ],
+     "img": "m/webres/05.webp"
+    },
+    {
+     "key": "publish",
+     "shot": "06",
+     "en": [
+      "Save & publish",
+      "Asked first, with the new size and what a publish means: every form that loads it gets this version at once, for every user. Then saved and published."
+     ],
+     "fr": [
+      "Enregistrer et publier",
+      "Confirmation d'abord, avec la nouvelle taille et ce qu'une publication implique : chaque formulaire qui la charge reçoit cette version aussitôt, pour tous les utilisateurs. Puis enregistré et publié."
+     ],
+     "img": "m/webres/06.webp"
+    },
+    {
+     "key": "conflict",
+     "shot": "07",
+     "en": [
+      "Someone saved it meanwhile",
+      "Every save is conditional on the version you opened. A colleague saved this script while you edited it: Dataverse refuses yours, and Colvio says who and when — nothing is overwritten."
+     ],
+     "fr": [
+      "Quelqu'un l'a enregistrée entre-temps",
+      "Chaque enregistrement est conditionné à la version ouverte. Un collègue a enregistré ce script pendant votre modification : Dataverse refuse la vôtre, et Colvio dit qui et quand — rien n'est écrasé."
+     ],
+     "img": "m/webres/07.webp"
+    },
+    {
+     "key": "reload",
+     "shot": "08",
+     "en": [
+      "Reload, or overwrite",
+      "↻ Reload opens the server's version — Alex Baker's, with his OnSave rule — to redo your change on top of it. ⚠ Overwrite would replace his version with yours."
+     ],
+     "fr": [
+      "Recharger, ou écraser",
+      "↻ Reload ouvre la version du serveur — celle d'Alex Baker, avec sa règle OnSave — pour y refaire votre modification. ⚠ Overwrite remplacerait sa version par la vôtre."
+     ],
+     "img": "m/webres/08.webp"
+    },
+    {
+     "key": "managed",
+     "shot": "09",
+     "en": [
+      "Managed? You're told",
+      "A resource from a managed solution says so: your change is an unmanaged layer that the solution's next import may overwrite."
+     ],
+     "fr": [
+      "Managée ? Vous êtes prévenu",
+      "Une ressource issue d'une solution managée le signale : votre modification est une couche non managée que le prochain import de la solution peut écraser."
+     ],
+     "img": "m/webres/09.webp"
+    },
+    {
+     "key": "download",
+     "shot": "10",
+     "en": [
+      "Download, or open it in D365",
+      "Any resource downloads as its file; Open shows the published version in Dynamics 365."
+     ],
+     "fr": [
+      "Télécharger, ou ouvrir dans D365",
+      "Chaque ressource se télécharge sous forme de fichier ; Open affiche la version publiée dans Dynamics 365."
+     ],
+     "img": "m/webres/10.webp"
+    }
+   ]
+  }
+ ],
+ "translations": [
+  {
+   "scene": "translations",
+   "label": "Translations",
+   "tagline": {
+    "en": "Every column label in every language of the org — edited side by side, round-tripped through Excel",
+    "fr": "Chaque libellé de colonne dans toutes les langues de l'org — édité côte à côte, aller-retour par Excel"
+   },
+   "chapters": [
+    {
+     "key": "pick-table",
+     "shot": "01",
+     "en": [
+      "Every label, every language",
+      "Find a table and open it: each column's display name in every language installed on the org, side by side."
+     ],
+     "fr": [
+      "Chaque libellé, chaque langue",
+      "Trouvez une table et ouvrez-la : le nom d'affichage de chaque colonne dans toutes les langues installées sur l'org, côte à côte."
+     ],
+     "img": "m/translations/01.webp"
+    },
+    {
+     "key": "languages",
+     "shot": "02",
+     "en": [
+      "Only the languages you need",
+      "Untick a language to hide its column — the CSV export follows the same selection."
+     ],
+     "fr": [
+      "Seulement les langues utiles",
+      "Décochez une langue pour masquer sa colonne — l'export CSV suit la même sélection."
+     ],
+     "img": "m/translations/02.webp"
+    },
+    {
+     "key": "filter",
+     "shot": "03",
+     "en": [
+      "Filter the columns",
+      "Search by logical name or by any label, in any language — “phone”, then the French “Ville”."
+     ],
+     "fr": [
+      "Filtrer les colonnes",
+      "Recherche par nom logique ou par n'importe quel libellé, dans n'importe quelle langue — « phone », puis le français « Ville »."
+     ],
+     "img": "m/translations/03.webp"
+    },
+    {
+     "key": "edit",
+     "shot": "04",
+     "en": [
+      "Fix a label in place",
+      "Type straight into the grid: changed cells are highlighted and counted on Save, which writes them and publishes the table."
+     ],
+     "fr": [
+      "Corriger un libellé sur place",
+      "Tapez directement dans la grille : les cellules modifiées sont surlignées et comptées sur Save, qui les écrit et publie la table."
+     ],
+     "img": "m/translations/04.webp"
+    },
+    {
+     "key": "guard",
+     "shot": "05",
+     "en": [
+      "No edit lost by accident",
+      "Switch to another table with unsaved edits and Colvio asks first — Cancel keeps your changes."
+     ],
+     "fr": [
+      "Aucune modification perdue",
+      "Passer à une autre table avec des modifications non enregistrées demande d'abord confirmation — « Cancel » conserve vos changements."
+     ],
+     "img": "m/translations/05.webp"
+    },
+    {
+     "key": "csv-roundtrip",
+     "shot": "06",
+     "en": [
+      "Round-trip through Excel",
+      "Export the grid to CSV, translate it in Excel, import it back: every changed label returns as a highlighted pending edit."
+     ],
+     "fr": [
+      "Aller-retour par Excel",
+      "Exportez la grille en CSV, traduisez-la dans Excel, réimportez-la : chaque libellé modifié revient en modification surlignée, prête à enregistrer."
+     ],
+     "img": "m/translations/06.webp"
+    }
+   ]
+  }
+ ],
+ "licenses": [
+  {
+   "scene": "licenses",
+   "label": "Users & Licenses",
+   "tagline": {
+    "en": "Every user with their CAL type, access mode, roles and last login — and their settings changed in bulk",
+    "fr": "Chaque utilisateur avec son type de CAL, son mode d'accès, ses rôles et sa dernière connexion — et ses paramètres modifiés en masse"
+   },
+   "chapters": [
+    {
+     "key": "overview",
+     "shot": "01",
+     "en": [
+      "Every user, at a glance",
+      "One list with each user's CAL type and status badges, live counts of active and disabled accounts — and a ? that sums up the module."
+     ],
+     "fr": [
+      "Tous les utilisateurs d'un coup d'œil",
+      "Une liste avec le type de CAL et le statut de chaque utilisateur, le décompte en direct des comptes actifs et désactivés — et un ? qui résume le module."
+     ],
+     "img": "m/licenses/01.webp"
+    },
+    {
+     "key": "status-filters",
+     "shot": "02",
+     "en": [
+      "Disabled and service accounts",
+      "One click lists the disabled users — or the non-interactive accounts used by integrations. The counter follows."
+     ],
+     "fr": [
+      "Comptes désactivés et de service",
+      "Un clic liste les utilisateurs désactivés — ou les comptes non interactifs utilisés par les intégrations. Le compteur suit."
+     ],
+     "img": "m/licenses/02.webp"
+    },
+    {
+     "key": "search",
+     "shot": "03",
+     "en": [
+      "Search by name, email or business unit",
+      "Part of a business unit's name is enough: “UK” lists everyone in Contoso UK."
+     ],
+     "fr": [
+      "Recherche par nom, e-mail ou unité commerciale",
+      "Une partie du nom de l'unité commerciale suffit : « UK » liste tous les utilisateurs de Contoso UK."
+     ],
+     "img": "m/licenses/03.webp"
+    },
+    {
+     "key": "sort",
+     "shot": "04",
+     "en": [
+      "Sort by license",
+      "Sort by name, status, CAL type or access mode — here by CAL type, so users on the same license sit together."
+     ],
+     "fr": [
+      "Trier par licence",
+      "Tri par nom, statut, type de CAL ou mode d'accès — ici par type de CAL : les utilisateurs d'une même licence se suivent."
+     ],
+     "img": "m/licenses/04.webp"
+    },
+    {
+     "key": "detail",
+     "shot": "05",
+     "en": [
+      "Open a user",
+      "Business unit, title, access mode, CAL type, creation date and last login — plus the security roles, fetched on click."
+     ],
+     "fr": [
+      "Ouvrir un utilisateur",
+      "Unité commerciale, fonction, mode d'accès, type de CAL, date de création et dernière connexion — et les rôles de sécurité, chargés au clic."
+     ],
+     "img": "m/licenses/05.webp"
+    },
+    {
+     "key": "breakdown",
+     "shot": "06",
+     "en": [
+      "Org-wide breakdowns",
+      "Users per access mode and per CAL type across the whole org, disabled accounts included."
+     ],
+     "fr": [
+      "Répartition sur toute l'org",
+      "Le nombre d'utilisateurs par mode d'accès et par type de CAL sur toute l'org, comptes désactivés compris."
+     ],
+     "img": "m/licenses/06.webp"
+    },
+    {
+     "key": "export",
+     "shot": "07",
+     "en": [
+      "Export what you see",
+      "CSV or Excel of the filtered list on screen — with business unit, title, manager, phone and creation date."
+     ],
+     "fr": [
+      "Exporter ce que vous voyez",
+      "CSV ou Excel de la liste filtrée à l'écran — avec unité commerciale, fonction, manager, téléphone et date de création."
+     ],
+     "img": "m/licenses/07.webp"
+    },
+    {
+     "key": "bulk-view",
+     "shot": "08",
+     "en": [
+      "Bulk settings",
+      "A second view sets one setting for many users at once — personal options or mailboxes — with each user's current value in plain words."
+     ],
+     "fr": [
+      "Paramètres en masse",
+      "Une deuxième vue règle un paramètre pour de nombreux utilisateurs à la fois — options personnelles ou boîtes aux lettres — avec la valeur actuelle de chacun en clair."
+     ],
+     "img": "m/licenses/08.webp"
+    },
+    {
+     "key": "signed-in",
+     "shot": "09",
+     "en": [
+      "Only the people who sign in",
+      "Each user's last login comes from the access audit. Signed in keeps those who actually use the app — the filter waits until every date is read."
+     ],
+     "fr": [
+      "Seulement ceux qui se connectent",
+      "La dernière connexion de chacun vient de l'audit d'accès. Signed in ne garde que ceux qui utilisent vraiment l'app — le filtre attend que toutes les dates soient lues."
+     ],
+     "img": "m/licenses/09.webp"
+    },
+    {
+     "key": "preview",
+     "shot": "10",
+     "en": [
+      "See what will change",
+      "Tick the users, pick the new value: each row shows its change, and the users already at that value are skipped."
+     ],
+     "fr": [
+      "Voir ce qui va changer",
+      "Cochez les utilisateurs, choisissez la nouvelle valeur : chaque ligne montre son changement, et ceux qui l'ont déjà sont ignorés."
+     ],
+     "img": "m/licenses/10.webp"
+    },
+    {
+     "key": "apply",
+     "shot": "11",
+     "en": [
+      "Apply, user by user",
+      "A confirmation first — and one more on production — then 4 writes at a time and a result per user, with the server's reason if one is refused."
+     ],
+     "fr": [
+      "Appliquer, utilisateur par utilisateur",
+      "Une confirmation d'abord — et une de plus en production — puis 4 écritures à la fois et un résultat par utilisateur, avec la raison du serveur en cas de refus."
+     ],
+     "img": "m/licenses/11.webp"
+    },
+    {
+     "key": "other-settings",
+     "shot": "12",
+     "en": [
+      "Time zone, language, currency…",
+      "Readable choices instead of codes: the org's own time zones, its installed languages, its currencies — and records per page, among others."
+     ],
+     "fr": [
+      "Fuseau horaire, langue, devise…",
+      "Des choix lisibles plutôt que des codes : les fuseaux horaires de l'org, ses langues installées, ses devises — et le nombre d'enregistrements par page, entre autres."
+     ],
+     "img": "m/licenses/12.webp"
+    },
+    {
+     "key": "mailboxes",
+     "shot": "13",
+     "en": [
+      "Mailboxes too",
+      "Server-side sync delivery methods and email approval for every user mailbox — the rights that approval needs are spelled out on screen."
+     ],
+     "fr": [
+      "Les boîtes aux lettres aussi",
+      "Les modes de synchronisation côté serveur et l'approbation de l'e-mail pour chaque boîte aux lettres utilisateur — les droits que l'approbation demande sont indiqués à l'écran."
+     ],
+     "img": "m/licenses/13.webp"
+    }
+   ]
+  }
+ ],
+ "bu": [
+  {
+   "scene": "bu",
+   "label": "Business Units",
+   "tagline": {
+    "en": "The BU hierarchy and its members — as a tree or an org chart, with bulk moves between BUs",
+    "fr": "La hiérarchie des business units et leurs membres — en arbre ou en organigramme, avec déplacements en masse"
+   },
+   "chapters": [
+    {
+     "key": "tree",
+     "shot": "01",
+     "en": [
+      "The BU tree, with member counts",
+      "The whole hierarchy with each BU's direct user count. Search it, or keep only the active or disabled business units."
+     ],
+     "fr": [
+      "L'arbre des business units",
+      "Toute la hiérarchie avec le nombre d'utilisateurs directs de chaque BU. Recherchez-y, ou ne gardez que les business units actives ou désactivées."
+     ],
+     "img": "m/bu/01.webp"
+    },
+    {
+     "key": "open-bu",
+     "shot": "02",
+     "en": [
+      "Open a business unit",
+      "Direct members, the total including sub-BUs and the parent BU — export this BU alone, or with its whole subtree."
+     ],
+     "fr": [
+      "Ouvrir une business unit",
+      "Membres directs, total sous-BU comprises et BU parente — exportez cette BU seule, ou avec toute sa sous-arborescence."
+     ],
+     "img": "m/bu/01.webp"
+    },
+    {
+     "key": "org-chart",
+     "shot": "03",
+     "en": [
+      "Org chart",
+      "The hierarchy as a real organigram: unfold branches with the +N chips, zoom, export it as PNG — click a box to open that BU."
+     ],
+     "fr": [
+      "Organigramme",
+      "La hiérarchie en vrai organigramme : dépliez les branches avec les pastilles +N, zoomez, exportez en PNG — cliquez une case pour ouvrir la BU."
+     ],
+     "img": "m/bu/03.webp"
+    },
+    {
+     "key": "members-filter",
+     "shot": "04",
+     "en": [
+      "Filter the members",
+      "Each user's access mode and license (CAL) type. Filter by status — disabled accounts stand out — or by name, email or title."
+     ],
+     "fr": [
+      "Filtrer les membres",
+      "Mode d'accès et type de licence (CAL) de chaque utilisateur. Filtrez par statut — les comptes désactivés ressortent — ou par nom, e-mail ou fonction."
+     ],
+     "img": "m/bu/04.webp"
+    },
+    {
+     "key": "paste-emails",
+     "shot": "05",
+     "en": [
+      "Select by pasting a list",
+      "Paste emails or UPNs in any format, Outlook's included: every match gets ticked, and anyone not in this BU is listed."
+     ],
+     "fr": [
+      "Sélectionner en collant une liste",
+      "Collez des e-mails ou UPN dans n'importe quel format, Outlook compris : chaque correspondance est cochée, les absents de cette BU sont listés."
+     ],
+     "img": "m/bu/05.webp"
+    },
+    {
+     "key": "move",
+     "shot": "06",
+     "en": [
+      "Move users to another BU",
+      "Pick the target BU: Colvio warns about the impact on security roles before anything is written, then reports the result."
+     ],
+     "fr": [
+      "Déplacer vers une autre BU",
+      "Choisissez la BU cible : Colvio signale l'impact sur les rôles de sécurité avant toute écriture, puis affiche le résultat."
+     ],
+     "img": "m/bu/06.webp"
+    }
+   ]
+  }
+ ],
+ "security": [
+  {
+   "scene": "security",
+   "label": "Security Audit",
+   "tagline": {
+    "en": "Every security role, privilege by privilege — and who really holds it, across the whole org",
+    "fr": "Chaque rôle de sécurité, privilège par privilège — et qui le détient vraiment, dans toute l'org"
+   },
+   "chapters": [
+    {
+     "key": "read-role",
+     "shot": "01",
+     "en": [
+      "Read a role",
+      "Every security role, custom or managed. Open one: its Org-level grants and sensitive privileges are counted and flagged."
+     ],
+     "fr": [
+      "Lire un rôle",
+      "Tous les rôles de sécurité, personnalisés ou managés. Ouvrez-en un : ses privilèges niveau Organisation et sensibles sont comptés et signalés."
+     ],
+     "img": "m/security/01.webp"
+    },
+    {
+     "key": "priv-filters",
+     "shot": "02",
+     "en": [
+      "Org-level and sensitive privileges",
+      "One click narrows the list to Organization-depth grants, or to sensitive privileges: deletes, exports, user and role admin, customization."
+     ],
+     "fr": [
+      "Privilèges Organisation et sensibles",
+      "Un clic ne garde que les privilèges niveau Organisation, ou les sensibles : suppressions, exports, gestion des utilisateurs et rôles, personnalisation."
+     ],
+     "img": "m/security/02.webp"
+    },
+    {
+     "key": "matrix",
+     "shot": "03",
+     "en": [
+      "Matrix view, by table",
+      "The role editor's grid: each table × the 8 access rights, depth drawn as a filling circle — plus the miscellaneous privileges."
+     ],
+     "fr": [
+      "Vue matrice, par table",
+      "La grille de l'éditeur de rôles : chaque table × les 8 droits d'accès, la profondeur dessinée en cercle qui se remplit — plus les privilèges divers."
+     ],
+     "img": "m/security/03.webp"
+    },
+    {
+     "key": "users",
+     "shot": "04",
+     "en": [
+      "Who holds the role",
+      "Members across every business-unit copy of the role, with their BU. Filter by status, tick users to remove the role in bulk."
+     ],
+     "fr": [
+      "Qui détient le rôle",
+      "Les membres de toutes les copies du rôle par business unit, avec leur BU. Filtrez par statut, cochez des utilisateurs pour retirer le rôle en masse."
+     ],
+     "img": "m/security/04.webp"
+    },
+    {
+     "key": "assign",
+     "shot": "05",
+     "en": [
+      "Assign by pasting emails",
+      "Paste emails or domain logins: Colvio matches each user and assigns the role copy from their own business unit."
+     ],
+     "fr": [
+      "Attribuer en collant des e-mails",
+      "Collez des e-mails ou des logins de domaine : Colvio retrouve chaque utilisateur et attribue la copie du rôle de sa propre business unit."
+     ],
+     "img": "m/security/05.webp"
+    },
+    {
+     "key": "teams",
+     "shot": "06",
+     "en": [
+      "Teams carrying the role",
+      "Teams that hold the role: their members inherit it, yet it never shows on the user. With type, BU, administrator, member count."
+     ],
+     "fr": [
+      "Les équipes qui portent le rôle",
+      "Les équipes qui détiennent le rôle : leurs membres en héritent sans qu'il apparaisse sur l'utilisateur. Type, BU, administrateur, membres."
+     ],
+     "img": "m/security/06.webp"
+    },
+    {
+     "key": "org-wide",
+     "shot": "07",
+     "en": [
+      "Org-wide: who can do what",
+      "Every role at once: who can Delete at Organization depth? Change the right or the minimum depth — one scan, instant filters."
+     ],
+     "fr": [
+      "Vue org : qui peut faire quoi",
+      "Tous les rôles d'un coup : qui peut supprimer au niveau Organisation ? Changez le droit ou la profondeur minimale — un seul scan, filtres instantanés."
+     ],
+     "img": "m/security/07.webp"
+    },
+    {
+     "key": "by-entity",
+     "shot": "08",
+     "en": [
+      "Flip it by table",
+      "Group by entity: for each table, the roles holding that right and at which depth — filter by role or table, export to CSV or Excel."
+     ],
+     "fr": [
+      "Inverser par table",
+      "Groupez par entité : pour chaque table, les rôles qui détiennent ce droit et à quelle profondeur — filtrez par rôle ou table, export CSV ou Excel."
+     ],
+     "img": "m/security/08.webp"
+    }
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "scene": "teams",
+   "label": "Teams",
+   "tagline": {
+    "en": "Owner, Entra group and access teams — their members and the security roles they pass on",
+    "fr": "Équipes propriétaires, de groupe Entra et d'accès — leurs membres et les rôles de sécurité qu'elles transmettent"
+   },
+   "chapters": [
+    {
+     "key": "types",
+     "shot": "01",
+     "en": [
+      "Every team, by type",
+      "Owner and Entra group teams, each badged with its type and filtered in one click — BU default teams are sorted to the end."
+     ],
+     "fr": [
+      "Toutes les équipes, par type",
+      "Équipes propriétaires et de groupe Entra, chacune badgée selon son type et filtrable en un clic — les équipes par défaut des BU en fin de liste."
+     ],
+     "img": "m/teams/01.webp"
+    },
+    {
+     "key": "search",
+     "shot": "02",
+     "en": [
+      "Search name, BU or administrator",
+      "One search box across team name, description, business unit and administrator."
+     ],
+     "fr": [
+      "Rechercher par nom, BU ou administrateur",
+      "Une seule recherche sur le nom de l'équipe, sa description, sa business unit et son administrateur."
+     ],
+     "img": "m/teams/02.webp"
+    },
+    {
+     "key": "owner-team",
+     "shot": "03",
+     "en": [
+      "Owner team: the roles its members inherit",
+      "BU, administrator, creation date — and the security roles every member inherits, which never show in the user's own role list."
+     ],
+     "fr": [
+      "Équipe propriétaire : les rôles hérités",
+      "BU, administrateur, date de création — et les rôles de sécurité dont hérite chaque membre, absents de la liste de rôles propre à l'utilisateur."
+     ],
+     "img": "m/teams/03.webp"
+    },
+    {
+     "key": "entra-team",
+     "shot": "04",
+     "en": [
+      "Entra group team",
+      "Membership lives in Entra ID: a new group member shows up after their next access. Copy the group's Object ID for the Entra admin center."
+     ],
+     "fr": [
+      "Équipe de groupe Entra",
+      "Les membres sont gérés dans Entra ID : un nouveau membre apparaît après son prochain accès. Copiez l'Object ID du groupe pour le centre d'admin Entra."
+     ],
+     "img": "m/teams/04.webp"
+    },
+    {
+     "key": "members",
+     "shot": "05",
+     "en": [
+      "Filter and export members",
+      "Each member's access mode, license (CAL) type and status — filter the list, export it to CSV or Excel."
+     ],
+     "fr": [
+      "Filtrer et exporter les membres",
+      "Mode d'accès, type de licence (CAL) et statut de chaque membre — filtrez la liste, exportez-la en CSV ou Excel."
+     ],
+     "img": "m/teams/05.webp"
+    },
+    {
+     "key": "default-team",
+     "shot": "06",
+     "en": [
+      "BU default teams",
+      "Every business unit has a default team named after it, badged BU DEFAULT — Dataverse keeps the BU's users in it."
+     ],
+     "fr": [
+      "Équipes par défaut des BU",
+      "Chaque business unit a une équipe par défaut à son nom, badgée BU DEFAULT — Dataverse y maintient les utilisateurs de la BU."
+     ],
+     "img": "m/teams/06.webp"
+    },
+    {
+     "key": "access-teams",
+     "shot": "07",
+     "en": [
+      "Access teams, on demand",
+      "Access teams are created per record for sharing and can number thousands — they load only when asked, capped at 500."
+     ],
+     "fr": [
+      "Équipes d'accès, à la demande",
+      "Les équipes d'accès sont créées par enregistrement pour le partage et se comptent par milliers — chargées seulement à la demande, 500 max."
+     ],
+     "img": "m/teams/07.webp"
+    }
+   ]
+  }
+ ],
+ "adoption": [
+  {
+   "scene": "adoption",
+   "label": "Adoption",
+   "tagline": {
+    "en": "Who really uses Dynamics 365 — trends, inactivity, never-signed-in, by role and business unit",
+    "fr": "Qui utilise vraiment Dynamics 365 — tendances, inactivité, jamais connectés, par rôle et business unit"
+   },
+   "chapters": [
+    {
+     "key": "kpis",
+     "shot": "01",
+     "en": [
+      "Access events, honestly counted",
+      "Read from the user-access audit (“Audit user access” on). Dataverse logs ≤ 1 event per user per 4 h: access events, not clicks."
+     ],
+     "fr": [
+      "Des accès, comptés honnêtement",
+      "Lu dans l'audit des accès (« Audit user access » activé). Dataverse note au plus 1 accès par utilisateur toutes les 4 h : des accès, pas des clics."
+     ],
+     "img": "m/adoption/01.webp"
+    },
+    {
+     "key": "trend",
+     "shot": "02",
+     "en": [
+      "Read the trend",
+      "Access events per day as bars, distinct users as a line — or one series at a time, scaled to fill the chart."
+     ],
+     "fr": [
+      "Lire la tendance",
+      "Les accès par jour en barres, les utilisateurs distincts en courbe — ou une seule série, à sa propre échelle."
+     ],
+     "img": "m/adoption/02.webp"
+    },
+    {
+     "key": "users",
+     "shot": "03",
+     "en": [
+      "Who uses it most",
+      "Each active user with events, active days and last access. Sort by any of them, filter by name or business unit."
+     ],
+     "fr": [
+      "Qui l'utilise le plus",
+      "Chaque utilisateur actif avec ses accès, jours actifs et dernier accès. Triez, filtrez par nom ou business unit."
+     ],
+     "img": "m/adoption/03.webp"
+    },
+    {
+     "key": "never",
+     "shot": "04",
+     "en": [
+      "Never signed in",
+      "Enabled users with no access in the window. Service accounts are excluded by default — include them and the silent integration shows up."
+     ],
+     "fr": [
+      "Jamais connectés",
+      "Les utilisateurs activés sans aucun accès sur la période. Comptes de service exclus par défaut — incluez-les : l'intégration silencieuse apparaît."
+     ],
+     "img": "m/adoption/04.webp"
+    },
+    {
+     "key": "inactivity",
+     "shot": "05",
+     "en": [
+      "License & inactivity",
+      "“All in scope” adds each user's license and days since last access — then keep only those inactive for 30 days or more."
+     ],
+     "fr": [
+      "Licence et inactivité",
+      "« All in scope » ajoute la licence de chaque utilisateur et ses jours sans accès — puis ne gardez que les inactifs depuis 30 jours ou plus."
+     ],
+     "img": "m/adoption/05.webp"
+    },
+    {
+     "key": "filters",
+     "shot": "06",
+     "en": [
+      "By security role or business unit",
+      "KPIs, chart and lists recompute for a role's members or a business unit — “+ child BUs” takes in its whole subtree."
+     ],
+     "fr": [
+      "Par rôle de sécurité ou business unit",
+      "Indicateurs, graphique et listes se recalculent pour les membres d'un rôle ou une business unit — « + child BUs » inclut toute sa sous-arborescence."
+     ],
+     "img": "m/adoption/06.webp"
+    },
+    {
+     "key": "period",
+     "shot": "07",
+     "en": [
+      "Pick a period",
+      "7, 30 or 90 days, or any custom range — the chart and every KPI follow the window."
+     ],
+     "fr": [
+      "Choisir la période",
+      "7, 30 ou 90 jours, ou n'importe quelle plage personnalisée — le graphique et tous les indicateurs suivent."
+     ],
+     "img": "m/adoption/07.webp"
+    },
+    {
+     "key": "compare-report",
+     "shot": "08",
+     "en": [
+      "Compare, then share",
+      "⇄ compares with the period just before (▲▼). Export to CSV / Excel, or a 5-slide PowerPoint report with editable charts."
+     ],
+     "fr": [
+      "Comparer, puis partager",
+      "⇄ compare à la période précédente (▲▼). Export CSV / Excel, ou un rapport PowerPoint de 5 diapos aux graphiques modifiables."
+     ],
+     "img": "m/adoption/08.webp"
+    }
+   ]
+  }
+ ],
+ "logins": [
+  {
+   "scene": "logins",
+   "label": "Login History",
+   "tagline": {
+    "en": "Any user's access trail, read from the Dataverse audit — day by day",
+    "fr": "La trace d'accès de n'importe quel utilisateur, lue dans l'audit Dataverse — jour par jour"
+   },
+   "chapters": [
+    {
+     "key": "search",
+     "shot": "01",
+     "en": [
+      "Find a user",
+      "Type part of a name or an email — matching Dataverse users show up as you type, with their title."
+     ],
+     "fr": [
+      "Trouver un utilisateur",
+      "Tapez une partie d'un nom ou d'un e-mail — les utilisateurs Dataverse correspondants s'affichent au fil de la frappe, avec leur fonction."
+     ],
+     "img": "m/logins/01.webp"
+    },
+    {
+     "key": "pick",
+     "shot": "02",
+     "en": [
+      "Their access audit at a glance",
+      "Pick a user: access events, active days, the latest and the oldest loaded — split between the app and web services (API)."
+     ],
+     "fr": [
+      "Son audit d'accès en un coup d'œil",
+      "Choisissez un utilisateur : événements d'accès, jours actifs, le plus récent et le plus ancien chargé — répartis entre l'application et les services web (API)."
+     ],
+     "img": "m/logins/02.webp"
+    },
+    {
+     "key": "timeline",
+     "shot": "03",
+     "en": [
+      "Day by day",
+      "Every access event on a timeline grouped by day: its exact time and its channel — app or web services."
+     ],
+     "fr": [
+      "Jour par jour",
+      "Chaque événement d'accès sur une frise groupée par jour : son heure exacte et son canal, application ou services web."
+     ],
+     "img": "m/logins/03.webp"
+    },
+    {
+     "key": "limit-refresh",
+     "shot": "04",
+     "en": [
+      "Load more history",
+      "Choose how many access events to load, from the last 50 up to 500 — the history reloads right away."
+     ],
+     "fr": [
+      "Charger plus d'historique",
+      "Choisissez combien d'événements charger, des 50 derniers jusqu'à 500 — l'historique se recharge aussitôt."
+     ],
+     "img": "m/logins/04.webp"
+    },
+    {
+     "key": "switch",
+     "shot": "05",
+     "en": [
+      "Switch user in one search",
+      "Search again at any time: picking another user replaces the timeline — nothing to reset first."
+     ],
+     "fr": [
+      "Changer d'utilisateur",
+      "Relancez une recherche à tout moment : choisir un autre utilisateur remplace la frise, sans rien réinitialiser."
+     ],
+     "img": "m/logins/05.webp"
+    },
+    {
+     "key": "export",
+     "shot": "06",
+     "en": [
+      "Export it",
+      "Send the loaded history to CSV or Excel — date, time, channel and audit details for every event."
+     ],
+     "fr": [
+      "L'exporter",
+      "Exportez l'historique chargé en CSV ou Excel — date, heure, canal et détails d'audit de chaque événement."
+     ],
+     "img": "m/logins/05.webp"
+    }
+   ]
+  }
+ ],
+ "storage": [
+  {
+   "scene": "storage",
+   "label": "Storage",
+   "tagline": {
+    "en": "Find which tables fill your Dataverse capacity — rows, file bytes, silent growers",
+    "fr": "Trouvez les tables qui remplissent votre capacité Dataverse — lignes, octets de fichiers, croissance silencieuse"
+   },
+   "chapters": [
+    {
+     "key": "overview",
+     "shot": "01",
+     "en": [
+      "Where your capacity goes",
+      "Rows per table from Dataverse's own snapshot (≤ 24 h old). The billed GB live only in the Power Platform admin center — linked here."
+     ],
+     "fr": [
+      "Où part votre capacité",
+      "Les lignes par table, issues du snapshot de Dataverse (≤ 24 h). Les Go facturés ne sont visibles que dans le Power Platform admin center — lien ici."
+     ],
+     "img": "m/storage/01.webp"
+    },
+    {
+     "key": "silent-growth",
+     "shot": "02",
+     "en": [
+      "Tables that grow silently",
+      "System tables that fill up unnoticed — audit, system jobs, workflow logs, traces — each with how to clean it up."
+     ],
+     "fr": [
+      "Les tables qui grossissent en silence",
+      "Les tables système qui se remplissent sans bruit — audit, travaux système, journaux de workflow, traces — chacune avec sa méthode de nettoyage."
+     ],
+     "img": "m/storage/01.webp"
+    },
+    {
+     "key": "file-storage",
+     "shot": "03",
+     "en": [
+      "Real file bytes per table",
+      "Summed in the background from notes, file & image columns and email attachments — split by the table they belong to."
+     ],
+     "fr": [
+      "Les vrais octets de fichiers par table",
+      "Additionnés en arrière-plan à partir des notes, colonnes fichier & image et pièces jointes d'e-mails — ventilés par table d'origine."
+     ],
+     "img": "m/storage/03.webp"
+    },
+    {
+     "key": "classes",
+     "shot": "04",
+     "en": [
+      "Filter by storage class",
+      "Each table is tagged Database, File or Log, following Microsoft's split. Filter on one class, or on the system tables that grow."
+     ],
+     "fr": [
+      "Filtrer par type de stockage",
+      "Chaque table est classée Database, File ou Log, selon la répartition de Microsoft. Filtrez une classe, ou les tables système qui grossissent."
+     ],
+     "img": "m/storage/04.webp"
+    },
+    {
+     "key": "search",
+     "shot": "05",
+     "en": [
+      "Find any table",
+      "Search by display or logical name — each table shows its storage class, row count and share of all rows."
+     ],
+     "fr": [
+      "Retrouver n'importe quelle table",
+      "Recherchez par nom d'affichage ou logique — chaque table affiche son type de stockage, son nombre de lignes et sa part du total."
+     ],
+     "img": "m/storage/05.webp"
+    },
+    {
+     "key": "refresh",
+     "shot": "06",
+     "en": [
+      "Refresh on demand",
+      "Refresh re-reads the row counts and re-runs the file analysis — the “Loaded” time tells you how fresh the view is."
+     ],
+     "fr": [
+      "Actualiser à la demande",
+      "Refresh relit les volumes et relance l'analyse des fichiers — l'heure « Loaded » indique la fraîcheur de la vue."
+     ],
+     "img": "m/storage/06.webp"
+    }
+   ]
+  }
+ ],
+ "health": [
+  {
+   "scene": "health",
+   "label": "Health check",
+   "tagline": {
+    "en": "One report on what silently hurts your Dataverse environment — and what to do about each finding",
+    "fr": "Un seul rapport sur ce qui abîme votre environnement Dataverse en silence — et quoi faire pour chaque point"
+   },
+   "chapters": [
+    {
+     "key": "run",
+     "shot": "01",
+     "en": [
+      "One click, 12 checks",
+      "Jobs, flows, plug-ins, connections, variables, users, solutions, log tables — each check a few reads, one after the other. Read-only."
+     ],
+     "fr": [
+      "Un clic, 12 contrôles",
+      "Jobs, flows, plug-ins, connexions, variables, utilisateurs, solutions, tables de logs — quelques lectures par contrôle, l'un après l'autre. En lecture seule."
+     ],
+     "img": "m/health/01.webp"
+    },
+    {
+     "key": "severity",
+     "shot": "02",
+     "en": [
+      "Worst first",
+      "Every check is rated — warning, note, OK — and sorted worst first. Each finding says what to do (→)."
+     ],
+     "fr": [
+      "Le plus grave d'abord",
+      "Chaque contrôle est noté — avertissement, note, OK — et trié du plus grave au moins grave. Chaque constat dit quoi faire (→)."
+     ],
+     "img": "m/health/01.webp"
+    },
+    {
+     "key": "jobs",
+     "shot": "03",
+     "en": [
+      "Failing and suspended jobs",
+      "135 system jobs failed in 7 days, grouped by job name; 42 suspended jobs waiting for a retry that may never succeed."
+     ],
+     "fr": [
+      "Jobs en échec et suspendus",
+      "135 travaux système en échec sur 7 jours, regroupés par nom ; 42 travaux suspendus qui attendent une reprise qui n'aboutira peut-être jamais."
+     ],
+     "img": "m/health/03.webp"
+    },
+    {
+     "key": "flows-plugins",
+     "shot": "04",
+     "en": [
+      "Orphan flows, noisy plug-ins",
+      "Active cloud flows owned by a disabled user stop when their connections expire. A synchronous Update step with no filtering attributes fires on every save."
+     ],
+     "fr": [
+      "Flows orphelins, plug-ins bavards",
+      "Les cloud flows actifs d'un utilisateur désactivé s'arrêtent quand ses connexions expirent. Une étape Update synchrone sans attributs filtrés se déclenche à chaque enregistrement."
+     ],
+     "img": "m/health/04.webp"
+    },
+    {
+     "key": "connections",
+     "shot": "05",
+     "en": [
+      "Empty connections and variables",
+      "A connection reference with no connection: the flows using it can't run. An environment variable with neither value nor default: whatever reads it gets nothing."
+     ],
+     "fr": [
+      "Connexions et variables vides",
+      "Une référence de connexion sans connexion : les flows qui l'utilisent ne tournent pas. Une variable d'environnement sans valeur ni défaut : ce qui la lit reçoit du vide."
+     ],
+     "img": "m/health/05.webp"
+    },
+    {
+     "key": "log-tables",
+     "shot": "06",
+     "en": [
+      "Log tables eating storage",
+      "asyncoperation (system jobs): 1,240,300 rows, past the 1,000,000 flag. Rows per log table from Dataverse's snapshot (≤ 24 h), and the bulk-delete fix."
+     ],
+     "fr": [
+      "Les tables de logs qui mangent le stockage",
+      "asyncoperation (travaux système) : 1 240 300 lignes, au-delà du seuil de 1 000 000. Les lignes par table de logs, issues du snapshot de Dataverse (≤ 24 h), et le nettoyage par suppression en bloc."
+     ],
+     "img": "m/health/06.webp"
+    },
+    {
+     "key": "production",
+     "shot": "07",
+     "en": [
+      "Production: unmanaged solutions",
+      "On a production org — the PROD badge — unmanaged solutions are flagged: 2 here. Changes made in them drift from your source, and no upgrade removes them."
+     ],
+     "fr": [
+      "Production : solutions unmanaged",
+      "Sur une org de production — le badge PROD — les solutions unmanaged sont signalées : 2 ici. Les modifications qu'elles portent s'écartent de vos sources, et aucune mise à jour ne les retire."
+     ],
+     "img": "m/health/07.webp"
+    },
+    {
+     "key": "notes",
+     "shot": "08",
+     "en": [
+      "Stricter on production, and the notes",
+      "The trace log on “All” is a warning here — on production it slows every save. Audit kept forever and enabled users without a role stay notes."
+     ],
+     "fr": [
+      "Plus strict en production, et les notes",
+      "Le trace log sur « All » est ici un avertissement — en production il ralentit chaque enregistrement. Audit conservé indéfiniment et utilisateurs actifs sans rôle restent des notes."
+     ],
+     "img": "m/health/08.webp"
+    },
+    {
+     "key": "share",
+     "shot": "09",
+     "en": [
+      "Copy, paste, export",
+      "📋 Copy report: the whole report as plain text, ready to paste in a ticket or a chat. Or take it to CSV / Excel."
+     ],
+     "fr": [
+      "Copier, coller, exporter",
+      "📋 Copy report : tout le rapport en texte brut, prêt à coller dans un ticket ou un chat. Ou exportez-le en CSV / Excel."
+     ],
+     "img": "m/health/09.webp"
+    }
+   ]
+  }
+ ],
+ "ops": []
+}
