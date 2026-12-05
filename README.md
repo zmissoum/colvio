@@ -6,6 +6,8 @@
   <img src="icons/icon128.png" alt="Colvio" width="80"/>
 </div>
 
+<p align="center"><a href="https://colvio.dev"><b>colvio.dev</b></a> · <a href="https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl">Chrome Web Store</a></p>
+
 Colvio is a **free and open-source** Chrome extension that lets consultants, admins, and developers explore, query, and manage data from any Dynamics 365 / Dataverse environment — directly from the browser, with zero configuration.
 
 **No API keys. No app registration. No subscription.** Just click the icon on any D365 page and start working.

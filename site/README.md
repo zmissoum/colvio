@@ -32,19 +32,19 @@ cd site && python3 -m http.server 8080   # then open http://localhost:8080
    - Framework preset: **None**
    - Build command: *(empty)*
    - Build output directory: `site`
-4. **Save and Deploy**. The site is live at `https://<project-name>.pages.dev` (name the project `colvio` to get `colvio.pages.dev`).
-5. Optional custom domain: project → **Custom domains** → **Set up a custom domain**.
+4. **Save and Deploy**. The site is live at `https://<project-name>.pages.dev`.
+5. Custom domain `colvio.dev`: project → **Custom domains** → **Set up a custom domain** → `colvio.dev` → **Activate domain**. With the domain bought on Cloudflare (Registrar), the DNS record is created by itself and HTTPS follows within minutes. Add `www.colvio.dev` the same way, then a redirect rule `www.colvio.dev/*` → `https://colvio.dev/${1}` (Rules → Redirect Rules) so there is only one address.
 
 Every push to `main` then redeploys by itself, and every pull request gets a preview URL.
 
 To keep extension-only commits from triggering a site build: project → **Settings** → **Builds** → **Build watch paths** → include `site/*`.
 
-## If the address is not `colvio.pages.dev`
+## Address
 
-The canonical / hreflang / Open Graph URLs, `robots.txt` and `sitemap.xml` use `https://colvio.pages.dev`. With another address, replace it everywhere:
+The canonical / hreflang / Open Graph URLs, `robots.txt` and `sitemap.xml` use `https://colvio.dev`. To move to another address, replace it everywhere:
 
 ```bash
-grep -rl "colvio.pages.dev" site scripts/site-privacy.mjs | xargs sed -i "s#https://colvio.pages.dev#https://your-domain#g"
+grep -rl "colvio.dev" site scripts/site-privacy.mjs | xargs sed -i "s#https://colvio.dev#https://your-domain#g"
 ```
 
 ## Updating the content

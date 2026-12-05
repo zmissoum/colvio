@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://colvio.pages.dev/sitemap.xml
+Sitemap: https://colvio.dev/sitemap.xml

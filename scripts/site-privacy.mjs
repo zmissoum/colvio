@@ -54,7 +54,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="How Colvio handles your data: nothing is collected, nothing leaves your browser, and every permission explained.">
-<link rel="canonical" href="https://colvio.pages.dev/privacy">
+<link rel="canonical" href="https://colvio.dev/privacy">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
