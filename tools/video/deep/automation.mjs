@@ -67,9 +67,19 @@ export default {
         await h.click(btn(h, /^BPFs/)); await h.wait(1500);
         await h.hover(btn(h, /^Desktop flows/)); await h.wait(1200);
       } },
+    { key: "business-rules",
+      en: ["7 · Business rules, read in plain words", "Scope, columns read and acted on, and the IF / ELSE logic in plain words — with a warning when a form-only rule lets imports and flows through."],
+      fr: ["7 · Les règles métier, lues en clair", "Portée, colonnes lues et modifiées, et la logique SI / SINON en clair — avec une alerte quand une règle limitée aux formulaires laisse passer imports et flows."],
+      run: async (h) => {
+        await h.click(btn(h, /^Business rules/)); await h.wait(1600);
+        await h.hover(h.vis("Form: Account")); await h.wait(1000);
+        await h.click(row(h, /Revenue can't be negative/)); await h.wait(2600);
+        await h.click(row(h, /Revenue can't be negative/)); await h.wait(500);
+        await h.click(row(h, /Copy main phone to other phone/)); await h.wait(2400);
+      } },
     { key: "export",
-      en: ["7 · Export for the audit", "Filter, then export what's shown to CSV or Excel — for plug-in steps with stage, mode, rank, filtering attributes, source and last change."],
-      fr: ["7 · Exporter pour l'audit", "Filtrez, puis exportez l'affichage en CSV ou Excel — pour les steps : stage, mode, rang, attributs de filtrage, source et dernière modification."],
+      en: ["8 · Export for the audit", "Filter, then export what's shown to CSV or Excel — for plug-in steps with stage, mode, rank, filtering attributes, source and last change."],
+      fr: ["8 · Exporter pour l'audit", "Filtrez, puis exportez l'affichage en CSV ou Excel — pour les steps : stage, mode, rang, attributs de filtrage, source et dernière modification."],
       run: async (h) => {
         await h.click(btn(h, /^Plug-in steps/)); await h.wait(1000);
         await h.select(stateSel(h), "active"); await h.wait(1500);

@@ -52,14 +52,14 @@ export default {
         await h.click(h.page.getByRole("button", { name: "Load data", exact: true })); await h.wait(1600);
       } },
     { key: "mapping",
-      en: ["2 · Target table and mapping", "Search the target table. Columns named after a field — or Phone, Email — map themselves; type the field name for the rest."],
-      fr: ["2 · Table cible et mapping", "Cherchez la table cible. Les colonnes qui portent le nom d'un champ — ou Phone, Email — se mappent seules ; tapez le champ pour les autres."],
+      en: ["2 · Target table and mapping", "Search the target table. Columns named after a field — or Phone, Email, Industry — map themselves, option sets with their label → value transform."],
+      fr: ["2 · Table cible et mapping", "Cherchez la table cible. Les colonnes qui portent le nom d'un champ — ou Phone, Email, Industry — se mappent seules, les groupes d'options avec leur transformation libellé → valeur."],
       run: async (h) => {
         const picker = h.page.getByPlaceholder("Type to search entities…");
         await h.type(picker, "acc"); await h.wait(900);
         await h.click(h.page.locator('button:has(span:text-is("account")) >> visible=true').first()); await h.wait(900);
         await h.hover(mapRow(h, "Phone")); await h.wait(900);
-        await h.type(mapRow(h, "Industry").locator("input"), "industrycode"); await h.wait(1200);
+        await h.hover(mapRow(h, "Industry").locator("select")); await h.wait(1300);
       } },
     { key: "modes",
       en: ["3 · Four import modes", "UPDATE never creates, DELETE asks for a typed confirmation, UPSERT matches on the alternate key — and Delta skips rows that wouldn't change."],
@@ -71,22 +71,24 @@ export default {
         await h.click(h.page.locator("label >> visible=true").filter({ hasText: "Delta mode" }).locator("input").first()); await h.wait(1300);
       } },
     { key: "preflight",
-      en: ["4 · Checked before anything is sent", "A plain-language summary, the exact record that will be written, and pre-flight checks — here, an option set with no transform."],
-      fr: ["4 · Vérifié avant tout envoi", "Un résumé en clair, l'enregistrement exact qui sera écrit, et les contrôles préalables — ici, un groupe d'options sans transformation."],
+      en: ["4 · Checked before anything is sent", "A plain-language summary and the exact record that will be written — option-set labels resolved at run time. Problems show up here as pre-flight checks."],
+      fr: ["4 · Vérifié avant tout envoi", "Un résumé en clair et l'enregistrement exact qui sera écrit — libellés d'options résolus à l'exécution. Les problèmes s'affichent ici en contrôles préalables."],
       run: async (h) => {
         await bottomClick(h, btn(h, /^Preview →$/)); await h.wait(1300);
-        await h.hover(h.page.getByText("Pre-flight checks", { exact: false }).first()); await h.wait(1600);
-        await h.hover(h.page.getByText("D365 record example").first()); await h.wait(1200);
+        await h.hover(h.page.getByText(/^Will UPSERT/).first()); await h.wait(1400);
+        await h.hover(h.page.getByText("D365 record example").first()); await h.wait(1000);
+        await h.hover(h.page.getByText(/option value resolved at run time/).first()); await h.wait(1600);
       } },
     { key: "transforms",
-      en: ["5 · Transforms", "One transform per column: option-set labels to values, HTML to plain text. Back on the preview, the warning is gone."],
-      fr: ["5 · Transformations", "Une transformation par colonne : libellés d'options en valeurs, HTML en texte brut. De retour sur l'aperçu, l'alerte a disparu."],
+      en: ["5 · Transforms", "One transform per column — here the description, mapped by hand, goes from HTML to plain text. The record example shows the cleaned value."],
+      fr: ["5 · Transformations", "Une transformation par colonne — ici la description, mappée à la main, passe de HTML à texte brut. L'exemple d'enregistrement montre la valeur nettoyée."],
       run: async (h) => {
         await h.click(btn(h, /Mapping$/)); await h.wait(900);
-        await h.select(mapRow(h, "Industry").locator("select"), "picklist"); await h.wait(500);
-        await h.select(mapRow(h, "description").locator("select"), "strip_html"); await h.wait(700);
+        const desc = mapRow(h, "description");
+        await h.type(desc.locator("input"), "description"); await h.wait(700);
+        await h.select(desc.locator("select"), "strip_html"); await h.wait(900);
         await bottomClick(h, btn(h, /^Preview →$/)); await h.wait(1000);
-        await h.hover(h.page.getByText("D365 record example").first()); await h.wait(1600);
+        await h.hover(h.page.getByText(/"Renewal due in Q3"/).first()); await h.wait(1800);
       } },
     { key: "dry-run", pos: "top",
       en: ["6 · Dry run", "The whole import simulated, nothing written: 8 would be created, 4 updated — and one industry label matches no option."],

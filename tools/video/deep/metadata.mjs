@@ -43,16 +43,25 @@ export default {
         await h.hover(h.vis("new_sapid")); await h.wait(1200);
         await h.hover(h.vis("Required")); await h.wait(1300);
       } },
+    { key: "size-format",
+      en: ["3 · Size and format of each column", "Max length of a text, decimals and range of a number, behavior of a date, max size of a file — read from each column's typed metadata."],
+      fr: ["3 · Taille et format de chaque colonne", "Longueur max d'un texte, décimales et plage d'un nombre, comportement d'une date, taille max d'un fichier — lus dans les métadonnées typées de chaque colonne."],
+      run: async (h) => {
+        await h.hover(h.vis("Size / format")); await h.wait(1300);
+        await h.hover(h.vis("max 160")); await h.wait(1100);
+        await h.hover(h.page.locator("td >> visible=true").filter({ hasText: /^currency precision/ }).first()); await h.wait(1300);
+        await h.hover(h.vis("max 50 · Phone")); await h.wait(1300);
+      } },
     { key: "filter-columns",
-      en: ["3 · Filter the columns", "Hundreds of columns? Type a fragment of a logical name or label and the list narrows instantly."],
-      fr: ["3 · Filtrer les colonnes", "Des centaines de colonnes ? Tapez un fragment de nom logique ou de libellé : la liste se réduit instantanément."],
+      en: ["4 · Filter the columns", "Hundreds of columns? Type a fragment of a logical name or label and the list narrows instantly."],
+      fr: ["4 · Filtrer les colonnes", "Des centaines de colonnes ? Tapez un fragment de nom logique ou de libellé : la liste se réduit instantanément."],
       run: async (h) => {
         await h.type(h.page.getByPlaceholder("Filter columns...").first(), "address"); await h.wait(2000);
         await h.hover(h.vis("address1_postalcode")); await h.wait(1500);
       } },
     { key: "option-values",
-      en: ["4 · Read option set values", "Values opens a choice column's options — each number with its label — exportable to CSV or Excel from the same window."],
-      fr: ["4 · Lire les valeurs d'un option set", "Values ouvre les options d'une colonne de choix — chaque valeur avec son libellé — exportables en CSV ou Excel depuis la même fenêtre."],
+      en: ["5 · Read option set values", "Values opens a choice column's options — each number with its label — exportable to CSV or Excel from the same window."],
+      fr: ["5 · Lire les valeurs d'un option set", "Values ouvre les options d'une colonne de choix — chaque valeur avec son libellé — exportables en CSV ou Excel depuis la même fenêtre."],
       run: async (h) => {
         const f = h.page.getByPlaceholder("Filter columns...").first();
         await h.click(f); await f.fill(""); await f.pressSequentially("industry", { delay: 90 }); await h.wait(1300);
@@ -61,8 +70,8 @@ export default {
         await h.hover(btn(h, /Export CSV$/)); await h.wait(1500);
       } },
     { key: "copy-names",
-      en: ["5 · Copy logical names", "Click any logical name to copy it — or the table's own — ready for your code, FetchXML or Power Automate."],
-      fr: ["5 · Copier les noms logiques", "Cliquez un nom logique pour le copier — ou celui de la table — prêt pour votre code, FetchXML ou Power Automate."],
+      en: ["6 · Copy logical names", "Click any logical name to copy it — or the table's own — ready for your code, FetchXML or Power Automate."],
+      fr: ["6 · Copier les noms logiques", "Cliquez un nom logique pour le copier — ou celui de la table — prêt pour votre code, FetchXML ou Power Automate."],
       run: async (h) => {
         await h.page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
         await h.press("Escape"); await h.wait(500);
@@ -74,8 +83,8 @@ export default {
         await h.click(h.vis("new_siretcode")); await h.wait(300);
       } },
     { key: "dictionary-export",
-      en: ["6 · Export the data dictionary", "One click exports every column — logical, label, OData name, type, required, custom — or all option set values, to CSV or Excel."],
-      fr: ["6 · Exporter le dictionnaire de données", "Un clic exporte toutes les colonnes — nom logique, libellé, nom OData, type, obligatoire, custom — ou toutes les valeurs d'option set, en CSV ou Excel."],
+      en: ["7 · Export the data dictionary", "One click exports every column — logical, label, OData name, type, required, custom — or all option set values, to CSV or Excel."],
+      fr: ["7 · Exporter le dictionnaire de données", "Un clic exporte toutes les colonnes — nom logique, libellé, nom OData, type, obligatoire, custom — ou toutes les valeurs d'option set, en CSV ou Excel."],
       run: async (h) => {
         await h.hover(btn(h, /Export All Fields$/)); await h.wait(900);
         const tip = btn(h, /Export All Fields$/).locator("xpath=following-sibling::span[1]//button");
@@ -83,8 +92,8 @@ export default {
         await h.hover(btn(h, /Export All OptionSets$/)); await h.wait(1500);
       } },
     { key: "schema-diff",
-      en: ["7 · Snapshot & compare schemas", "Export the schema as JSON, load a snapshot taken on another org and compare: missing tables and columns, type and requirement gaps."],
-      fr: ["7 · Capturer et comparer les schémas", "Exportez le schéma en JSON, chargez une capture prise sur une autre org et comparez : tables et colonnes manquantes, écarts de type et d'obligation."],
+      en: ["8 · Snapshot & compare schemas", "Export the schema as JSON, load a snapshot taken on another org and compare: missing tables and columns, type and requirement gaps."],
+      fr: ["8 · Capturer et comparer les schémas", "Exportez le schéma en JSON, chargez une capture prise sur une autre org et comparez : tables et colonnes manquantes, écarts de type et d'obligation."],
       run: async (h) => {
         await h.press("Escape"); await h.wait(300);
         await h.click(btn(h, /Schema snapshot & diff$/)); await h.wait(1500);

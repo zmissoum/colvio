@@ -35,5 +35,18 @@
         b.replaceWith(f);
       });
     });
+
+    // Module videos: the MP4 is fetched only when the visitor presses play.
+    document.querySelectorAll(".video button[data-video]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = document.createElement("video");
+        v.src = b.getAttribute("data-video");
+        v.poster = b.querySelector("img").getAttribute("src");
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("aria-label", b.getAttribute("aria-label") || "Colvio video");
+        b.replaceWith(v);
+        v.focus();
+      });
+    });
   });
 })();

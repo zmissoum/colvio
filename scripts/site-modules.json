@@ -295,13 +295,13 @@
      "shot": "02",
      "en": [
       "Target table and mapping",
-      "Search the target table. Columns named after a field — or Phone, Email — map themselves; type the field name for the rest."
+      "Search the target table. Columns named after a field — or Phone, Email, Industry — map themselves, option sets with their label → value transform."
      ],
      "fr": [
       "Table cible et mapping",
-      "Cherchez la table cible. Les colonnes qui portent le nom d'un champ — ou Phone, Email — se mappent seules ; tapez le champ pour les autres."
+      "Cherchez la table cible. Les colonnes qui portent le nom d'un champ — ou Phone, Email, Industry — se mappent seules, les groupes d'options avec leur transformation libellé → valeur."
      ],
-     "img": "m/loader/02.webp"
+     "img": "m/loader/01.webp"
     },
     {
      "key": "modes",
@@ -321,11 +321,11 @@
      "shot": "04",
      "en": [
       "Checked before anything is sent",
-      "A plain-language summary, the exact record that will be written, and pre-flight checks — here, an option set with no transform."
+      "A plain-language summary and the exact record that will be written — option-set labels resolved at run time. Problems show up here as pre-flight checks."
      ],
      "fr": [
       "Vérifié avant tout envoi",
-      "Un résumé en clair, l'enregistrement exact qui sera écrit, et les contrôles préalables — ici, un groupe d'options sans transformation."
+      "Un résumé en clair et l'enregistrement exact qui sera écrit — libellés d'options résolus à l'exécution. Les problèmes s'affichent ici en contrôles préalables."
      ],
      "img": "m/loader/04.webp"
     },
@@ -334,13 +334,13 @@
      "shot": "05",
      "en": [
       "Transforms",
-      "One transform per column: option-set labels to values, HTML to plain text. Back on the preview, the warning is gone."
+      "One transform per column — here the description, mapped by hand, goes from HTML to plain text. The record example shows the cleaned value."
      ],
      "fr": [
       "Transformations",
-      "Une transformation par colonne : libellés d'options en valeurs, HTML en texte brut. De retour sur l'aperçu, l'alerte a disparu."
+      "Une transformation par colonne — ici la description, mappée à la main, passe de HTML à texte brut. L'exemple d'enregistrement montre la valeur nettoyée."
      ],
-     "img": "m/loader/04.webp"
+     "img": "m/loader/05.webp"
     },
     {
      "key": "dry-run",
@@ -1164,8 +1164,21 @@
      "img": "m/metadata/02.webp"
     },
     {
-     "key": "filter-columns",
+     "key": "size-format",
      "shot": "03",
+     "en": [
+      "Size and format of each column",
+      "Max length of a text, decimals and range of a number, behavior of a date, max size of a file — read from each column's typed metadata."
+     ],
+     "fr": [
+      "Taille et format de chaque colonne",
+      "Longueur max d'un texte, décimales et plage d'un nombre, comportement d'une date, taille max d'un fichier — lus dans les métadonnées typées de chaque colonne."
+     ],
+     "img": "m/metadata/02.webp"
+    },
+    {
+     "key": "filter-columns",
+     "shot": "04",
      "en": [
       "Filter the columns",
       "Hundreds of columns? Type a fragment of a logical name or label and the list narrows instantly."
@@ -1174,11 +1187,11 @@
       "Filtrer les colonnes",
       "Des centaines de colonnes ? Tapez un fragment de nom logique ou de libellé : la liste se réduit instantanément."
      ],
-     "img": "m/metadata/03.webp"
+     "img": "m/metadata/04.webp"
     },
     {
      "key": "option-values",
-     "shot": "04",
+     "shot": "05",
      "en": [
       "Read option set values",
       "Values opens a choice column's options — each number with its label — exportable to CSV or Excel from the same window."
@@ -1187,11 +1200,11 @@
       "Lire les valeurs d'un option set",
       "Values ouvre les options d'une colonne de choix — chaque valeur avec son libellé — exportables en CSV ou Excel depuis la même fenêtre."
      ],
-     "img": "m/metadata/04.webp"
+     "img": "m/metadata/05.webp"
     },
     {
      "key": "copy-names",
-     "shot": "05",
+     "shot": "06",
      "en": [
       "Copy logical names",
       "Click any logical name to copy it — or the table's own — ready for your code, FetchXML or Power Automate."
@@ -1200,11 +1213,11 @@
       "Copier les noms logiques",
       "Cliquez un nom logique pour le copier — ou celui de la table — prêt pour votre code, FetchXML ou Power Automate."
      ],
-     "img": "m/metadata/05.webp"
+     "img": "m/metadata/06.webp"
     },
     {
      "key": "dictionary-export",
-     "shot": "06",
+     "shot": "07",
      "en": [
       "Export the data dictionary",
       "One click exports every column — logical, label, OData name, type, required, custom — or all option set values, to CSV or Excel."
@@ -1213,11 +1226,11 @@
       "Exporter le dictionnaire de données",
       "Un clic exporte toutes les colonnes — nom logique, libellé, nom OData, type, obligatoire, custom — ou toutes les valeurs d'option set, en CSV ou Excel."
      ],
-     "img": "m/metadata/06.webp"
+     "img": "m/metadata/07.webp"
     },
     {
      "key": "schema-diff",
-     "shot": "07",
+     "shot": "08",
      "en": [
       "Snapshot & compare schemas",
       "Export the schema as JSON, load a snapshot taken on another org and compare: missing tables and columns, type and requirement gaps."
@@ -1226,7 +1239,7 @@
       "Capturer et comparer les schémas",
       "Exportez le schéma en JSON, chargez une capture prise sur une autre org et comparez : tables et colonnes manquantes, écarts de type et d'obligation."
      ],
-     "img": "m/metadata/07.webp"
+     "img": "m/metadata/08.webp"
     }
    ]
   },
@@ -1240,7 +1253,7 @@
    "chapters": [
     {
      "key": "fill-rate",
-     "shot": "08",
+     "shot": "09",
      "en": [
       "Which columns are really used?",
       "📊 Fill rate counts, for every column, the rows that hold a value — the whole table in a couple of requests, never row by row. Never-filled columns show in red."
@@ -1249,11 +1262,11 @@
       "Quelles colonnes sont vraiment utilisées ?",
       "📊 Fill rate compte, pour chaque colonne, les lignes qui ont une valeur — toute la table en quelques requêtes, jamais ligne à ligne. Les colonnes jamais remplies ressortent en rouge."
      ],
-     "img": "m/metadata/08.webp"
+     "img": "m/metadata/09.webp"
     },
     {
      "key": "dictionary",
-     "shot": "09",
+     "shot": "10",
      "en": [
       "A data dictionary for many tables",
       "📚 Data dictionary writes every column of the custom tables, the tables listed or all of them — type, required, custom, descriptions — to one CSV or Excel file."
@@ -1262,11 +1275,11 @@
       "Un dictionnaire de données multi-tables",
       "📚 Data dictionary écrit chaque colonne des tables custom, des tables listées ou de toutes — type, obligatoire, custom, descriptions — dans un seul fichier CSV ou Excel."
      ],
-     "img": "m/metadata/09.webp"
+     "img": "m/metadata/10.webp"
     },
     {
      "key": "delete-column",
-     "shot": "10",
+     "shot": "11",
      "en": [
       "🧨 What blocks deleting this column?",
       "Dataverse's own dependency check, every component named and grouped — forms, views, business rules, flows, plug-in steps, keys — each with how to remove it."
@@ -1275,11 +1288,11 @@
       "🧨 Qu'est-ce qui bloque la suppression de cette colonne ?",
       "Le contrôle de dépendances de Dataverse lui-même, chaque composant nommé et groupé — formulaires, vues, règles métier, flows, steps de plug-in, clés — avec comment le retirer."
      ],
-     "img": "m/metadata/10.webp"
+     "img": "m/metadata/11.webp"
     },
     {
      "key": "used-by-table",
-     "shot": "11",
+     "shot": "12",
      "en": [
       "…and everything that uses the table",
       "On the table: lookups from other tables, their forms and views, apps, flows, charts — then its own forms, views and columns, set apart: deleted with it."
@@ -1288,11 +1301,11 @@
       "…et tout ce qui utilise la table",
       "Sur la table : lookups des autres tables, leurs formulaires et vues, apps, flows, graphiques — puis ses propres formulaires, vues et colonnes, à part : supprimés avec elle."
      ],
-     "img": "m/metadata/11.webp"
+     "img": "m/metadata/12.webp"
     },
     {
      "key": "layers",
-     "shot": "12",
+     "shot": "13",
      "en": [
       "📑 Solution layers",
       "Which solutions change this column, top layer first. Here an unmanaged \"Active\" layer hides the managed ContosoSAP: the 2 values it overrides are struck through — they don't win."
@@ -1301,11 +1314,11 @@
       "📑 Couches de solution",
       "Quelles solutions modifient cette colonne, couche du dessus d'abord. Ici une couche unmanaged « Active » masque la solution managed ContosoSAP : les 2 valeurs qu'elle écrase sont barrées — elles ne gagnent pas."
      ],
-     "img": "m/metadata/12.webp"
+     "img": "m/metadata/13.webp"
     },
     {
      "key": "search-columns",
-     "shot": "13",
+     "shot": "14",
      "en": [
       "🔎 What the global search shows and searches",
       "For every table, from its Quick Find view: the columns shown in the results, the columns the typed text is searched in — and the index: rows indexed, last sync."
@@ -1314,11 +1327,11 @@
       "🔎 Ce que la recherche globale affiche et cherche",
       "Pour chaque table, d'après sa vue Quick Find : les colonnes affichées dans les résultats, celles où le texte tapé est cherché — et l'index : lignes indexées, dernière synchro."
      ],
-     "img": "m/metadata/13.webp"
+     "img": "m/metadata/14.webp"
     },
     {
      "key": "search-gaps",
-     "shot": "14",
+     "shot": "15",
      "en": [
       "…and where search falls short",
       "Flagged: a table enabled with no Quick Find view, one with no Find column, an index sync still running — and tables switched off when you untick \"enabled only\"."
@@ -1327,11 +1340,11 @@
       "…et là où la recherche coince",
       "Signalés : une table activée sans vue Quick Find, une autre sans colonne Find, une synchro d'index en cours — et les tables désactivées en décochant « enabled only »."
      ],
-     "img": "m/metadata/14.webp"
+     "img": "m/metadata/15.webp"
     },
     {
      "key": "multiselect",
-     "shot": "15",
+     "shot": "16",
      "en": [
       "Multi-select choices too",
       "A multi-select choice column has its Values too: each value with its label, exportable to CSV or Excel — and a row can hold several of them."
@@ -1340,7 +1353,7 @@
       "Les choix multiples aussi",
       "Une colonne à choix multiples a aussi ses Values : chaque valeur avec son libellé, exportables en CSV ou Excel — et une ligne peut en porter plusieurs."
      ],
-     "img": "m/metadata/15.webp"
+     "img": "m/metadata/16.webp"
     }
    ]
   },
@@ -1354,7 +1367,7 @@
    "chapters": [
     {
      "key": "edit-values",
-     "shot": "16",
+     "shot": "17",
      "en": [
       "Edit a choice column's values",
       "Values › ✏️ Edit values. It says what you touch: here a global choice — a change applies to every column that uses it — and each change is published right away."
@@ -1363,11 +1376,11 @@
       "Modifier les valeurs d'une colonne de choix",
       "Values › ✏️ Edit values. Il dit ce que vous touchez : ici un choix global — le changement vaut pour toutes les colonnes qui l'utilisent — et chaque changement est publié aussitôt."
      ],
-     "img": "m/metadata/16.webp"
+     "img": "m/metadata/17.webp"
     },
     {
      "key": "add",
-     "shot": "17",
+     "shot": "18",
      "en": [
       "Add an option",
       "A label, the value optional — Dataverse then picks one with your publisher's prefix. Confirmed first, then published: the new value comes back."
@@ -1376,11 +1389,11 @@
       "Ajouter une option",
       "Un libellé, la valeur en option — Dataverse en choisit une avec le préfixe de votre éditeur. Confirmé d'abord, puis publié : la nouvelle valeur s'affiche."
      ],
-     "img": "m/metadata/17.webp"
+     "img": "m/metadata/18.webp"
     },
     {
      "key": "rename-reorder",
-     "shot": "18",
+     "shot": "19",
      "en": [
       "Rename one, reorder them",
       "A new label: rows keep their value, labels in other languages are kept. ↑ ↓ then Save order: how forms and filters list them — the values don't change."
@@ -1389,11 +1402,11 @@
       "En renommer une, les réordonner",
       "Un nouveau libellé : les lignes gardent leur valeur, les libellés des autres langues sont conservés. ↑ ↓ puis Save order : l'ordre des formulaires et filtres — les valeurs ne changent pas."
      ],
-     "img": "m/metadata/18.webp"
+     "img": "m/metadata/19.webp"
     },
     {
      "key": "delete",
-     "shot": "19",
+     "shot": "20",
      "en": [
       "Delete one — knowing who holds it",
       "Before a delete, one count of the rows that hold the value. The confirmation says it, says it's a global choice, and that it can't be undone."
@@ -1402,11 +1415,11 @@
       "En supprimer une — en sachant qui la porte",
       "Avant une suppression, un comptage des lignes qui portent la valeur. La confirmation le dit, rappelle que c'est un choix global, et que c'est irréversible."
      ],
-     "img": "m/metadata/19.webp"
+     "img": "m/metadata/20.webp"
     },
     {
      "key": "columns-file",
-     "shot": "20",
+     "shot": "21",
      "en": [
       "Create columns from a file",
       "➕ Columns from file: one row per column — name, type, required, options, lookup target. Every row is checked first: choice without options, unknown table, length out of bounds, duplicate."
@@ -1415,11 +1428,11 @@
       "Créer des colonnes depuis un fichier",
       "➕ Columns from file : une ligne par colonne — nom, type, obligatoire, options, table cible. Chaque ligne est vérifiée d'abord : choix sans options, table inconnue, longueur hors limites, doublon."
      ],
-     "img": "m/metadata/20.webp"
+     "img": "m/metadata/21.webp"
     },
     {
      "key": "columns-create",
-     "shot": "21",
+     "shot": "22",
      "en": [
       "…then create them in one go",
       "Confirmed with the list, in the unmanaged solution you picked (its prefix), one request per column: then the table is published once. Rows with errors are skipped."
@@ -1428,11 +1441,11 @@
       "…puis les créer d'un coup",
       "Confirmé avec la liste, dans la solution unmanaged choisie (son préfixe), une requête par colonne : puis la table est publiée une fois. Les lignes en erreur sont ignorées."
      ],
-     "img": "m/metadata/21.webp"
+     "img": "m/metadata/22.webp"
     },
     {
      "key": "step-filtering",
-     "shot": "22",
+     "shot": "23",
      "en": [
       "A plug-in step's filtering attributes",
       "Automation: an Update step's Filtering column opens its columns — tick or untick, Save confirms the diff before the step is updated."
@@ -1441,7 +1454,7 @@
       "Les attributs de filtrage d'un step",
       "Automation : la colonne Filtering d'un step Update ouvre ses colonnes — cochez, décochez, Save confirme l'écart avant de mettre le step à jour."
      ],
-     "img": "m/metadata/22.webp"
+     "img": "m/metadata/23.webp"
     }
    ]
   }
@@ -1534,8 +1547,21 @@
      "img": "m/automation/06.webp"
     },
     {
-     "key": "export",
+     "key": "business-rules",
      "shot": "07",
+     "en": [
+      "Business rules, read in plain words",
+      "Scope, columns read and acted on, and the IF / ELSE logic in plain words — with a warning when a form-only rule lets imports and flows through."
+     ],
+     "fr": [
+      "Les règles métier, lues en clair",
+      "Portée, colonnes lues et modifiées, et la logique SI / SINON en clair — avec une alerte quand une règle limitée aux formulaires laisse passer imports et flows."
+     ],
+     "img": "m/automation/07.webp"
+    },
+    {
+     "key": "export",
+     "shot": "08",
      "en": [
       "Export for the audit",
       "Filter, then export what's shown to CSV or Excel — for plug-in steps with stage, mode, rank, filtering attributes, source and last change."
@@ -1544,7 +1570,7 @@
       "Exporter pour l'audit",
       "Filtrez, puis exportez l'affichage en CSV ou Excel — pour les steps : stage, mode, rang, attributs de filtrage, source et dernière modification."
      ],
-     "img": "m/automation/07.webp"
+     "img": "m/automation/08.webp"
     }
    ]
   },
@@ -1558,7 +1584,7 @@
    "chapters": [
     {
      "key": "identities",
-     "shot": "08",
+     "shot": "09",
      "en": [
       "Who runs it",
       "Every identity behind a cloud flow, workflow or plug-in step, by kind — person, team, app registration, service account, built-in — and what it runs."
@@ -1567,11 +1593,11 @@
       "Qui l'exécute",
       "Chaque identité derrière un cloud flow, un workflow ou un step de plug-in, par type — personne, équipe, app registration, compte de service, intégré — et ce qu'elle exécute."
      ],
-     "img": "m/automation/08.webp"
+     "img": "m/automation/09.webp"
     },
     {
      "key": "flags",
-     "shot": "09",
+     "shot": "10",
      "en": [
       "What stops when someone leaves",
       "Flags first: a disabled user still behind active automation, and people — not service accounts — whose flows and workflows break when they leave."
@@ -1580,11 +1606,11 @@
       "Ce qui s'arrête quand quelqu'un part",
       "Les alertes d'abord : un utilisateur désactivé encore derrière de l'automatisation active, et des personnes — pas des comptes de service — dont les flows et workflows cassent à leur départ."
      ],
-     "img": "m/automation/09.webp"
+     "img": "m/automation/10.webp"
     },
     {
      "key": "connections",
-     "shot": "10",
+     "shot": "11",
      "en": [
       "The account behind each connection",
       "Each connection reference: its connector, the account it's signed in with — a service account, a person — or no connection at all, and the flows using it."
@@ -1593,11 +1619,11 @@
       "Le compte derrière chaque connexion",
       "Chaque référence de connexion : son connecteur, le compte avec lequel elle est connectée — compte de service, personne — ou aucune connexion, et les flows qui l'utilisent."
      ],
-     "img": "m/automation/10.webp"
+     "img": "m/automation/11.webp"
     },
     {
      "key": "flow-runs-as",
-     "shot": "11",
+     "shot": "12",
      "en": [
       "A flow doesn't run as its owner",
       "Cloud flows › Runs as: the account of each connection, or whoever runs it. Sends email as: each email action followed to its sender — a From, a shared mailbox."
@@ -1606,11 +1632,11 @@
       "Un flow ne s'exécute pas en tant que son propriétaire",
       "Cloud flows › Runs as : le compte de chaque connexion, ou celui qui le lance. Sends email as : chaque action d'e-mail suivie jusqu'à l'expéditeur — un From, une boîte partagée."
      ],
-     "img": "m/automation/11.webp"
+     "img": "m/automation/12.webp"
     },
     {
      "key": "workflow-runs-as",
-     "shot": "12",
+     "shot": "13",
      "en": [
       "Classic workflows too",
       "Runs as: the owner when real-time set to Execute as owner, or when an event starts a background one. Sends email as: each Send Email step's From — the record's owner, a fixed user (ℹ)."
@@ -1619,11 +1645,11 @@
       "Les workflows classiques aussi",
       "Runs as : le propriétaire en temps réel avec Execute as owner, ou quand un événement lance un workflow en arrière-plan. Sends email as : le From de chaque étape Send Email — le propriétaire de la ligne, un utilisateur fixe (ℹ)."
      ],
-     "img": "m/automation/12.webp"
+     "img": "m/automation/13.webp"
     },
     {
      "key": "fires-on",
-     "shot": "13",
+     "shot": "14",
      "en": [
       "🎯 What fires when a column changes",
       "Pick a table, then a column: every step, workflow and flow that runs when telephone1 of account changes — here only one flow."
@@ -1632,11 +1658,11 @@
       "🎯 Ce qui se déclenche quand une colonne change",
       "Choisissez une table, puis une colonne : chaque step, workflow et flow qui s'exécute quand telephone1 d'account change — ici un seul flow."
      ],
-     "img": "m/automation/13.webp"
+     "img": "m/automation/14.webp"
     },
     {
      "key": "disable",
-     "shot": "14",
+     "shot": "15",
      "en": [
       "Switch steps off",
       "Filter on an assembly, tick every step shown, Disable — before a data migration, say. The rows now read Disabled."
@@ -1645,11 +1671,11 @@
       "Désactiver des steps",
       "Filtrez sur une assembly, cochez tous les steps affichés, Disable — avant une migration de données, par exemple. Les lignes affichent Disabled."
      ],
-     "img": "m/automation/14.webp"
+     "img": "m/automation/15.webp"
     },
     {
      "key": "filtering",
-     "shot": "15",
+     "shot": "16",
      "en": [
       "Set a step's filtering attributes",
       "The step runs only when an update carries a ticked column. Add telephone1 to the SAP sync — +1 — and Save."
@@ -1658,11 +1684,11 @@
       "Régler les attributs de filtrage",
       "Le step ne s'exécute que si une mise à jour porte une colonne cochée. Ajoutez telephone1 au sync SAP — +1 — puis Save."
      ],
-     "img": "m/automation/15.webp"
+     "img": "m/automation/16.webp"
     },
     {
      "key": "fires-again",
-     "shot": "16",
+     "shot": "17",
      "en": [
       "Ask again",
       "telephone1 of account now fires two registrations: the flow, and the SAP sync step — async, post-operation, running as the SAP app."
@@ -1671,7 +1697,7 @@
       "Reposez la question",
       "telephone1 d'account déclenche maintenant deux enregistrements : le flow, et le step de sync SAP — async, post-opération, exécuté en tant que l'app SAP."
      ],
-     "img": "m/automation/16.webp"
+     "img": "m/automation/17.webp"
     }
    ]
   }
@@ -2905,6 +2931,19 @@
       "Groupez par entité : pour chaque table, les rôles qui détiennent ce droit et à quelle profondeur — filtrez par rôle ou table, export CSV ou Excel."
      ],
      "img": "m/security/08.webp"
+    },
+    {
+     "key": "field-security",
+     "shot": "09",
+     "en": [
+      "Field security, column by column",
+      "Secured columns of a table × the field security profiles that can read, create or update them — and who holds each profile, directly or through a team."
+     ],
+     "fr": [
+      "Sécurité des champs, colonne par colonne",
+      "Les colonnes sécurisées d'une table × les profils de sécurité de champ qui peuvent les lire, créer ou modifier — et qui détient chaque profil, en direct ou via une équipe."
+     ],
+     "img": "m/security/09.webp"
     }
    ]
   }

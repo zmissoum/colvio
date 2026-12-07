@@ -87,5 +87,14 @@ export default {
         await h.type(h.page.getByPlaceholder("Filter by role or entity…"), "account"); await h.wait(1600);
         await h.hover(btn(h, /Excel$/)); await h.wait(1200);
       } },
+    { key: "field-security", pos: "top",
+      en: ["9 · Field security, column by column", "Secured columns of a table × the field security profiles that can read, create or update them — and who holds each profile, directly or through a team."],
+      fr: ["9 · Sécurité des champs, colonne par colonne", "Les colonnes sécurisées d'une table × les profils de sécurité de champ qui peuvent les lire, créer ou modifier — et qui détient chaque profil, en direct ou via une équipe."],
+      run: async (h) => {
+        await h.click(btn(h, /Field security — access per column/)); await h.wait(2200);
+        await h.hover(h.vis("Salary")); await h.wait(1000);
+        await h.hover(h.vis("⚠ no profile can read it")); await h.wait(1600);
+        await h.click(btn(h, /Show users & teams/)); await h.wait(2200);
+      } },
   ],
 };
