@@ -1,0 +1,122 @@
+{
+ "access": {
+  "en": 99,
+  "fr": 99
+ },
+ "adoption": {
+  "en": 87,
+  "fr": 87
+ },
+ "apitester": {
+  "en": 114,
+  "fr": 113
+ },
+ "apps": {
+  "en": 67,
+  "fr": 67
+ },
+ "association": {
+  "en": 98,
+  "fr": 98
+ },
+ "automation": {
+  "en": 85,
+  "fr": 85
+ },
+ "bu": {
+  "en": 80,
+  "fr": 80
+ },
+ "datamodel": {
+  "en": 94,
+  "fr": 94
+ },
+ "deployments": {
+  "en": 99,
+  "fr": 99
+ },
+ "envvars": {
+  "en": 74,
+  "fr": 74
+ },
+ "explorer": {
+  "en": 94,
+  "fr": 94
+ },
+ "health": {
+  "en": 94,
+  "fr": 94
+ },
+ "licenses": {
+  "en": 112,
+  "fr": 112
+ },
+ "loader": {
+  "en": 96,
+  "fr": 96
+ },
+ "logins": {
+  "en": 52,
+  "fr": 52
+ },
+ "metadata": {
+  "en": 91,
+  "fr": 91
+ },
+ "modelwrites": {
+  "en": 100,
+  "fr": 100
+ },
+ "recyclebin": {
+  "en": 79,
+  "fr": 79
+ },
+ "relationships": {
+  "en": 58,
+  "fr": 58
+ },
+ "schema": {
+  "en": 77,
+  "fr": 77
+ },
+ "script": {
+  "en": 99,
+  "fr": 99
+ },
+ "security": {
+  "en": 101,
+  "fr": 101
+ },
+ "showalldata": {
+  "en": 67,
+  "fr": 67
+ },
+ "solutions": {
+  "en": 69,
+  "fr": 69
+ },
+ "sqlpower": {
+  "en": 138,
+  "fr": 138
+ },
+ "storage": {
+  "en": 61,
+  "fr": 61
+ },
+ "teams": {
+  "en": 72,
+  "fr": 72
+ },
+ "translations": {
+  "en": 63,
+  "fr": 63
+ },
+ "webres": {
+  "en": 106,
+  "fr": 106
+ },
+ "whoruns": {
+  "en": 108,
+  "fr": 108
+ }
+}

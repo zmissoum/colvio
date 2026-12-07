@@ -23,20 +23,40 @@ const BASE = "https://getcolvio.com";
 const STORE = "https://chromewebstore.google.com/detail/colvio-for-dynamics-365/edieednbdaclheikneelkjfbckibhdgl";
 const LINKEDIN = "https://www.linkedin.com/company/colviod365/";
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "site-modules.json"), "utf8"));
+// module videos (scripts/site-videos.mjs): { scene: { en: seconds, fr: seconds } }
+const VIDEOS = fs.existsSync(path.join(ROOT, "scripts", "site-videos.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "site-videos.json"), "utf8")) : {};
 // mobile crops (scripts/site-crops.py): the shot without sidebar and empty space
 const CROPS = fs.existsSync(path.join(ROOT, "scripts", "site-crops.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "site-crops.json"), "utf8")) : {};
 
+// ?v=<content hash>: images are cached 24 h, and a regenerated shot keeps its file name
+const IMGV = {};
+const iv = (src) => IMGV[src] ||= `/assets/img/${src}?v=${createHash("md5").update(fs.readFileSync(path.join(SITE, "assets/img", src))).digest("hex").slice(0, 8)}`;
 // <picture>: full shot on wide screens, the cropped one on phones
 function pic(src, w, h, alt, attrs = 'loading="lazy"') {
   const c = CROPS[src];
-  const img = `<img src="/assets/img/${src}" width="${w}" height="${h}" ${attrs} alt="${alt}">`;
-  return c ? `<picture><source media="(max-width: 700px)" srcset="/assets/img/${c.m}" width="${c.w}" height="${c.h}">${img}</picture>` : img;
+  const img = `<img src="${iv(src)}" width="${w}" height="${h}" ${attrs} alt="${alt}">`;
+  return c ? `<picture><source media="(max-width: 700px)" srcset="${iv(c.m)}" width="${c.w}" height="${c.h}">${img}</picture>` : img;
 }
 // a wide crop pans sideways on phones, so its text stays readable
 const pans = (src) => { const c = CROPS[src]; return !!c && c.w / c.h > 1.25; };
 function shot(src, w, h, alt, lang) {
   const pan = pans(src);
-  return `<div class="shot"><a class="show-img${pan ? " pan" : ""}" href="/assets/img/${src}" title="${T[lang].zoom}">${pic(src, w, h, alt)}</a>${pan ? `<p class="pan-hint">${T[lang].pan}</p>` : ""}</div>`;
+  return `<div class="shot"><a class="show-img${pan ? " pan" : ""}" href="${iv(src)}" title="${T[lang].zoom}">${pic(src, w, h, alt)}</a>${pan ? `<p class="pan-hint">${T[lang].pan}</p>` : ""}</div>`;
+}
+
+// A module video: only its poster loads with the page; the MP4 streams once play is pressed (assets/site.js).
+function video(scene, lang, label) {
+  const secs = VIDEOS[scene]?.[lang];
+  if (!secs) return "";
+  const t = T[lang], len = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  const name = esc(t.watch.replace("{0}", label));
+  return `    <figure class="video mod-video">
+      <button type="button" data-video="/assets/video/${scene}-${lang}.mp4" aria-label="${name} (${len})">
+        <img src="/assets/video/${scene}-${lang}.webp" width="1280" height="720" loading="lazy" alt="">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-len">${t.videoWord} · ${len}</span>
+      </button>
+    </figure>`;
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -52,6 +72,7 @@ const T = {
     footer: "© 2026 Zakaria Missoum · Colvio is free software under the MIT license. Not affiliated with Microsoft.",
     privacy: "Privacy", skip: "Skip to content", zoom: "Open the full-size screenshot", pan: "Swipe to see more · tap to enlarge", allLink: "See every module →",
     groupsHeading: "One side panel, three toolboxes", groupsEyebrow: "24 modules",
+    watch: "Play the video: {0}", videoWord: "Video",
   },
   fr: {
     home: "/fr/", modules: "/fr/modules/", other: "/", otherLang: "en", otherLabel: "EN", otherName: "English",
@@ -64,6 +85,7 @@ const T = {
     footer: "© 2026 Zakaria Missoum · Colvio est un logiciel libre sous licence MIT. Sans lien avec Microsoft.",
     privacy: "Confidentialité", skip: "Aller au contenu", zoom: "Ouvrir la capture en taille réelle", pan: "Glissez pour voir la suite · touchez pour agrandir", allLink: "Voir tous les modules →",
     groupsHeading: "Un panneau latéral, trois boîtes à outils", groupsEyebrow: "24 modules",
+    watch: "Lire la vidéo : {0}", videoWord: "Vidéo",
   },
 };
 
@@ -163,11 +185,13 @@ function chapterBlocks(m, lang) {
     const sections = DATA[m.id];
     sections.forEach((s, si) => {
       if (si > 0) blocks.push({ heading: s.tagline[lang], label: s.label });
+      if (s.scene) blocks.push({ video: video(s.scene, lang, si > 0 ? s.tagline[lang] : m.name[lang]) });
       for (const ch of s.chapters) if (ch.img) blocks.push({ title: ch[lang][0], text: ch[lang][1], img: ch.img, w: 1280, h: 720 });
     });
   }
   let side = 0;
   return blocks.map(b => {
+    if (b.video !== undefined) return b.video;
     if (b.heading) { side = 0; return `    <h2 class="mod-sub">${esc(b.heading)}</h2>`; }
     const img = b.img ? shot(b.img, b.w, b.h, esc(b.title), lang) : "";
     const cls = b.img ? `show${side++ % 2 ? " rev" : ""}` : "show text-only";
@@ -175,7 +199,7 @@ function chapterBlocks(m, lang) {
       <div class="show-text"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>
       ${img}
     </div>`;
-  }).join("\n");
+  }).filter(Boolean).join("\n");
 }
 
 function modulePage(m, lang) {
@@ -252,7 +276,7 @@ for (const lang of ["en", "fr"]) {
     .replace(/<!-- shot (\S+) \| ([^>]*?) -->[\s\S]*?<!-- \/shot -->/g, (_, src, alt) => `<!-- shot ${src} | ${alt} -->${shot(src, 1280, 800, alt, lang)}<!-- /shot -->`);
   // hero: cropped on phones too, no link
   out = out.replace(/(<div class="hero-shot">\s*)(?:<picture>[\s\S]*?<\/picture>|<img src="\/assets\/img\/([^"]+)"[^>]*>)/, (m0, pre) => {
-    const mm = m0.match(/<img src="\/assets\/img\/([^"]+)"[^>]*? alt="([^"]*)"/);
+    const mm = m0.match(/<img src="\/assets\/img\/([^"?]+)[^"]*"[^>]*? alt="([^"]*)"/);
     return pre + pic(mm[1], 1280, 800, mm[2], 'fetchpriority="high"');
   });
   fs.writeFileSync(landing, bust(out));

@@ -65,6 +65,18 @@ python3 scripts/site-crops.py                         # → *-m.webp phone crops
 node scripts/site-pages.mjs                           # → site/modules, site/fr/modules, landing module cards, sitemap
 ```
 
+Module videos (one per deep-dive scene, EN + FR, shown at the top of each page section):
+
+```sh
+cd tools/video && node make-deep.mjs --module=<key>[,…]   # 1080p renders → tools/video/out/deep/colvio_<key>_<lang>.mp4
+cd ../.. && node scripts/site-videos.mjs                  # → site/assets/video/<key>-<lang>.mp4 + .webp poster, scripts/site-videos.json
+node scripts/site-pages.mjs
+```
+
+A page loads only the poster; `assets/site.js` swaps in a `<video>` when play is pressed (about 3 MB per video, no sound track). Re-render a module's video whenever its scene changes.
+
+A partial screenshot run (`node scripts/site-module-shots.mjs /tmp/ms metadata,security` then `python3 scripts/site-webp.py /tmp/ms`) only replaces those modules; then `python3 scripts/site-crops.py`. Images are linked with `?v=<content hash>`, so a regenerated shot is never served stale from the cache.
+
 Module texts come from the video scenes in `tools/video/deep/*.mjs`; the module list and grouping live in `scripts/site-modules.mjs`.
 
 Assets under `/assets/*` are cached 24 h. CSS and JS are linked as `style.css?v=<hash>`: re-run `node scripts/site-pages.mjs` and `node scripts/site-privacy.mjs` after changing them so the hash (and every page) updates. A replaced image must get a new file name or `?v=`.

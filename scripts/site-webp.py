@@ -32,7 +32,11 @@ def pixels(path):
 
 mods_dir = sys.argv[1]
 manifest = json.load(open(os.path.join(mods_dir, "manifest.json")))
-shutil.rmtree(os.path.join(IMG, "m"), ignore_errors=True)
+# A partial run (site-module-shots.mjs <dir> <modules>) only replaces those modules' shots.
+OLD = os.path.join(ROOT, "scripts", "site-modules.json")
+merged = json.load(open(OLD)) if os.path.exists(OLD) else {}
+for mod in manifest:
+    shutil.rmtree(os.path.join(IMG, "m", mod), ignore_errors=True)
 for mod, sections in manifest.items():
     last_hash, last_name = None, None
     for section in sections:
@@ -47,7 +51,8 @@ for mod, sections in manifest.items():
             name = f"m/{mod}/{ch['shot']}.webp"
             webp(src, os.path.join(IMG, name))
             ch["img"], last_hash, last_name = name, h, name
-json.dump(manifest, open(os.path.join(ROOT, "scripts", "site-modules.json"), "w"), ensure_ascii=False, indent=1)
+merged.update(manifest)
+json.dump(merged, open(OLD, "w"), ensure_ascii=False, indent=1)
 
 if len(sys.argv) > 2:
     land = sys.argv[2]

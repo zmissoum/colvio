@@ -20,8 +20,8 @@
 <link rel="icon" href="/assets/img/colvio.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon192.png">
-<link rel="stylesheet" href="/assets/style.css?v=80be726a">
-<script src="/assets/site.js?v=80be726a"></script>
+<link rel="stylesheet" href="/assets/style.css?v=95fb4f69">
+<script src="/assets/site.js?v=95fb4f69"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,41 +50,48 @@
 </section>
 <section class="mod-body">
   <div class="wrap">
+    <figure class="video mod-video">
+      <button type="button" data-video="/assets/video/script-en.mp4" aria-label="Play the video: Script Console (1:39)">
+        <img src="/assets/video/script-en.webp" width="1280" height="720" loading="lazy" alt="">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-len">Video · 1:39</span>
+      </button>
+    </figure>
     <div class="show">
       <div class="show-text"><h3>For what no screen does</h3><p>JavaScript on the Dataverse Web API. Start from a template — here: fill each user's sales code from the sales organization they belong to.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/01.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/01-m.webp" width="1070" height="627"><img src="/assets/img/m/script/01.webp" width="1280" height="720" loading="lazy" alt="For what no screen does"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/01.webp?v=a70677ab" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/01-m.webp?v=2e597d04" width="1070" height="627"><img src="/assets/img/m/script/01.webp?v=a70677ab" width="1280" height="720" loading="lazy" alt="For what no screen does"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show rev">
       <div class="show-text"><h3>Isolated, and only through dv</h3><p>The code runs in a sandbox with no network of its own: it reaches your org only through dv — reads, writes, $batch, actions, all in the API reference.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/02.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/02-m.webp" width="1071" height="627"><img src="/assets/img/m/script/02.webp" width="1280" height="720" loading="lazy" alt="Isolated, and only through dv"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/02.webp?v=87038a6e" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/02-m.webp?v=ba1cfbf3" width="1071" height="627"><img src="/assets/img/m/script/02.webp?v=87038a6e" width="1280" height="720" loading="lazy" alt="Isolated, and only through dv"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show">
       <div class="show-text"><h3>Dry run: reads real, writes listed</h3><p>Reads run for real; every write goes to the Plan and is NOT sent. Here: 8 lookups the script would set.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/03.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/03-m.webp" width="1077" height="627"><img src="/assets/img/m/script/03.webp" width="1280" height="720" loading="lazy" alt="Dry run: reads real, writes listed"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/03.webp?v=d4ffce49" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/03-m.webp?v=29b18bfd" width="1077" height="627"><img src="/assets/img/m/script/03.webp?v=d4ffce49" width="1280" height="720" loading="lazy" alt="Dry run: reads real, writes listed"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show rev">
       <div class="show-text"><h3>A report per row</h3><p>The script's own table: who would be updated, who already has the right code, and the rows it skipped rather than guess.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/04.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/04-m.webp" width="1073" height="627"><img src="/assets/img/m/script/04.webp" width="1280" height="720" loading="lazy" alt="A report per row"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/04.webp?v=eee9da3d" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/04-m.webp?v=056f9442" width="1073" height="627"><img src="/assets/img/m/script/04.webp?v=eee9da3d" width="1280" height="720" loading="lazy" alt="A report per row"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show">
       <div class="show-text"><h3>Run for real, journaled</h3><p>Confirmed against the dry run's plan, with the rollback journal on: the Writes tab lists every change made — 8 of 8 reversible.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/05.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/05-m.webp" width="1079" height="627"><img src="/assets/img/m/script/05.webp" width="1280" height="720" loading="lazy" alt="Run for real, journaled"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/05.webp?v=b6773648" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/05-m.webp?v=d9c12937" width="1079" height="627"><img src="/assets/img/m/script/05.webp?v=b6773648" width="1280" height="720" loading="lazy" alt="Run for real, journaled"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show rev">
       <div class="show-text"><h3>Rollback</h3><p>One click sends the inverse operations, last write first — then counts what was undone, failed or skipped.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/06.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/06-m.webp" width="1079" height="627"><img src="/assets/img/m/script/06.webp" width="1280" height="720" loading="lazy" alt="Rollback"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/06.webp?v=121ae85d" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/06-m.webp?v=dfaff9ac" width="1079" height="627"><img src="/assets/img/m/script/06.webp?v=121ae85d" width="1280" height="720" loading="lazy" alt="Rollback"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show">
       <div class="show-text"><h3>Back as before</h3><p>Dry run again: the same 8 writes are planned — the rows really are as they were before the run.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/07.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/07-m.webp" width="1077" height="627"><img src="/assets/img/m/script/07.webp" width="1280" height="720" loading="lazy" alt="Back as before"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/07.webp?v=d56fc815" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/07-m.webp?v=bd41e35c" width="1077" height="627"><img src="/assets/img/m/script/07.webp?v=d56fc815" width="1280" height="720" loading="lazy" alt="Back as before"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show rev">
       <div class="show-text"><h3>Rows from a file</h3><p>An input file — here a 2-row CSV — reaches the script as input: update accounts by account number, and a number that matches nothing is reported, not guessed.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/08.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/08-m.webp" width="1068" height="627"><img src="/assets/img/m/script/08.webp" width="1280" height="720" loading="lazy" alt="Rows from a file"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/08.webp?v=7d59ecb2" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/08-m.webp?v=81ff8882" width="1068" height="627"><img src="/assets/img/m/script/08.webp?v=7d59ecb2" width="1280" height="720" loading="lazy" alt="Rows from a file"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <div class="show">
       <div class="show-text"><h3>Saved scripts, exported journal</h3><p>Save a script to the Saved scripts list, download it as .js — and export the run's journal as JSON, or import one back.</p></div>
-      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/09.webp" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/09-m.webp" width="1080" height="627"><img src="/assets/img/m/script/09.webp" width="1280" height="720" loading="lazy" alt="Saved scripts, exported journal"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
+      <div class="shot"><a class="show-img pan" href="/assets/img/m/script/09.webp?v=b763d451" title="Open the full-size screenshot"><picture><source media="(max-width: 700px)" srcset="/assets/img/m/script/09-m.webp?v=c25f76ed" width="1080" height="627"><img src="/assets/img/m/script/09.webp?v=b763d451" width="1280" height="720" loading="lazy" alt="Saved scripts, exported journal"></picture></a><p class="pan-hint">Swipe to see more · tap to enlarge</p></div>
     </div>
     <p class="demo-note">Screens from Colvio's demo mode: sample data, no real organization.</p>
   </div>
