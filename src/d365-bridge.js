@@ -178,7 +178,7 @@ async function callD365(action, params = {}) {
 
     // Timeout: batch operations get 5 minutes, normal ops get 30s
     const isBatchOp = action === "batchCreate" || action === "batchUpsert" || action === "batchDeleteKeyed" || action === "batchAssociate";
-    const isLongOp = isBatchOp || action === "restoreRecord" || action === "getAllUsers" || action === "getAllRoles" || action === "getRolePrivileges" || action === "getRolePrivilegeMatrix" || action === "getPrivilegeCatalog" || action === "getRolesWithPrivilege" || action === "getRoleGrants" || action === "getFieldSecurity" || action === "getFieldProfileMembers" || action === "getLastLoginsWindow" || action === "getDictionaryChunk" || action === "getAllOptionSets" || action === "getRoleUsers" || action === "getRoleMemberIds" || action === "getSearchConfig" || action === "getWorkflowXamlPage" || action === "getSolutionHistory" || action === "getImportJobLog" || action === "getRoleUserCount" || action === "getRoleTeams" || action === "getRoleTeamCount" || action === "assignRoleUsers" || action === "moveUsersToBu" || action === "getLoginStatsSlice" || action === "getUsersByBu" || action === "getUserCountsByBu" || action === "getPluginSteps" || action === "getProcesses" || action === "exportTranslations" || action === "importTranslations" || action === "publishAll" || action === "getSolutionComponents" || action === "getAppActions" || action === "getAppComponents" || action === "getAllForms" || action === "getAllViews" || action === "getFormViewDependencies" || action === "getComponentDependencies" || action === "resolveComponents" || action === "getAccessContext" || action === "getComponentLayers" || action === "getWebResources" || action === "getWebResourceContents" || action === "publishEntity" || action === "publishOptionSet" || action === "publishWebResources" || action === "createColumn" || action === "getAccessAuditFloor" || action === "getWhoRunsData" || action === "getIdentityUsers" || action === "getFlowDefinitionsPage" || action === "scriptRequest" || action === "customRequest"; // customRequest: pacing may wait before the 60 s fetch
+    const isLongOp = isBatchOp || action === "restoreRecord" || action === "getAllUsers" || action === "getAllRoles" || action === "getRolePrivileges" || action === "getRolePrivilegeMatrix" || action === "getPrivilegeCatalog" || action === "getRolesWithPrivilege" || action === "getRoleGrants" || action === "getFieldSecurity" || action === "getFieldProfileMembers" || action === "getLastLoginsWindow" || action === "getDictionaryChunk" || action === "getAllOptionSets" || action === "getRoleUsers" || action === "getRoleMemberIds" || action === "getSearchConfig" || action === "getWorkflowXamlPage" || action === "getSolutionHistory" || action === "getImportJobLog" || action === "getRoleUserCount" || action === "getRoleTeams" || action === "getRoleTeamCount" || action === "assignRoleUsers" || action === "moveUsersToBu" || action === "getLoginStatsSlice" || action === "getUsersByBu" || action === "getUserCountsByBu" || action === "getPluginSteps" || action === "getProcesses" || action === "exportTranslations" || action === "importTranslations" || action === "publishAll" || action === "getSolutionComponents" || action === "getAppActions" || action === "getAppComponents" || action === "getAllForms" || action === "getAllViews" || action === "getFormViewDependencies" || action === "getComponentDependencies" || action === "resolveComponents" || action === "getAccessContext" || action === "getComponentLayers" || action === "getWebResources" || action === "getWebResourceContents" || action === "publishEntity" || action === "publishOptionSet" || action === "publishWebResources" || action === "createColumn" || action === "getAccessAuditFloor" || action === "getWhoRunsData" || action === "getIdentityUsers" || action === "getFlowDefinitionsPage" || action === "scriptRequest" || action === "customRequest" || params?.long === true; // customRequest: pacing may wait before the 60 s fetch. long: Explorer data runs / exports
     const timeoutMs = isLongOp ? 600000 : 30000;
     const timer = setTimeout(() => {
       if (!settled) {
@@ -479,13 +479,16 @@ export const bridge = {
     return data;
   },
 
-  async query(entitySet, options = {}) {
-    if (isExtension) return callD365("query", { entitySet, options });
+  // { long: true }: the Explorer's data runs and exports (builder, OData, SQL, FetchXML). A
+  // heavy query (many columns, link-entities, a big page) can take Dataverse well over 30 s;
+  // those calls get the 10-minute budget instead of failing with "Timeout after 30s".
+  async query(entitySet, options = {}, { long = false } = {}) {
+    if (isExtension) return callD365("query", long ? { entitySet, options, long: true } : { entitySet, options });
     return null;
   },
 
-  async queryRaw(path) {
-    if (isExtension) return callD365("queryRaw", { path });
+  async queryRaw(path, { long = false } = {}) {
+    if (isExtension) return callD365("queryRaw", long ? { path, long: true } : { path });
     return null;
   },
 
@@ -509,8 +512,8 @@ export const bridge = {
     return callD365("scriptRequest", { method, path, headers, body });
   },
 
-  async executeFetchXml(fetchXml) {
-    if (isExtension) return callD365("fetchXml", { fetchXml });
+  async executeFetchXml(fetchXml, { long = false } = {}) {
+    if (isExtension) return callD365("fetchXml", long ? { fetchXml, long: true } : { fetchXml });
     // Demo: only the Recycle Bin's datasource='bin' reads have data behind them.
     if (/datasource=['"]bin['"]/.test(fetchXml || "")) return getDemoBin().query(fetchXml);
     return { records: [], count: 0, moreRecords: false };
