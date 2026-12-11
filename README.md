@@ -12,7 +12,7 @@ Colvio is a **free and open-source** Chrome extension that lets consultants, adm
 
 **No API keys. No app registration. No subscription.** Just click the icon on any D365 page and start working.
 
-**One Colvio per environment.** Several environments open in the browser? Click the icon on each one: every environment gets its own Colvio tab (DEV and PROD side by side), bound to that environment's URL. Clicking the icon again, from any tab of that environment, brings its Colvio back as you left it — queries, results and scripts kept — and the other environments' tabs are left alone. Each tab's title names its environment.
+**As many Colvio tabs as you want, each bound to its environment.** Like Salesforce Inspector, every click on the icon opens a new Colvio tab next to the Dynamics 365 tab you clicked, bound to that environment's URL and talking through that tab: two Colvio side by side on the same org, or DEV and PROD side by side. The tabs already open are never reloaded or switched to another environment, and what Colvio keeps (metadata cache, history, Script Console journal) stays per environment. To go back to the Colvio already open on an environment instead, right-click the icon: **Back to this environment's Colvio** brings it back as you left it. Each tab's title names its environment.
 
 > **Coming from XrmToolBox?** See [XRMTOOLBOX.md](XRMTOOLBOX.md) — which Colvio module replaces which tool, and what stays with XrmToolBox by design.
 
@@ -351,7 +351,7 @@ Colvio has been through a full security audit. Results: **0 critical, 0 high, 0 
 
 ### Access Control
 - **Role-based tab visibility** — sensitive modules auto-hidden for non-admin users (zero flash)
-- **Manifest V3** — minimal permissions (`scripting`, `storage`, `declarativeContent`, `webRequest` — observe only, to list your own saves — and `alarms` — to revert the trace-log switch —, `unlimitedStorage` — so a Script Console rollback journal is never cut by the 10 MB quota; 3 host wildcards, dynamics.com / microsoftdynamics.us / dynamics.cn only)
+- **Manifest V3** — minimal permissions (`scripting`, `storage`, `declarativeContent`, `contextMenus` — the icon's right-click entry, `webRequest` — observe only, to list your own saves — and `alarms` — to revert the trace-log switch —, `unlimitedStorage` — so a Script Console rollback journal is never cut by the 10 MB quota; 3 host wildcards, dynamics.com / microsoftdynamics.us / dynamics.cn only)
 - **3 runtime dependencies** — React, React-DOM, xlsx (export-only)
 
 See [PRIVACY.md](PRIVACY.md) for the full privacy policy.

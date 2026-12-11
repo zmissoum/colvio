@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { bridge, onSessionExpired, clearSessionExpired } from "./d365-bridge.js";
 import { C, setThemeColors, I, DARK, LIGHT, useBP, useKeyboard, Spin, detectExtension, mono, ConfirmHost, confirmAsk } from "./shared.jsx";
 import { t, setLocale, getLocale } from "./i18n.js";
@@ -223,13 +223,19 @@ export default function App(){
     document.title = `${orgInfo.isProduction ? "PROD · " : ""}${orgInfo.orgName} · Colvio`;
   }, [orgInfo?.orgName, orgInfo?.isProduction]);
 
-  // Colvio opened again from another tab of this environment (toolbar icon): the panel follows that
-  // tab — the record open there is what Show All Data picks up — and its URL keeps it, so a reload
-  // stays on it. Messages for another environment's panel are ignored.
+  // This Colvio brought back from another tab of its environment (the icon's right-click menu): the
+  // panel follows that tab — the record open there is what Show All Data picks up — and its URL
+  // keeps it, so a reload stays on it. Messages for another environment's panel, or for another
+  // Colvio tab of this environment, are ignored.
+  const selfTabId = useRef(null);
+  useEffect(() => {
+    try { chrome.tabs?.getCurrent?.((tb) => { void chrome.runtime.lastError; selfTabId.current = tb?.id ?? null; }); } catch { /* not in a tab */ }
+  }, []);
   useEffect(() => {
     if (!orgInfo?.isExtension || typeof chrome === "undefined" || !chrome.runtime?.onMessage) return undefined;
     const onRebind = (msg) => {
       if (!msg || !msg.__colvioRebind || msg.orgUrl !== orgInfo.orgUrl) return;
+      if (msg.panelTabId != null && selfTabId.current != null && msg.panelTabId !== selfTabId.current) return;
       try {
         const u = new URL(window.location.href);
         u.searchParams.set("tabId", String(msg.tabId));

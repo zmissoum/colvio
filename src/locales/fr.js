@@ -536,6 +536,8 @@ export default {
   "script.journal_save_failed": "Le journal n'a pas pu être enregistré dans le navigateur — exportez-le maintenant, il ne survivra pas à un rechargement",
   "script.journal_in_progress": "Ce journal a été enregistré pendant une exécution qui ne s'est pas terminée (panel fermé ou navigateur quitté) : il contient les écritures faites jusque-là.",
   "script.unreadable_writes": "{n} écriture(s) envoyée(s) sans image avant ({ journal: \"best-effort\" }) — non réversible(s)",
+  "script.busy_other_tab": "Un autre onglet Colvio sur cet environnement exécute un script en réel ou annule une exécution. Attendez qu'il ait fini : ils partagent le journal de rollback de cet environnement.",
+  "script.journal_changed": "Le journal a été modifié depuis un autre onglet Colvio sur cet environnement. Il a été rechargé : vérifiez-le, puis relancez le rollback.",
   "script.journal_other_org": "Ce journal a été écrit sur un autre environnement ({org}). Un rollback ne s'exécute que là où le journal a été écrit.",
   "script.rollback_already": "{n} déjà annulées avant",
   "script.rollback_resume": "Reprendre le rollback",
