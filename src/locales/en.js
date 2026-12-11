@@ -549,6 +549,8 @@ export default {
   "script.journal_save_failed": "The journal couldn't be saved in the browser — export it now, it won't survive a reload",
   "script.journal_in_progress": "This journal was saved during a run that didn't finish (panel closed or browser quit): it holds the writes done up to that point.",
   "script.unreadable_writes": "{n} write(s) sent without a before-image ({ journal: \"best-effort\" }) — not reversible",
+  "script.busy_other_tab": "Another Colvio tab on this environment is running a script for real or rolling one back. Wait for it to finish: they share this environment's rollback journal.",
+  "script.journal_changed": "The journal was changed from another Colvio tab on this environment. It has been reloaded: check it, then click Rollback again.",
   "script.journal_other_org": "This journal was written on another environment ({org}). A rollback only runs where the journal was written.",
   "script.rollback_already": "{n} already undone before",
   "script.rollback_resume": "Resume rollback",

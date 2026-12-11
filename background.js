@@ -84,43 +84,63 @@ try {
   });
 } catch { /* storage unavailable */ }
 
-// ── Click icon: this environment's panel ─────────────────────
-// One Colvio per environment (panelRouting.js): the org's panel already open is brought next to
-// the D365 tab and focused AS IT IS (no reload — its work stays), the panels of the other
-// environments are left alone; none yet → a new one. Panels are kept from being discarded by the
+// ── Click icon: a new Colvio for this environment ───────────
+// Like Salesforce Inspector: each click on the icon opens a NEW Colvio tab bound to the
+// environment of the D365 tab clicked (its org URL) and talking through that tab — next to it.
+// The Colvio tabs already open, on this environment or another, are left as they are (nothing
+// reloads, their work stays). To go back to the one already open instead: the icon's right-click
+// menu, "Back to this environment's Colvio". Colvio tabs are kept from being discarded by the
 // memory saver, like the org tabs they talk through.
-chrome.action.onClicked.addListener(async (tab) => {
-  if (!isD365Url(tab.url)) return;
+async function prepareOrgTab(tab) {
   d365TabId = tab.id;
   keepAwake(tab.id);
-
-  // Inject content script
   try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] }); } catch {}
-
   const orgUrl = new URL(tab.url).origin;
   setBound(orgUrl, tab.id);
+  return orgUrl;
+}
+// Always PLACED RIGHT NEXT to the D365 tab (index + 1) instead of the far end of the tab strip;
+// openerTabId makes closing the panel return focus to the D365 tab, and keeps it in the same tab
+// group if the org tab is in one.
+async function openNewPanel(tab, orgUrl) {
   const panelUrl = chrome.runtime.getURL(`panel.html?orgUrl=${encodeURIComponent(orgUrl)}&tabId=${tab.id}`);
+  const created = await chrome.tabs.create({ url: panelUrl, index: tab.index + 1, openerTabId: tab.id });
+  if (created?.id != null) keepAwake(created.id);
+}
+chrome.action.onClicked.addListener(async (tab) => {
+  if (!isD365Url(tab.url)) return;
+  const orgUrl = await prepareOrgTab(tab);
+  await openNewPanel(tab, orgUrl);
+});
 
-  // Always PLACED RIGHT NEXT to the D365 tab (index + 1) instead of the far end of the tab strip;
-  // openerTabId makes closing the panel return focus to the D365 tab, and keeps it in the same tab
-  // group if the org tab is in one.
+// Right-click on the icon → "Back to this environment's Colvio": the org's panel already open
+// (panelRouting.js: the clicked window's first, then the one used last) is brought next to the D365
+// tab and focused AS IT IS — no reload — and follows this tab from now on; none open → a new one.
+const MENU_BACK = "colvio-back-to-panel";
+const menuTitle = () => (/^fr\b/i.test(globalThis.navigator?.language || "") ? "Revenir au Colvio de cet environnement" : "Back to this environment's Colvio");
+const installMenu = () => {
+  try {
+    chrome.contextMenus.removeAll(() => {
+      void chrome.runtime.lastError;
+      chrome.contextMenus.create({ id: MENU_BACK, title: menuTitle(), contexts: ["action"] }, () => { void chrome.runtime.lastError; });
+    });
+  } catch { /* contextMenus unavailable */ }
+};
+chrome.runtime.onInstalled.addListener(installMenu);
+chrome.runtime.onStartup.addListener(installMenu);
+chrome.contextMenus?.onClicked.addListener(async (info, tab) => {
+  if (info.menuItemId !== MENU_BACK || !tab || !isD365Url(tab.url)) return;
+  const orgUrl = await prepareOrgTab(tab);
   const panels = await chrome.tabs.query({ url: chrome.runtime.getURL("panel.html*") });
   const mine = pickPanel(panels, orgUrl, tab.windowId);
-  if (mine) {
-    try { await chrome.tabs.move(mine.id, { windowId: tab.windowId, index: tab.index + 1 }); } catch { /* dragged mid-move or pinned — keep it where it is */ }
-    try { await chrome.tabs.update(mine.id, { active: true }); }
-    catch { // the panel closed between the query and the update — open a fresh one instead of nothing
-      const created = await chrome.tabs.create({ url: panelUrl, index: tab.index + 1, openerTabId: tab.id });
-      if (created?.id != null) keepAwake(created.id);
-      return;
-    }
-    keepAwake(mine.id);
-    // the panel now follows this tab (the record open in it, for Show All Data / the Explorer)
-    try { chrome.runtime.sendMessage({ __colvioRebind: true, orgUrl, tabId: tab.id }, () => { void chrome.runtime.lastError; }); } catch { /* no panel listening */ }
-  } else {
-    const created = await chrome.tabs.create({ url: panelUrl, index: tab.index + 1, openerTabId: tab.id });
-    if (created?.id != null) keepAwake(created.id);
-  }
+  if (!mine) { await openNewPanel(tab, orgUrl); return; }
+  try { await chrome.tabs.move(mine.id, { windowId: tab.windowId, index: tab.index + 1 }); } catch { /* dragged mid-move or pinned — keep it where it is */ }
+  try { await chrome.tabs.update(mine.id, { active: true }); }
+  catch { await openNewPanel(tab, orgUrl); return; } // the panel closed between the query and the update
+  keepAwake(mine.id);
+  // THAT panel (not the other Colvio tabs of this org) now follows this tab — the record open in
+  // it, for Show All Data / the Explorer
+  try { chrome.runtime.sendMessage({ __colvioRebind: true, orgUrl, tabId: tab.id, panelTabId: mine.id }, () => { void chrome.runtime.lastError; }); } catch { /* no panel listening */ }
 });
 
 // ── Relay: Panel <-> Content Script ──────────────────────────
@@ -162,10 +182,11 @@ async function relayToD365(message) {
   if (!message.orgUrl) return { error: "This Colvio panel doesn't know which environment it belongs to. Close it and reopen it from your Dynamics 365 tab (Colvio icon)." };
   const okOrg = (t) => orgOf(t) === message.orgUrl;
 
-  // the tab this environment's Colvio was last opened from, then the panel's own, then the last
-  // registered one (each checked to show the panel's org)
+  // the panel's own D365 tab (each Colvio tab talks through the tab it was opened from), then the
+  // tab this environment's Colvio was last opened from, then the last registered one (each checked
+  // to show the panel's org)
   const b = await getBound(message.orgUrl);
-  const candidates = relayCandidates(b && resolveReplaced(b), message.d365TabId && resolveReplaced(message.d365TabId), d365TabId && resolveReplaced(d365TabId));
+  const candidates = relayCandidates(message.d365TabId && resolveReplaced(message.d365TabId), b && resolveReplaced(b), d365TabId && resolveReplaced(d365TabId));
   let target = null, targetTab = null;
   for (const id of candidates) {
     const t = await tabsGet(id);

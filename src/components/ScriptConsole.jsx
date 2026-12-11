@@ -8,9 +8,13 @@ import { SCRIPT_DEMO_ORG } from "../scriptDemo.js";
 import { SCRIPT_TEMPLATES } from "../scriptTemplates.js";
 import { parseDelimited, detectSep } from "../loaderUtils.js";
 import { readTextFile } from "../textDecode.js";
+import { tryLock } from "../panelLock.js";
 
 const SCRIPTS_KEY = "colvio_scripts";
 const journalKey = (orgInfo) => `colvio_script_journal:${orgInfo?.orgUrl || "demo"}`;
+// One live run / rollback at a time per environment, across every Colvio tab open on it: they
+// write the environment's one journal.
+const liveLockName = (orgInfo) => `colvio_script_live:${orgInfo?.orgUrl || "demo"}`;
 const hasChrome = () => typeof chrome !== "undefined" && !!chrome.storage?.local;
 const storeGetMany = (keys) => new Promise(res => {
   if (hasChrome()) chrome.storage.local.get(keys, r => { void chrome.runtime.lastError; res(r || {}); });
@@ -71,13 +75,21 @@ export default function ScriptConsole({ bp, orgInfo }) {
     storeGet(SCRIPTS_KEY).then(l => setScripts(Array.isArray(l) ? l : []));
     jstore.load().then(j => { const n = normalizeJournal(j); if (n) setJournal(n); }).catch(() => { /* unreadable: no journal */ });
   }, [jstore]);
-  // Scripts saved from another Colvio panel show up here too.
+  // Scripts saved from another Colvio panel show up here too — and so does this environment's
+  // journal written by another Colvio tab on it (re-read while this panel runs nothing).
   useEffect(() => {
     if (!hasChrome() || !chrome.storage.onChanged) return undefined;
-    const onChange = (ch, area) => { if (area === "local" && ch[SCRIPTS_KEY]) setScripts(Array.isArray(ch[SCRIPTS_KEY].newValue) ? ch[SCRIPTS_KEY].newValue : []); };
+    const jk = journalKey(orgInfo);
+    const onChange = (ch, area) => {
+      if (area !== "local") return;
+      if (ch[SCRIPTS_KEY]) setScripts(Array.isArray(ch[SCRIPTS_KEY].newValue) ? ch[SCRIPTS_KEY].newValue : []);
+      if (!run.current && Object.keys(ch).some(k => k.startsWith(jk))) {
+        jstoreRef.current.load().then(j => { if (!run.current) setJournal(normalizeJournal(j)); }).catch(() => { /* unreadable: keep the one shown */ });
+      }
+    };
     chrome.storage.onChanged.addListener(onChange);
     return () => chrome.storage.onChanged.removeListener(onChange);
-  }, []);
+  }, [orgInfo?.orgUrl]);
   // While running, the buffers fill from the sandbox: re-render 5 times a second, not per message.
   useEffect(() => {
     if (phase === "idle") return undefined;
@@ -96,6 +108,7 @@ export default function ScriptConsole({ bp, orgInfo }) {
     unwatch(rn);
     rn.frame?.remove();
     if (rn.mode === "live" && rn.buf?.entries.length) jstoreRef.current.save(journalOf(rn, true));
+    rn.release?.();
   }, []);
 
   const dirty = cur.saved !== cur.code;
@@ -238,21 +251,40 @@ export default function ScriptConsole({ bp, orgInfo }) {
       keep();
     }
     unwatch(rn);
+    rn.release?.(); // the next live run / rollback, here or in another Colvio tab, may start
   };
 
   const start = async (m) => {
     if (phase !== "idle" || !cur.code.trim() || (m === "live" && draining)) return;
+    let release = null;
     if (m === "live") {
-      const dryOk = lastDry && lastDry.sig === sig;
-      const msg = dryOk
-        ? `${t("script.live_confirm_planned").replace("{n}", lastDry.count)}\n\n${lastDry.plan.slice(0, 12).map(p => `  ${p.count} × ${p.label}`).join("\n")}${lastDry.plan.length > 12 ? "\n  …" : ""}\n\n${journalOn ? t("script.live_confirm_journal") : t("script.live_confirm_nojournal")}`
-        : `${t("script.live_confirm_nodry")}\n\n${journalOn ? t("script.live_confirm_journal") : t("script.live_confirm_nojournal")}`;
-      if (!(await confirmAsk(msg, { title: `${t("script.run_live")} — ${cur.name || t("script.untitled")}`, ok: t("script.run_live"), cancel: t("common.cancel"), danger: !journalOn }))) return;
-      if (!(await confirmProdAsk(orgInfo?.isProduction, `${t("script.run_live")}: ${cur.name}${dryOk ? ` — ${lastDry.count} ${t("script.writes_planned")}` : ""}`))) return;
-      if (journal?.entries?.length && !journal.rolledBack && !(await confirmAsk(t("script.replace_journal"), { title: t("script.journal"), ok: t("common.confirm"), cancel: t("common.cancel"), danger: true }))) return;
+      // another Colvio tab on this environment may be running for real or rolling back: one at a
+      // time (each writes this environment's journal), and the journal checked is the one stored NOW
+      release = await tryLock(liveLockName(orgInfo));
+      if (!release) { window.alert(t("script.busy_other_tab")); return; }
+      let ok = false;
+      try {
+        const stored = normalizeJournal(await jstore.load().catch(() => null));
+        setJournal(stored);
+        ok = await confirmLive(stored);
+      } finally { if (!ok) release(); }
+      if (!ok) return;
     }
     // Each run owns its buffers: a call finishing after Stop can never land in the next run's output.
-    const rn = { id: newId(), mode: m, stopped: false, closing: false, t0: Date.now(), sig, frame: null, script: cur.name, inflight: new Set(), calls: 0, lastSave: 0,
+    startRun(m, release);
+  };
+  const confirmLive = async (stored) => {
+    const dryOk = lastDry && lastDry.sig === sig;
+    const msg = dryOk
+      ? `${t("script.live_confirm_planned").replace("{n}", lastDry.count)}\n\n${lastDry.plan.slice(0, 12).map(p => `  ${p.count} × ${p.label}`).join("\n")}${lastDry.plan.length > 12 ? "\n  …" : ""}\n\n${journalOn ? t("script.live_confirm_journal") : t("script.live_confirm_nojournal")}`
+      : `${t("script.live_confirm_nodry")}\n\n${journalOn ? t("script.live_confirm_journal") : t("script.live_confirm_nojournal")}`;
+    if (!(await confirmAsk(msg, { title: `${t("script.run_live")} — ${cur.name || t("script.untitled")}`, ok: t("script.run_live"), cancel: t("common.cancel"), danger: !journalOn }))) return false;
+    if (!(await confirmProdAsk(orgInfo?.isProduction, `${t("script.run_live")}: ${cur.name}${dryOk ? ` — ${lastDry.count} ${t("script.writes_planned")}` : ""}`))) return false;
+    if (stored?.entries?.length && !stored.rolledBack && !(await confirmAsk(t("script.replace_journal"), { title: t("script.journal"), ok: t("common.confirm"), cancel: t("common.cancel"), danger: true }))) return false;
+    return true;
+  };
+  const startRun = (m, release) => {
+    const rn = { id: newId(), mode: m, release, stopped: false, closing: false, t0: Date.now(), sig, frame: null, script: cur.name, inflight: new Set(), calls: 0, lastSave: 0,
       buf: { logs: [], tables: [], plan: [], entries: [], progress: null } };
     buf.current = rn.buf;
     setResult(null); setMode(m); setPhase("running"); setTab("console"); setSaveError(null);
@@ -315,25 +347,38 @@ export default function ScriptConsole({ bp, orgInfo }) {
   // ── Rollback ──
   const doRollback = async () => {
     if (!journal?.entries?.length || journal.rolledBack || phase !== "idle" || draining) return;
-    if (journal.orgUrl !== orgUrl) { window.alert(t("script.journal_other_org").replace("{org}", journal.orgUrl || "?")); return; }
-    const s = rollbackStats(journal.entries);
-    const msg = t("script.rollback_confirm").replace("{n}", journal.entries.length).replace("{full}", s.full).replace("{partial}", s.partial).replace("{none}", s.none).replace("{ops}", s.ops);
-    if (!(await confirmAsk(msg, { title: t("script.rollback"), ok: t("script.rollback"), cancel: t("common.cancel"), danger: true }))) return;
-    if (!(await confirmProdAsk(orgInfo?.isProduction, `${t("script.rollback")}: ${journal.script} (${s.ops} ops)`))) return;
-    const rn = { stopped: false, lastSave: 0 };
-    run.current = rn; setPhase("rollback"); buf.current.progress = { done: 0, total: journal.entries.length, label: t("script.rollback") };
-    const out = await runRollback(journal.entries, {
+    // not while another Colvio tab on this environment runs for real or rolls back: one at a time,
+    // and on the journal as stored NOW (another tab may have replaced it or rolled part of it back)
+    const release = await tryLock(liveLockName(orgInfo));
+    if (!release) { window.alert(t("script.busy_other_tab")); return; }
+    let jr = journal, rn = null;
+    try {
+      const stored = normalizeJournal(await jstore.load().catch(() => null));
+      const mem = normalizeJournal(journal) || journal;
+      if (stored && (stored.at !== mem.at || stored.rolledBack || JSON.stringify(stored.rollback || null) !== JSON.stringify(mem.rollback || null))) {
+        setJournal(stored); window.alert(t("script.journal_changed")); return;
+      }
+      if (jr.orgUrl !== orgUrl) { window.alert(t("script.journal_other_org").replace("{org}", jr.orgUrl || "?")); return; }
+      const s = rollbackStats(jr.entries);
+      const msg = t("script.rollback_confirm").replace("{n}", jr.entries.length).replace("{full}", s.full).replace("{partial}", s.partial).replace("{none}", s.none).replace("{ops}", s.ops);
+      if (!(await confirmAsk(msg, { title: t("script.rollback"), ok: t("script.rollback"), cancel: t("common.cancel"), danger: true }))) return;
+      if (!(await confirmProdAsk(orgInfo?.isProduction, `${t("script.rollback")}: ${jr.script} (${s.ops} ops)`))) return;
+      rn = { stopped: false, lastSave: 0, release };
+    } finally { if (!rn) release(); }
+    run.current = rn; setPhase("rollback"); buf.current.progress = { done: 0, total: jr.entries.length, label: t("script.rollback") };
+    const out = await runRollback(jr.entries, {
       send: (r) => bridge.scriptRequest(r), isStopped: () => rn.stopped,
       onProgress: (done, total, entries) => {
         buf.current.progress = { done, total, label: t("script.rollback") };
         // progress (undoneOps) is saved as it goes: a rollback resumed later never replays
-        if (Date.now() - rn.lastSave > SAVE_EVERY_MS) { rn.lastSave = Date.now(); saveJournal({ ...journal, entries }); }
+        if (Date.now() - rn.lastSave > SAVE_EVERY_MS) { rn.lastSave = Date.now(); saveJournal({ ...jr, entries }); }
       },
     });
     run.current = null;
     const { entries, ...counts } = out;
-    const j = { ...journal, entries, rolledBack: !out.stopped && out.failed.length === 0, rollback: { at: new Date().toISOString(), ...counts } };
-    setJournal(j); saveJournal(j);
+    const j = { ...jr, entries, rolledBack: !out.stopped && out.failed.length === 0, rollback: { at: new Date().toISOString(), ...counts } };
+    setJournal(j); await saveJournal(j);
+    release();
     setPhase("idle"); setTab("writes");
   };
   const importJournal = (e) => {

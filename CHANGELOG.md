@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.229] - 2026-12-11
+### Changed - several Colvio tabs on the same environment, like Salesforce Inspector
+- **Each click on the icon opens a new Colvio tab.** It opens next to the Dynamics 365 tab clicked, bound to that tab's environment (its org URL) and talking through that tab. Two Colvio on the same org side by side now work, as do DEV and PROD side by side. The Colvio tabs already open are left as they are: never reloaded, never switched to another environment. Since 1.11.203 a click brought back the environment's Colvio already open, so a second one on the same org was only possible by duplicating the tab.
+- **Back to this environment's Colvio**: the icon's right-click menu keeps the previous behaviour. It brings the Colvio already open on that environment next to the tab, as it was left, and makes it follow that tab (Show All Data, Explorer). No Colvio open there yet: a new one. New `contextMenus` permission (no install warning).
+- Each Colvio tab talks first through the D365 tab it was opened from (then the environment's last tab, then any tab of that org, each still checked to show the panel's org). A rebind from the right-click menu only moves the Colvio tab brought back, not every Colvio of the org.
+- **Script Console, two tabs on one environment**: a live run or a rollback takes a lock shared by every Colvio tab (Web Locks), since they write that environment's one rollback journal. A second one waits with a message instead of overwriting the journal. The journal is re-read from storage before a live run or a rollback, and reloads in the other tabs when one of them changes it. A rollback started on a journal another tab has replaced or partly rolled back stops and shows the current one. Pure `panelLock.js` + tests.
+
 ## [1.11.228] - 2026-12-04
 ### Changed - Data Explorer: a slow query no longer fails after 30 seconds
 - **Runs and exports get 10 minutes per call, not 30 s.** Every request the Data Explorer sends for a run or an export (builder, OData, SQL, FetchXML, and each following page) now has the same 10-minute budget as the other long operations. A heavy query (many columns, link-entities, 5,000-row pages) used to fail with "Timeout after 30s — action: fetchXml / query" while Dataverse was still answering. The other modules' reads keep their 30 s budget, so a dead call there still errors quickly. Version 1.11.227 (reverted) is skipped.

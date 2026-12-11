@@ -2,10 +2,11 @@
 // PURE (no chrome.*), unit-tested. The service worker imports it (copied next to background.js at
 // build, like saveCapture.js).
 //
-// ONE PANEL PER ENVIRONMENT. A panel belongs to the org in its URL (?orgUrl=…). A click on a D365
-// tab of org X brings X's panel to the front as it is — no reload: its queries, results and
-// scripts stay — and leaves the panels of every other environment alone. No panel for X yet: a
-// new one. The tab clicked becomes the one X's panel talks through.
+// SEVERAL COLVIO TABS PER ENVIRONMENT, like Salesforce Inspector. A panel belongs to the org in its
+// URL (?orgUrl=…) and talks through the D365 tab it was opened from (?tabId=…). A click on the icon
+// opens a NEW panel for the clicked tab's org; the panels already open are left alone. The icon's
+// right-click menu brings back the org's panel already open AS IT IS (pickPanel — no reload: its
+// queries, results and scripts stay), and the tab clicked becomes the one it talks through.
 
 export function panelOrgOf(url) {
   try { return new URL(url).searchParams.get("orgUrl") || null; } catch { return null; }
@@ -24,9 +25,9 @@ export function pickPanel(panels, orgUrl, windowId = null) {
   });
 }
 
-// The D365 tabs a panel's request may go through, in order, without repeats: the tab this
-// environment's Colvio was last opened from, the panel's own tab (its URL), the last tab that
-// loaded content.js. The relay still checks that each shows the panel's org before using it.
+// The D365 tabs a panel's request may go through, in order, without repeats: the panel's own tab
+// (its URL), the tab this environment's Colvio was last opened from, the last tab that loaded
+// content.js. The relay still checks that each shows the panel's org before using it.
 export function relayCandidates(...ids) {
   const out = [];
   for (const id of ids) if (id != null && Number.isFinite(Number(id)) && !out.includes(Number(id))) out.push(Number(id));
