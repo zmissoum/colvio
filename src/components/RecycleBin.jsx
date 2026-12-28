@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { bridge } from "../d365-bridge.js";
 import { C, I, Spin, ENTS, mono, inp, bt, crd, ths, tds, confirmProdAsk, exportTable } from "../shared.jsx";
 import { t } from "../i18n.js";
+import { isMissingReference, parseMissingReference } from "../restoreError.js";
 
 const FMT = "@OData.Community.Display.V1.FormattedValue";
 
@@ -13,8 +14,7 @@ const FMT = "@OData.Community.Display.V1.FormattedValue";
 // Maps the documented Restore error codes to actionable guidance.
 function friendlyRestoreError(msg) {
   const m = msg || "";
-  if (m.includes("RefCannotBeRestored") || m.includes("cannot restore the reference"))
-    return "A related record this one references was also deleted (cascade). Restore the parent/original record first, then retry.";
+  if (isMissingReference(m)) return t("recyclebin.ref_missing");
   if (m.includes("Duplicate entity key"))
     return "A live record now uses the same alternate key values. Delete that record first, then retry the restore.";
   if (m.includes("conflicting record") || m.includes("DuplicateExceptionRestore"))
@@ -24,6 +24,23 @@ function friendlyRestoreError(msg) {
   if (/timeout/i.test(m))
     return "The restore did not finish before Colvio's timeout — Dataverse may STILL complete it in the background (cascade restores are slow). Refresh the list: if the record left the bin, it was restored; retry only if it is still here.";
   return m;
+}
+
+// The record that blocks a restore, looked up in the bin by id: its table's label, its name, and
+// inBin true / false, or null when the bin couldn't be read (table not kept, no privilege).
+async function describeBlocker(ref) {
+  const out = { ...ref, table: ref.logical, name: "", inBin: null };
+  try {
+    const m = await bridge.getEntityMetadata(ref.logical);
+    out.table = m.displayName || ref.logical;
+    const data = await bridge.executeFetchXml(`<fetch count='1' datasource='bin'><entity name='${ref.logical}'>` +
+      `<attribute name='${m.primaryId}' /><attribute name='${m.primaryName}' />` +
+      `<filter><condition attribute='${m.primaryId}' operator='eq' value='${ref.id}' /></filter></entity></fetch>`);
+    const rec = data?.records?.[0];
+    out.inBin = !!rec;
+    out.name = rec?.[m.primaryName] || "";
+  } catch { /* table and id alone still say what to look for */ }
+  return out;
 }
 
 export default function RecycleBin({ bp, orgInfo, theme }) {
@@ -130,10 +147,13 @@ export default function RecycleBin({ bp, orgInfo, theme }) {
         await bridge.restoreRecord(meta.entitySet, id);
         out.push({ id, name: rec?.[meta.primaryName] || id, ok: true });
       } catch (e) {
-        out.push({ id, name: rec?.[meta.primaryName] || id, ok: false, error: friendlyRestoreError(e.message) });
+        out.push({ id, name: rec?.[meta.primaryName] || id, ok: false, error: friendlyRestoreError(e.message),
+          raw: isMissingReference(e.message) ? e.message : "", ref: parseMissingReference(e.message, id) });
       }
       setRestoring({ done: out.length, total: ids.length });
     }
+    // After the loop, not in it: a blocker restored later in the same run has left the bin by now.
+    for (const r of out) if (r.ref) r.blocker = await describeBlocker(r.ref);
     setRestoring(null);
     // Refresh FIRST, report AFTER: loadDeleted clears `results`, so the old order wiped the
     // partial-failure report in the same render batch — "3/5 restored, 2 failed" never showed
@@ -233,7 +253,15 @@ export default function RecycleBin({ bp, orgInfo, theme }) {
                 ♻ {results.filter(r => r.ok).length}/{results.length} {t("recyclebin.restored")}
               </div>
               {results.filter(r => !r.ok).map((r, i) => (
-                <div key={i} style={{ fontSize: 12, color: C.rd, marginBottom: 3 }}>✗ <b>{r.name}</b> — {r.error}</div>
+                <div key={i} style={{ fontSize: 12, color: C.rd, marginBottom: 3 }}>
+                  ✗ <b>{r.name}</b> — {r.error}
+                  {r.blocker && <div style={{ color: C.tx, margin: "4px 0 0 14px", lineHeight: 1.7, overflowWrap: "anywhere" }}>
+                    <div>{t("recyclebin.blocker")} <b>{r.blocker.name || t("recyclebin.blocker_unnamed")}</b> · {r.blocker.table} <span style={{ ...mono, fontSize: 11, color: C.txm }}>({r.blocker.logical}) {r.blocker.id}</span></div>
+                    {r.blocker.attribute && <div style={{ color: C.txm }}>{t("recyclebin.blocker_column")} <span style={{ ...mono, fontSize: 11 }}>{r.blocker.attribute}</span></div>}
+                    <div style={{ whiteSpace: "pre-line" }}>{t(r.blocker.inBin === true ? "recyclebin.blocker_in_bin" : r.blocker.inBin === false ? "recyclebin.blocker_not_in_bin" : "recyclebin.blocker_unknown").replaceAll("{table}", () => r.blocker.table).replaceAll("{name}", () => r.name)}</div>
+                  </div>}
+                  {r.raw && <div style={{ color: C.txd, fontSize: 11, margin: "3px 0 0 14px", overflowWrap: "anywhere" }}>{t("recyclebin.server_message")} {r.raw}</div>}
+                </div>
               ))}
             </div>
           )}
