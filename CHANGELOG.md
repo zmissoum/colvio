@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.230] - 2026-12-28
+### Fixed - Recycle Bin: a blocked restore names the record that blocks it
+- **The blocking record is shown.** When Dataverse refuses a restore because a linked record no longer exists, Colvio now gives that record's table, id and linking column, looks it up in the bin for its name, and gives the order to follow. If it isn't listed in the bin, the message says what that can mean. It used to say only "Restore the parent/original record first", without naming it, and the blocker isn't always a parent: it can be a child record deleted separately.
+- Dataverse's own message is shown underneath. Pure `restoreError.js` + tests.
+
 ## [1.11.229] - 2026-12-11
 ### Changed - several Colvio tabs on the same environment, like Salesforce Inspector
 - **Each click on the icon opens a new Colvio tab.** It opens next to the Dynamics 365 tab clicked, bound to that tab's environment (its org URL) and talking through that tab. Two Colvio on the same org side by side now work, as do DEV and PROD side by side. The Colvio tabs already open are left as they are: never reloaded, never switched to another environment. Since 1.11.203 a click brought back the environment's Colvio already open, so a second one on the same org was only possible by duplicating the tab.

@@ -158,6 +158,7 @@ Colvio brings the same philosophy to the Microsoft ecosystem:
 - **List & restore deleted records** — true server-side restore via Dataverse "keep deleted records" (queried with FetchXML `datasource='bin'`, restored with the platform `Restore` action)
 - Detects whether the feature is enabled (retention days shown) and explains how to enable it
 - Every Microsoft limitation surfaced in plain words (pre-enablement deletes, virtual/elastic/solution tables, >600-column tables, cascade ordering, key conflicts)
+- A restore blocked by a missing linked record **names that record** (table, id, linking column, and its name when it is in the bin) and gives the order to follow
 - Shows **who deleted** each record (from the audit log, best-effort) plus **who created / last modified** it; **paginates** through large bins (page size + Prev/Next) and searches deleted records by name server-side
 
 ### Record Change History
